@@ -15,6 +15,17 @@ const checkID = (req, res, next, value) => {
   next();
 };
 
+const checkData = (req, res, next) => {
+  const { name, duration, maxGroupSize, difficulty, price } = req.body;
+  if (!name || !duration || !maxGroupSize || !difficulty || !price) {
+    return res.status(400).json({
+      status: "error",
+      message: "Missing required fields",
+    });
+  }
+  next();
+};
+
 const getAllTours = (req, res) => {
   res.status(200).json({
     status: "success",
@@ -42,7 +53,7 @@ const getTourById = (req, res) => {
 
 const createTour = (req, res) => {
   const id = tours[tours.length - 1].id + 1;
-  const newTour = Object.assign({ id }, req.body);
+  const newTour = { id, ...req.body };
 
   tours.push(newTour);
   fs.writeFile(
@@ -130,4 +141,5 @@ export default {
   updateTour,
   deleteTour,
   checkID,
+  checkData,
 };
