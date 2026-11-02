@@ -1,0 +1,48 @@
+import mongoose from 'mongoose';
+
+const tourSchema = new mongoose.Schema({
+  name: {
+    type: String,
+    required: [true, 'Name is required'],
+    unique: true,
+  },
+  duration: {
+    type: Number,
+  },
+  maxGroupSize: {
+    type: Number,
+  },
+  ratingAverage: {
+    type: Number,
+  },
+  rating: {
+    type: Number,
+    default: 4.5,
+  },
+  price: {
+    type: Number,
+    required: [true, 'Price is required'],
+  },
+  summary: {
+    type: String,
+    required: [true, 'A tour must have summary'],
+  },
+  description: {
+    type: String,
+  },
+  imageCover: {
+    type: String,
+    required: [true, 'A tour must have cover image'],
+  },
+  image: {
+    type: [String],
+  },
+  startDates: [Date],
+  createdAt: {
+    type: Date,
+    default: Date.now(),
+  },
+});
+
+const TourModel = mongoose.model('Tour', tourSchema);
+export default TourModel;

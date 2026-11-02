@@ -1,31 +1,31 @@
-import fs from "fs";
+import fs from 'fs';
 
 const users = JSON.parse(
-  fs.readFileSync(`./dev-data/data/users.json`, "utf-8"),
+  fs.readFileSync(`./dev-data/data/users.json`, 'utf-8'),
 );
 
 const getAllUsers = (req, res) => {
   res.status(200).json({
-    status: "success",
+    status: 'success',
     result: users.length,
     data: users,
   });
 };
 
 const getUserById = (req, res) => {
-  const id = req.params.id;
-  const user = users.find((u) => u._id == id);
+  const { id } = req.params;
+  const user = users.find((u) => u._id === id);
   console.log(user);
 
   if (!user) {
     return res.status(404).json({
-      status: "error",
-      message: "User not found",
+      status: 'error',
+      message: 'User not found',
     });
   }
 
   res.status(200).json({
-    status: "success",
+    status: 'success',
     data: user,
   });
 };
@@ -37,26 +37,26 @@ const createUser = (req, res) => {
   fs.writeFile(`./dev-data/data/users.json`, JSON.stringify(users), (err) => {
     if (err) {
       res.status(500).json({
-        status: "error",
-        message: "Failed to write file",
+        status: 'error',
+        message: 'Failed to write file',
       });
     }
   });
   res.status(201).json({
-    status: "success",
+    status: 'success',
     data: newuser,
   });
 };
 
 const updateUser = (req, res) => {
-  const id = req.params.id;
+  const { id } = req.params;
 
-  const user = users.find((u) => u._id == id);
+  const user = users.find((u) => u._id === id);
 
   if (!user) {
     return res.status(404).json({
-      status: "error",
-      message: "User not found",
+      status: 'error',
+      message: 'User not found',
     });
   }
 
@@ -64,26 +64,26 @@ const updateUser = (req, res) => {
   fs.writeFile(`./dev-data/data/users.json`, JSON.stringify(users), (err) => {
     if (err) {
       res.status(500).json({
-        status: "error",
-        message: "Failed to write file",
+        status: 'error',
+        message: 'Failed to write file',
       });
     }
   });
   res.status(200).json({
-    status: "success",
+    status: 'success',
     data: user,
   });
 };
 
 const deleteUser = (req, res) => {
-  const id = req.params.id;
+  const { id } = req.params;
 
-  const user = users.find((u) => u._id == id);
+  const user = users.find((u) => u._id === id);
 
   if (!user) {
     return res.status(404).json({
-      status: "error",
-      message: "User not found",
+      status: 'error',
+      message: 'User not found',
     });
   }
 
@@ -91,13 +91,13 @@ const deleteUser = (req, res) => {
   fs.writeFile(`./dev-data/data/users.json`, JSON.stringify(users), (err) => {
     if (err) {
       res.status(500).json({
-        status: "error",
-        message: "Failed to write file",
+        status: 'error',
+        message: 'Failed to write file',
       });
     }
   });
   res.status(200).json({
-    status: "success",
+    status: 'success',
     data: user,
   });
 };

@@ -1,16 +1,15 @@
-import express from "express";
-import tourController from "../controller/tour.controller.js";
+import express from 'express';
+import tourController from '../controller/tour.controller.js';
 
 const router = express.Router();
-router.param("id", tourController.checkID);
 
 router
-  .route("/")
+  .route('/')
   .get(tourController.getAllTours)
-  .post(tourController.checkData, tourController.createTour);
+  .post(tourController.createTour);
 
 router
-  .route("/:id")
+  .route('/:id')
   .get(tourController.getTourById)
   .patch(tourController.updateTour)
   .delete(tourController.deleteTour);

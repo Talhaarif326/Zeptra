@@ -1,137 +1,99 @@
-import fs from "fs";
+import TourModel from '../models/tour.model.js';
 
-const tours = JSON.parse(
-  fs.readFileSync(`./dev-data/data/tours-simple.json`, "utf-8"),
-);
-
-const checkID = (req, res, next, value) => {
-  const id = Number(value);
-  if (id < 1 || id > tours.length) {
-    return res.status(404).json({
-      status: "error",
-      message: "Invalid ID",
+const getAllTours = async (req, res) => {
+  try {
+    const Tours = await TourModel.find();
+    return res.status(200).json({
+      status: 'success',
+      data: Tours,
+    });
+  } catch (error) {
+    res.status(400).json({
+      status: 'fail',
+      message: error,
     });
   }
-  next();
 };
 
-const checkData = (req, res, next) => {
-  const { name, duration, maxGroupSize, difficulty, price } = req.body;
-  if (!name || !duration || !maxGroupSize || !difficulty || !price) {
-    return res.status(400).json({
-      status: "error",
-      message: "Missing required fields",
+const getTourById = async (req, res) => {
+  try {
+    const tour = await TourModel.findById(req.params.id);
+    if (!tour) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Tour not found',
+      });
+    }
+    return res.status(200).json({
+      status: 'success',
+      data: tour,
+    });
+  } catch (error) {
+    res.status(400).json({
+      status: 'fail',
+      message: error,
     });
   }
-  next();
 };
 
-const getAllTours = (req, res) => {
-  res.status(200).json({
-    status: "success",
-    result: tours.length,
-    data: tours,
-  });
-};
-
-const getTourById = (req, res) => {
-  const id = Number(req.params.id);
-  const tour = tours.find((t) => t.id === id);
-
-  if (!tour) {
-    return res.status(404).json({
-      status: "error",
-      message: "Tour not found",
+const createTour = async (req, res) => {
+  try {
+    const newTour = await TourModel.create(req.body);
+    return res.status(201).json({
+      status: 'success',
+      data: newTour,
+    });
+  } catch (error) {
+    res.status(400).json({
+      status: 'fail',
+      message: error,
     });
   }
-
-  res.status(200).json({
-    status: "success",
-    data: tour,
-  });
 };
 
-const createTour = (req, res) => {
-  const id = tours[tours.length - 1].id + 1;
-  const newTour = { id, ...req.body };
-
-  tours.push(newTour);
-  fs.writeFile(
-    `./dev-data/data/tours-simple.json`,
-    JSON.stringify(tours),
-    (err) => {
-      if (err) {
-        res.status(500).json({
-          status: "error",
-          message: "Failed to write file",
-        });
-      }
-    },
-  );
-  res.status(201).json({
-    status: "success",
-    data: newTour,
-  });
-};
-
-const updateTour = (req, res) => {
-  const id = Number(req.params.id);
-  const tour = tours.find((t) => t.id === id);
-
-  if (!tour) {
-    return res.status(404).json({
-      status: "error",
-      message: "Tour not found",
+const updateTour = async (req, res) => {
+  try {
+    const tour = await TourModel.findByIdAndUpdate(req.params.id, req.body, {
+      returnDocument: 'after',
+      runValidators: true,
+    });
+    if (!tour) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Tour not found',
+      });
+    }
+    return res.status(200).json({
+      status: 'success',
+      data: tour,
+    });
+  } catch (error) {
+    res.status(400).json({
+      status: 'fail',
+      message: error,
     });
   }
-
-  Object.assign(tour, req.body);
-  fs.writeFile(
-    `./dev-data/data/tours-simple.json`,
-    JSON.stringify(tours),
-    (err) => {
-      if (err) {
-        res.status(500).json({
-          status: "error",
-          message: "Failed to write file",
-        });
-      }
-    },
-  );
-  res.status(200).json({
-    status: "success",
-    data: tour,
-  });
 };
 
-const deleteTour = (req, res) => {
-  const id = Number(req.params.id);
-  const tour = tours.find((t) => t.id === id);
-
-  if (!tour) {
-    return res.status(404).json({
-      status: "error",
-      message: "Tour not found",
+const deleteTour = async (req, res) => {
+  try {
+    const tour = await TourModel.findByIdAndDelete(req.params.id);
+    if (!tour) {
+      return res.status(404).json({
+        status: 'error',
+        message: 'Tour not found',
+      });
+    }
+    return res.status(204).json({
+      status: 'success',
+      data: null,
+    });
+  } catch (error) {
+    res.status(400).json({
+      status: 'fail',
+      message: error,
     });
   }
-
-  tours.splice(tours.indexOf(tour), 1);
-  fs.writeFile(
-    `./dev-data/data/tours-simple.json`,
-    JSON.stringify(tours),
-    (err) => {
-      if (err) {
-        res.status(500).json({
-          status: "error",
-          message: "Failed to write file",
-        });
-      }
-    },
-  );
-  res.status(200).json({
-    status: "success",
-    data: tour,
-  });
 };
 
 export default {
@@ -140,6 +102,4 @@ export default {
   createTour,
   updateTour,
   deleteTour,
-  checkID,
-  checkData,
 };
