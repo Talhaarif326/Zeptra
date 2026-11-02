@@ -19,6 +19,10 @@ const tourSchema = new mongoose.Schema({
     type: Number,
     default: 4.5,
   },
+  difficulty: {
+    type: String,
+    required: [true, 'Difficulty is required'],
+  },
   price: {
     type: Number,
     required: [true, 'Price is required'],

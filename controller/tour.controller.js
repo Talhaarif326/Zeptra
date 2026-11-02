@@ -2,9 +2,44 @@ import TourModel from '../models/tour.model.js';
 
 const getAllTours = async (req, res) => {
   try {
-    const Tours = await TourModel.find();
+    // destructring the req.query
+    const queryObj = { ...req.query };
+
+    // 1A query filtering
+    const excludedParameters = ['sort', 'page', 'limit', 'fields'];
+    excludedParameters.forEach((element) => {
+      delete queryObj[element];
+    });
+
+    // 1B advanced query filtering
+    let queryString = JSON.stringify(queryObj);
+    queryString = queryString.replace(
+      /\b(gte|gt|lte|lt)/g,
+      (match) => `$${match}`,
+    );
+
+    let query = TourModel.find(JSON.parse(queryString));
+
+    // 2 query sorting
+    if (req.query.sort) {
+      const SortBy = req.query.sort.split(',').join(' ');
+      query = query.sort(SortBy);
+    } else {
+      query = query.sort('-createdAt');
+    }
+
+    //3 feild limiting
+    if (req.query.fields) {
+      const fields = req.query.fields.split(',').join(' ');
+      query = query.select(fields);
+    } else {
+      query = query.select('-__v');
+    }
+
+    const Tours = await query;
     return res.status(200).json({
       status: 'success',
+      result: Tours.length,
       data: Tours,
     });
   } catch (error) {
