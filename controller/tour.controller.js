@@ -1,42 +1,37 @@
 import TourModel from '../models/tour.model.js';
+import ApiFeatures from '../utils/apiFeatures.js';
+
+const topTourAlias = (req, res, next) => {
+  Object.defineProperty(req, 'topTours', {
+    value: {
+      limit: 5,
+      sort: 'price,-rating',
+    },
+    writable: true,
+    enumerable: true,
+    configurable: true,
+  });
+
+  next();
+};
 
 const getAllTours = async (req, res) => {
   try {
-    // destructring the req.query
+    // destructuring the req.query
+    const queryOptions = { ...req.query, ...req.topTours };
     const queryObj = { ...req.query };
 
-    // 1A query filtering
-    const excludedParameters = ['sort', 'page', 'limit', 'fields'];
-    excludedParameters.forEach((element) => {
-      delete queryObj[element];
-    });
-
-    // 1B advanced query filtering
-    let queryString = JSON.stringify(queryObj);
-    queryString = queryString.replace(
-      /\b(gte|gt|lte|lt)/g,
-      (match) => `$${match}`,
+    const apiFeature = new ApiFeatures(
+      TourModel.find(),
+      queryObj,
+      queryOptions,
     );
+    apiFeature.filtering();
+    apiFeature.querySorting();
+    apiFeature.fieldLimiting();
+    apiFeature.pagination();
 
-    let query = TourModel.find(JSON.parse(queryString));
-
-    // 2 query sorting
-    if (req.query.sort) {
-      const SortBy = req.query.sort.split(',').join(' ');
-      query = query.sort(SortBy);
-    } else {
-      query = query.sort('-createdAt');
-    }
-
-    //3 feild limiting
-    if (req.query.fields) {
-      const fields = req.query.fields.split(',').join(' ');
-      query = query.select(fields);
-    } else {
-      query = query.select('-__v');
-    }
-
-    const Tours = await query;
+    const Tours = await apiFeature.query;
     return res.status(200).json({
       status: 'success',
       result: Tours.length,
@@ -131,10 +126,45 @@ const deleteTour = async (req, res) => {
   }
 };
 
+const getTourStats = async (req, res) => {
+  try {
+    const stats = await TourModel.aggregate([
+      {
+        $match: {
+          ratingsAverage: { $gte: 4.5 },
+        },
+      },
+      {
+        $group: {
+          _id: { difficulty: '$difficulty' },
+          numTours: { $sum: 1 },
+          averageRating: { $avg: '$ratingsAverage' },
+          maxPrice: { $max: '$price' },
+          minPrice: { $min: '$price' },
+          averagePrice: { $avg: '$price' },
+        },
+      },
+      { $sort: { averagePrice: 1 } },
+    ]);
+    return res.status(200).json({
+      status: 'success',
+      result: stats.length,
+      data: stats,
+    });
+  } catch (error) {
+    res.status(400).json({
+      status: 'fail',
+      message: error.message,
+    });
+  }
+};
+
 export default {
   getAllTours,
   getTourById,
   createTour,
   updateTour,
   deleteTour,
+  topTourAlias,
+  getTourStats,
 };

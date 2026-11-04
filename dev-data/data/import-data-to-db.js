@@ -4,7 +4,7 @@ import 'dotenv/config.js';
 import mongoose from 'mongoose';
 
 import fs from 'fs';
-import Tour from '../../models/tour.model.js';
+import TourModel from '../../models/tour.model.js';
 
 mongoose
   .connect(process.env.MONGO_DB_URL)
@@ -19,7 +19,7 @@ const importDataToDB = async () => {
   try {
     const data = JSON.parse(fs.readFileSync(`dev-data/data/tours-simple.json`));
 
-    await Tour.create(data);
+    await TourModel.create(data);
     console.log('Data Imported Successfully');
   } catch (error) {
     console.log(error);
@@ -29,7 +29,7 @@ const importDataToDB = async () => {
 
 const deleteDataFromDB = async () => {
   try {
-    await Tour.deleteMany();
+    await TourModel.deleteMany();
     console.log('Data Delete Successfully');
   } catch (error) {
     console.log(error);

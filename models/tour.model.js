@@ -12,7 +12,7 @@ const tourSchema = new mongoose.Schema({
   maxGroupSize: {
     type: Number,
   },
-  ratingAverage: {
+  ratingsAverage: {
     type: Number,
   },
   rating: {
