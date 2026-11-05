@@ -1,17 +1,23 @@
 import mongoose from 'mongoose';
 
+// eslint-disable-next-line import/no-extraneous-dependencies, n/no-unpublished-import
+import slugify from 'slugify';
+
 const tourSchema = new mongoose.Schema(
   {
     name: {
       type: String,
       required: [true, 'Name is required'],
       unique: true,
+      trim: true,
     },
     duration: {
       type: Number,
     },
     maxGroupSize: {
       type: Number,
+      min: [2, 'Min group size must be at least 2'],
+      max: [100, 'Max group size must be at most 100'],
     },
     ratingsAverage: {
       type: Number,
@@ -19,10 +25,15 @@ const tourSchema = new mongoose.Schema(
     rating: {
       type: Number,
       default: 4.5,
+      min: [1, 'Rating must be above 1.0'],
+      max: [5, 'Rating must be below 5.0'],
     },
     difficulty: {
       type: String,
-      required: [true, 'Difficulty is required'],
+      required: {
+        enum: ['easy', 'medium', 'difficult'],
+        message: "Difficulty must be either 'easy', 'medium', or 'difficult'",
+      },
     },
     price: {
       type: Number,
@@ -47,14 +58,35 @@ const tourSchema = new mongoose.Schema(
       type: Date,
       default: Date.now(),
     },
+    Slug: {
+      type: String,
+      unique: true,
+    },
+    secretTour: {
+      type: Boolean,
+      default: false,
+    },
   },
   {
     toJSON: { virtuals: true },
     toObject: { virtuals: true },
   },
 );
+
 tourSchema.virtual('durationWeeks').get(function () {
   return this.duration / 7;
+});
+
+tourSchema.pre('save', function () {
+  this.Slug = slugify(this.name, { lower: true });
+});
+
+tourSchema.pre(/^find/, function () {
+  this.find({ secretTour: { $ne: true } });
+});
+
+tourSchema.pre('aggregate', function () {
+  this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
 });
 
 const TourModel = mongoose.model('Tour', tourSchema);
