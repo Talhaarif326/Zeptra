@@ -136,7 +136,7 @@ const getTourStats = async (req, res) => {
       },
       {
         $group: {
-          _id: { difficulty: '$difficulty' },
+          _id: '$difficulty',
           numTours: { $sum: 1 },
           averageRating: { $avg: '$ratingsAverage' },
           maxPrice: { $max: '$price' },
@@ -159,6 +159,74 @@ const getTourStats = async (req, res) => {
   }
 };
 
+const getMonthlyPlan = async (req, res) => {
+  try {
+    const year = req.params.year * 1;
+    const allMonths = [
+      '',
+      'January',
+      'February',
+      'March',
+      'April',
+      'May',
+      'June',
+      'July',
+      'August',
+      'September',
+      'October',
+      'November',
+      'December',
+    ];
+    const plan = await TourModel.aggregate([
+      {
+        $unwind: '$startDates',
+      },
+      {
+        $match: {
+          startDates: {
+            $gte: new Date(`${year}-01-01`),
+            $lte: new Date(`${year}-12-31`),
+          },
+        },
+      },
+      {
+        $group: {
+          _id: { $month: '$startDates' },
+          Tours: { $push: '$name' },
+        },
+      },
+      {
+        $sort: { _id: 1 },
+      },
+      {
+        $addFields: {
+          month: {
+            $arrayElemAt: [
+              allMonths,
+              '$_id', // index 0 is the empty string
+            ],
+          },
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+        },
+      },
+    ]);
+    return res.status(200).json({
+      status: 'success',
+      result: plan.length,
+      data: plan,
+    });
+  } catch (error) {
+    res.status(400).json({
+      status: 'fail',
+      message: error.message,
+    });
+  }
+};
+
 export default {
   getAllTours,
   getTourById,
@@ -167,4 +235,5 @@ export default {
   deleteTour,
   topTourAlias,
   getTourStats,
+  getMonthlyPlan,
 };
