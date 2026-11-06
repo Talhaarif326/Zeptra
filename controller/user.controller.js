@@ -15,7 +15,6 @@ const getAllUsers = (req, res) => {
 const getUserById = (req, res) => {
   const { id } = req.params;
   const user = users.find((u) => u._id === id);
-  console.log(user);
 
   if (!user) {
     return res.status(404).json({
