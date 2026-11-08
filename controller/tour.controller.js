@@ -1,6 +1,7 @@
 import TourModel from '../models/tour.model.js';
 import ApiFeatures from '../utils/apiFeatures.js';
 import catchAsync from '../utils/catchAsync.js';
+import AppError from '../utils/appError.js';
 
 const topTourAlias = (req, res, next) => {
   Object.defineProperty(req, 'topTours', {
@@ -16,7 +17,7 @@ const topTourAlias = (req, res, next) => {
   next();
 };
 
-const getAllTours = catchAsync(async (req, res) => {
+const getAllTours = catchAsync(async (req, res, next) => {
   // destructuring the req.query
   const queryOptions = { ...req.query, ...req.topTours };
   const queryObj = { ...req.query };
@@ -35,13 +36,10 @@ const getAllTours = catchAsync(async (req, res) => {
   });
 });
 
-const getTourById = catchAsync(async (req, res) => {
+const getTourById = catchAsync(async (req, res, next) => {
   const tour = await TourModel.findById(req.params.id);
   if (!tour) {
-    return res.status(404).json({
-      status: 'error',
-      message: 'Tour not found',
-    });
+    return next(new AppError('No Tour Exist with this ID', 404));
   }
   return res.status(200).json({
     status: 'success',
@@ -49,7 +47,7 @@ const getTourById = catchAsync(async (req, res) => {
   });
 });
 
-const createTour = catchAsync(async (req, res) => {
+const createTour = catchAsync(async (req, res, next) => {
   const newTour = await TourModel.create(req.body);
   return res.status(201).json({
     status: 'success',
@@ -57,16 +55,13 @@ const createTour = catchAsync(async (req, res) => {
   });
 });
 
-const updateTour = catchAsync(async (req, res) => {
+const updateTour = catchAsync(async (req, res, next) => {
   const tour = await TourModel.findByIdAndUpdate(req.params.id, req.body, {
     returnDocument: 'after',
     runValidators: true,
   });
   if (!tour) {
-    return res.status(404).json({
-      status: 'error',
-      message: 'Tour not found',
-    });
+    return next(new AppError('No Tour Exist with this ID', 404));
   }
   return res.status(200).json({
     status: 'success',
@@ -74,21 +69,18 @@ const updateTour = catchAsync(async (req, res) => {
   });
 });
 
-const deleteTour = catchAsync(async (req, res) => {
+const deleteTour = catchAsync(async (req, res, next) => {
   const tour = await TourModel.findByIdAndDelete(req.params.id);
   if (!tour) {
-    return res.status(404).json({
-      status: 'error',
-      message: 'Tour not found',
-    });
+    return next(new AppError('No Tour Exist with this ID', 404));
   }
-  return res.status(204).json({
+  return res.status(200).json({
     status: 'success',
-    data: null,
+    message: `Tour with ID ${req.params.id} deleted successfully`,
   });
 });
 
-const getTourStats = catchAsync(async (req, res) => {
+const getTourStats = catchAsync(async (req, res, next) => {
   const stats = await TourModel.aggregate([
     {
       $match: {
@@ -114,7 +106,7 @@ const getTourStats = catchAsync(async (req, res) => {
   });
 });
 
-const getMonthlyPlan = catchAsync(async (req, res) => {
+const getMonthlyPlan = catchAsync(async (req, res, next) => {
   const year = req.params.year * 1;
   const allMonths = [
     '',
