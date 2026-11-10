@@ -41,7 +41,7 @@ const sendProdErrors = (err, res) => {
   }
 };
 
-const errorHandler = (err, req, res, next) => {
+const globalErrorHandler = (err, req, res, next) => {
   err.statusCode = err.statusCode || 500;
   err.status = err.status || 'error';
 
@@ -60,4 +60,4 @@ const errorHandler = (err, req, res, next) => {
   }
 };
 
-export default errorHandler;
+export default globalErrorHandler;

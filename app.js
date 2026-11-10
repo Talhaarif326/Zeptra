@@ -19,7 +19,7 @@ app.use(express.json());
 app.use('/api/v1/tours', tourRouter);
 app.use('/api/v1/users', userRouter);
 
-app.all('*splat', (req, res, next) => {
+app.all('*anything', (req, res, next) => {
   const err = new AppError('Route not found', 404);
   next(err);
 });

@@ -2,11 +2,13 @@
   "extends": ["airbnb", "prettier", "plugin:n/recommended"],
   "plugins": ["prettier"],
    "settings": {
-    "import/resolver": {
-      "node": true
-    }
+   "react": { "version": "999.999.999" },
+  "import/resolver": {
+    "node": true
+  }
   },
   "rules": {
+    "n/no-unpublished-import": "off",
     "prettier/prettier": "error",
     "spaced-comment": "off",
     "no-console": "warn",
@@ -22,4 +24,5 @@
     "no-unused-vars": ["error", { "argsIgnorePattern": "req|res|next|val" }],
     "import/extensions": ["error", "ignorePackages", {
       "js": "always"
-    }],"import/no-unresolved": ["error", { "ignore": ["^dotenv/"] }]}}
+    }],"import/no-unresolved": ["error", { "ignore": ["^dotenv/"] }],
+    "import/no-extraneous-dependencies": ["error", { "devDependencies": true }]}}
