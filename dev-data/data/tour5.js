@@ -1,4 +1,5 @@
 /* eslint-disable */
+// Sample tour record used by the development data set.
 const tour5 = {
   id: 5,
   name: 'The Sports Lover',

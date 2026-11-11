@@ -1,3 +1,4 @@
+// Apply supported query-string features to a Mongoose query, one step at a time.
 class ApiFeatures {
   constructor(query, queryObj, queryOptions) {
     this.query = query;
@@ -6,13 +7,13 @@ class ApiFeatures {
   }
 
   filtering() {
-    // 1A query filtering
+    // Exclude API-control parameters so the rest can filter on document fields.
     const excludedParameters = ['sort', 'page', 'limit', 'fields'];
     excludedParameters.forEach((element) => {
       delete this.queryObj[element];
     });
 
-    // 1B advanced query filtering
+    // Convert operators such as gte in the URL into MongoDB operators like $gte.
     let queryString = JSON.stringify(this.queryObj);
     queryString = queryString.replace(
       /\b(gte|gt|lte|lt)/g,
@@ -24,6 +25,7 @@ class ApiFeatures {
   }
 
   querySorting() {
+    // Accept comma-separated sort fields; default to newest tours first.
     if (this.queryOptions.sort) {
       const SortBy = this.queryOptions.sort.split(',').join(' ');
       this.query = this.query.sort(SortBy);
@@ -34,6 +36,7 @@ class ApiFeatures {
   }
 
   fieldLimiting() {
+    // Select only requested fields, excluding Mongoose's internal version by default.
     if (this.queryOptions.fields) {
       const fields = this.queryOptions.fields.split(',').join(' ');
       this.query = this.query.select(fields);
@@ -44,6 +47,7 @@ class ApiFeatures {
   }
 
   pagination() {
+    // Calculate the offset from a 1-based page number and apply the result limit.
     const page = this.queryOptions.page * 1 || 1;
     const limit = this.queryOptions.limit * 1 || 100;
     const skip = (page - 1) * limit;

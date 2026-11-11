@@ -6,6 +6,7 @@ import mongoose from 'mongoose';
 import fs from 'fs';
 import TourModel from '../../models/tour.model.js';
 
+// Open a database connection for the one-off import/delete command.
 mongoose
   .connect(process.env.MONGO_DB_URL)
   .then(() => {
@@ -17,6 +18,7 @@ mongoose
 
 const importDataToDB = async () => {
   try {
+    // Load the sample tours and insert them as documents.
     const data = JSON.parse(fs.readFileSync(`dev-data/data/tours-simple.json`));
 
     await TourModel.create(data);
@@ -29,6 +31,7 @@ const importDataToDB = async () => {
 
 const deleteDataFromDB = async () => {
   try {
+    // Remove every tour document to reset the sample collection.
     await TourModel.deleteMany();
     console.log('Data Delete Successfully');
   } catch (error) {

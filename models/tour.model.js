@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 // eslint-disable-next-line import/no-extraneous-dependencies, n/no-unpublished-import
 import slugify from 'slugify';
 
+// Describe the tour fields, validation, and serialization behavior.
 const tourSchema = new mongoose.Schema(
   {
     name: {
@@ -74,13 +75,16 @@ const tourSchema = new mongoose.Schema(
 );
 
 tourSchema.virtual('durationWeeks').get(function () {
+  // Expose a derived duration without storing a redundant database field.
   return this.duration / 7;
 });
 
 tourSchema.pre('save', function () {
+  // Keep the URL-friendly slug in sync whenever a tour is saved.
   this.Slug = slugify(this.name, { lower: true });
 });
 
+// Hide secret tours from ordinary find and aggregation queries.
 tourSchema.pre(/^find/, function () {
   this.find({ secretTour: { $ne: true } });
 });
