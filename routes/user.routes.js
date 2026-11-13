@@ -8,6 +8,10 @@ const router = express.Router();
 router.post('/signup', authController.signUp);
 router.post('/login', authController.login);
 
+// Start password recovery, then submit a new password with the emailed token.
+router.post('/forgot-password', authController.forgotPassword);
+router.patch('/reset-password/:token', authController.resetPassword);
+
 // Map collection and ID-specific HTTP methods to their controller handlers.
 router
   .route('/')
@@ -18,6 +22,11 @@ router
   .route('/:id')
   .get(userController.getUserById)
   .patch(userController.updateUser)
-  .delete(userController.deleteUser);
+  // Deletion requires authentication and one of the elevated roles.
+  .delete(
+    authController.protect,
+    authController.restrictTo('admin', 'lead-guide'),
+    userController.deleteUser,
+  );
 
 export default router;

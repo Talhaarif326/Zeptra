@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
 
 // Define persisted user fields and their basic validation rules.
 const userSchema = new mongoose.Schema({
@@ -12,6 +13,13 @@ const userSchema = new mongoose.Schema({
     required: [true, 'Please provide your email'],
     unique: true,
   },
+  // Authorization middleware uses this role to decide which actions are allowed.
+  role: {
+    type: String,
+    enum: ['user', 'guide', 'lead-guide', 'admin'],
+    default: 'user',
+  },
+
   password: {
     type: String,
     required: [true, 'Please provide your password'],
@@ -32,6 +40,13 @@ const userSchema = new mongoose.Schema({
   passwordChangedAt: {
     type: Date,
   },
+  // Save only the hashed, expiring reset token on the user record.
+  forgotPasswordToken: {
+    type: String,
+  },
+  forgotPasswordExpires: {
+    type: Date,
+  },
 });
 
 userSchema.pre('save', async function () {
@@ -39,6 +54,12 @@ userSchema.pre('save', async function () {
   if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 12);
   this.confirmPassword = undefined;
+});
+
+userSchema.pre('save', function () {
+  // Record password changes so existing JWTs can be invalidated.
+  if (!this.isModified('password' || this.isNew)) return;
+  this.passwordChangedAt = Date.now() - 2000;
 });
 
 userSchema.methods.correctPassword = async function (
@@ -60,6 +81,19 @@ userSchema.methods.passwordChangedAfter = function (timeStamp) {
     return timeStamp < passwordChanged;
   }
   return false;
+};
+
+userSchema.methods.createForgotPasswordToken = function () {
+  // Return a random token to the caller but persist only its SHA-256 hash.
+  const resetToken = crypto.randomBytes(32).toString('hex');
+  this.forgotPasswordToken = crypto
+    .createHash('sha256')
+    .update(resetToken)
+    .digest('hex');
+  // Limit how long the reset token can be used.
+  this.forgotPasswordExpires = Date.now() + 10 * 60 * 1000;
+
+  return resetToken;
 };
 
 const User = mongoose.model('User', userSchema);

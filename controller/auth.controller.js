@@ -1,9 +1,19 @@
 import jwt from 'jsonwebtoken';
 import { promisify } from 'util';
+import crypto from 'node:crypto';
 import validator from '../validation/authValidation.js';
 import userModel from '../models/userModel.js';
 import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
+import sendEmail from '../utils/email.js';
+
+// Share the same signing options across signup, login, and password reset.
+const jwtTokenCreation = (id) => {
+  const token = jwt.sign({ id }, process.env.JWT_SECRET, {
+    expiresIn: process.env.JWT_EXPIRES_IN,
+  });
+  return token;
+};
 
 // Validate registration input, create the account, then return a signed JWT.
 const signUp = catchAsync(async (req, res, next) => {
@@ -25,9 +35,7 @@ const signUp = catchAsync(async (req, res, next) => {
     confirmPassword,
     passwordChangedAt,
   });
-  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN,
-  });
+  const token = jwtTokenCreation(user._id);
   res.status(201).json({
     status: 'success',
     token,
@@ -53,10 +61,7 @@ const login = catchAsync(async (req, res, next) => {
   if (!user || !(await user.correctPassword(password, user.password))) {
     return next(new AppError('Incorrect email or password', 401));
   }
-
-  const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-    expiresIn: process.env.JWT_EXPIRES_IN,
-  });
+  const token = jwtTokenCreation(user._id);
 
   res.status(200).json({
     status: 'success',
@@ -83,9 +88,9 @@ const protect = catchAsync(async (req, res, next) => {
   // Verify the token signature and expiry, then use its user ID to load the account.
   const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
 
-  const userExist = await userModel.findById(decoded.id);
+  const existingUser = await userModel.findById(decoded.id);
 
-  if (!userExist) {
+  if (!existingUser) {
     return next(
       new AppError(
         'The user belonging to this token does no longer exist.',
@@ -94,14 +99,115 @@ const protect = catchAsync(async (req, res, next) => {
     );
   }
   // Invalidate tokens issued before the user's most recent password change.
-  if (userExist.passwordChangedAfter(decoded.iat)) {
+  if (existingUser.passwordChangedAfter(decoded.iat)) {
     return next(
       new AppError('User recently changed password. Please log in again.', 401),
     );
   }
   // Make the authenticated user available to downstream route handlers.
-  req.user = userExist;
+  req.user = existingUser;
   next();
 });
 
-export default { signUp, login, protect };
+// Create middleware that allows only the listed roles to continue.
+const restrictTo = function (...roles) {
+  return (req, res, next) => {
+    if (!roles.includes(req.user.role)) {
+      return next(
+        new AppError('You do not have permission to perform this action.', 403),
+      );
+    }
+    next();
+  };
+};
+
+// Create a short-lived reset token and email it to the account owner.
+const forgotPassword = catchAsync(async (req, res, next) => {
+  const { email } = req.body;
+  if (!email) {
+    return next(new AppError('Please provide your email address.', 400));
+  }
+  const user = await userModel.findOne({ email });
+  if (!user) {
+    return next(new AppError('There is no user with that email address.', 404));
+  }
+
+  // The model stores a hash; only the raw token is included in the email.
+  const resetToken = user.createForgotPasswordToken();
+  await user.save({ validateBeforeSave: false });
+
+  const resetUrl = `${req.protocol}://${req.get('host')}/reset-password/${resetToken}`;
+  const message = `Forgot your password? Submit a PATCH request with your new password and passwordConfirm to: ${resetUrl}.\nIf you didn't forget your password, please ignore this email!`;
+
+  try {
+    // Send the raw token so the recipient can submit it to the reset endpoint.
+    await sendEmail({
+      email: user.email,
+      subject: 'Your password reset token (valid for 10 min)',
+      message,
+    });
+
+    res.status(200).json({
+      status: 'success',
+      message: 'Token sent to email!',
+    });
+  } catch (err) {
+    user.passwordResetToken = undefined;
+    user.passwordResetExpires = undefined;
+    await user.save({ validateBeforeSave: false });
+
+    return next(
+      new AppError(
+        'There was an error sending the email. Try again later!',
+        500,
+      ),
+    );
+  }
+});
+
+const resetPassword = catchAsync(async (req, res, next) => {
+  const userProvidedtoken = req.params.token;
+
+  if (!userProvidedtoken) {
+    return next(new AppError('No token provided.', 400));
+  }
+  // Hash the submitted token to compare it with the value stored in the database.
+  const hashedToken = crypto
+    .createHash('sha256')
+    .update(userProvidedtoken)
+    .digest('hex');
+
+  const user = await userModel.findOne({
+    forgotPasswordToken: hashedToken,
+    forgotPasswordExpires: { $gt: Date.now() },
+  });
+
+  // Accept the token only if it matches a user and has not expired.
+  if (!user) {
+    return next(new AppError('Token is invalid or has expired.', 400));
+  }
+
+  user.password = req.body.password;
+  user.confirmPassword = req.body.confirmPassword;
+  // Clear the token before saving so it cannot be used a second time.
+  user.forgotPasswordToken = undefined;
+  user.forgotPasswordExpires = undefined;
+  await user.save();
+
+  // Saving the password updates its change date through model middleware;
+  // issue a fresh JWT so the user is logged in after resetting it.
+  const token = jwtTokenCreation(user._id);
+  res.status(200).json({
+    status: 'success',
+    token,
+  });
+});
+
+export default {
+  signUp,
+  login,
+  protect,
+  restrictTo,
+  forgotPassword,
+  resetPassword,
+};
