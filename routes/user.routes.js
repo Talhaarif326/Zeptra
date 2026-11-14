@@ -12,21 +12,26 @@ router.post('/login', authController.login);
 router.post('/forgot-password', authController.forgotPassword);
 router.patch('/reset-password/:token', authController.resetPassword);
 
-// Map collection and ID-specific HTTP methods to their controller handlers.
-router
-  .route('/')
-  .get(userController.getAllUsers)
-  .post(userController.createUser);
+// Password changes require authentication and current-password verification.
+router.patch(
+  '/update-password/',
+  authController.protect,
+  authController.updatePassword,
+);
 
-router
-  .route('/:id')
-  .get(userController.getUserById)
-  .patch(userController.updateUser)
-  // Deletion requires authentication and one of the elevated roles.
-  .delete(
-    authController.protect,
-    authController.restrictTo('admin', 'lead-guide'),
-    userController.deleteUser,
-  );
+// List active users; user creation is available through the signup endpoint.
+router.route('/').get(userController.getAllUser);
+
+router.patch(
+  '/update-current-user',
+  authController.protect,
+  userController.updateCurrentUserData,
+);
+// Users can deactivate only their own account after authenticating.
+router.delete(
+  '/delete-current-user',
+  authController.protect,
+  userController.deleteUser,
+);
 
 export default router;

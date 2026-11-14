@@ -21,7 +21,16 @@ router
 router
   .route('/:id')
   .get(tourController.getTourById)
-  .patch(tourController.updateTour)
-  .delete(tourController.deleteTour);
+  // Editing or deleting a tour requires both a valid JWT and the admin role.
+  .patch(
+    authController.protect,
+    authController.restrictTo('admin'),
+    tourController.updateTour,
+  )
+  .delete(
+    authController.protect,
+    authController.restrictTo('admin'),
+    tourController.deleteTour,
+  );
 
 export default router;

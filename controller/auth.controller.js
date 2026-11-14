@@ -7,12 +7,15 @@ import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
 import sendEmail from '../utils/email.js';
 
-// Share the same signing options across signup, login, and password reset.
-const jwtTokenCreation = (id) => {
-  const token = jwt.sign({ id }, process.env.JWT_SECRET, {
+// Sign a JWT and return the standard success response for signup, login, and password changes.
+const jwtTokenCreationAndSendingResponse = (user, statusCode, res) => {
+  const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN,
   });
-  return token;
+  res.status(statusCode).json({
+    status: 'success',
+    token,
+  });
 };
 
 // Validate registration input, create the account, then return a signed JWT.
@@ -35,11 +38,8 @@ const signUp = catchAsync(async (req, res, next) => {
     confirmPassword,
     passwordChangedAt,
   });
-  const token = jwtTokenCreation(user._id);
-  res.status(201).json({
-    status: 'success',
-    token,
-  });
+  // Issue new JWT token and send response
+  jwtTokenCreationAndSendingResponse(user, 201, res);
 });
 
 const login = catchAsync(async (req, res, next) => {
@@ -61,12 +61,8 @@ const login = catchAsync(async (req, res, next) => {
   if (!user || !(await user.correctPassword(password, user.password))) {
     return next(new AppError('Incorrect email or password', 401));
   }
-  const token = jwtTokenCreation(user._id);
-
-  res.status(200).json({
-    status: 'success',
-    token,
-  });
+  // Issue new JWT token and send response
+  jwtTokenCreationAndSendingResponse(user, 201, res);
 });
 
 const protect = catchAsync(async (req, res, next) => {
@@ -196,11 +192,38 @@ const resetPassword = catchAsync(async (req, res, next) => {
 
   // Saving the password updates its change date through model middleware;
   // issue a fresh JWT so the user is logged in after resetting it.
-  const token = jwtTokenCreation(user._id);
-  res.status(200).json({
-    status: 'success',
-    token,
-  });
+  jwtTokenCreationAndSendingResponse(user, 201, res);
+});
+
+const updatePassword = catchAsync(async (req, res, next) => {
+  // protect middleware attaches the authenticated account to the request.
+  const { id } = req.user;
+  const { currentPassword, password, confirmPassword } = req.body;
+
+  // Require all credentials before querying the account or changing its password.
+  if (!id)
+    return next(
+      new AppError('You are not logged in! Please log in to get access.', 401),
+    );
+
+  if (!currentPassword || !password || !confirmPassword)
+    return next(new AppError('Please provide all required fields.', 400));
+
+  // Password hashes are excluded from normal queries, so explicitly select it.
+  const user = await userModel.findById(id).select('+password');
+
+  // Verify the current password before allowing a change.
+  if (!(await user.correctPassword(currentPassword, user.password))) {
+    return next(new AppError('Your current password is wrong.', 401));
+  }
+
+  // Saving runs the model hooks that hash the password and record its change time.
+  user.password = password;
+  user.confirmPassword = confirmPassword;
+  await user.save();
+
+  // Return a fresh token because the old token is invalidated by the password change.
+  jwtTokenCreationAndSendingResponse(user, 201, res);
 });
 
 export default {
@@ -210,4 +233,5 @@ export default {
   restrictTo,
   forgotPassword,
   resetPassword,
+  updatePassword,
 };

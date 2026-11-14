@@ -1,118 +1,68 @@
-import fs from 'fs';
+import catchAsync from '../utils/catchAsync.js';
+import AppError from '../utils/appError.js';
+import userModel from '../models/userModel.js';
 
-// This controller currently uses a JSON file as a simple user data store.
-const users = JSON.parse(
-  fs.readFileSync(`./dev-data/data/users.json`, 'utf-8'),
-);
+const filterReqBody = (reqBody, ...allowedFields) => {
+  // Whitelist profile fields so callers cannot change roles or account status.
+  const newReqBody = {};
+  Object.keys(reqBody).forEach((el) => {
+    if (allowedFields.includes(el)) {
+      newReqBody[el] = reqBody[el];
+    }
+  });
+  return newReqBody;
+};
 
-const getAllUsers = (req, res) => {
-  // Return the complete user collection with a count for the client.
+const getAllUser = catchAsync(async (req, res, next) => {
+  // The model's find middleware excludes deactivated accounts.
+  const users = await userModel.find();
   res.status(200).json({
     status: 'success',
-    result: users.length,
+    results: users.length,
     data: users,
   });
-};
+});
 
-const getUserById = (req, res) => {
-  // Match the route parameter against the ID stored in the in-memory data.
-  const { id } = req.params;
-  const user = users.find((u) => u._id === id);
+const updateCurrentUserData = catchAsync(async (req, res, next) => {
+  // Use the authenticated user's ID; clients cannot choose another account.
+  const { id } = req.user;
+  const { password, confirmPassword } = req.body;
 
-  if (!user) {
-    return res.status(404).json({
-      status: 'error',
-      message: 'User not found',
-    });
+  // Password changes have their own endpoint and require the current password.
+  if (password || confirmPassword) {
+    return next(new AppError('This Route is not For changing Password', 400));
+  }
+
+  const filteredReqBody = filterReqBody(req.body, 'name', 'email');
+  const updatedUser = await userModel.findByIdAndUpdate(id, filteredReqBody, {
+    new: true,
+    runValidators: true,
+  });
+
+  if (!updatedUser) {
+    return next(new AppError('User not found.', 404));
   }
 
   res.status(200).json({
     status: 'success',
-    data: user,
+    data: updatedUser,
   });
-};
+});
 
-const createUser = (req, res) => {
-  // Append the submitted user and persist the updated collection to disk.
-  const newuser = req.body;
+const deleteUser = catchAsync(async (req, res, next) => {
+  // Deactivate the authenticated account instead of permanently deleting it.
+  const { id } = req.user;
 
-  users.push(newuser);
-  fs.writeFile(`./dev-data/data/users.json`, JSON.stringify(users), (err) => {
-    if (err) {
-      res.status(500).json({
-        status: 'error',
-        message: 'Failed to write file',
-      });
-    }
-  });
-  res.status(201).json({
-    status: 'success',
-    data: newuser,
-  });
-};
+  const deletedUser = await userModel.findByIdAndUpdate(id, { active: false });
 
-const updateUser = (req, res) => {
-  // Find the requested user and merge the submitted fields into it.
-  const { id } = req.params;
-
-  const user = users.find((u) => u._id === id);
-
-  if (!user) {
-    return res.status(404).json({
-      status: 'error',
-      message: 'User not found',
-    });
+  if (!deletedUser) {
+    return next(new AppError('User not found.', 404));
   }
 
-  // Copy submitted fields onto the existing record before saving it.
-  Object.assign(user, req.body);
-  fs.writeFile(`./dev-data/data/users.json`, JSON.stringify(users), (err) => {
-    if (err) {
-      res.status(500).json({
-        status: 'error',
-        message: 'Failed to write file',
-      });
-    }
-  });
-  res.status(200).json({
+  res.status(204).json({
     status: 'success',
-    data: user,
+    data: null,
   });
-};
+});
 
-const deleteUser = (req, res) => {
-  // Find the requested user, remove it from the collection, then save the file.
-  const { id } = req.params;
-
-  const user = users.find((u) => u._id === id);
-
-  if (!user) {
-    return res.status(404).json({
-      status: 'error',
-      message: 'User not found',
-    });
-  }
-
-  // Remove the matched record from memory, then persist the remaining users.
-  users.splice(users.indexOf(user), 1);
-  fs.writeFile(`./dev-data/data/users.json`, JSON.stringify(users), (err) => {
-    if (err) {
-      res.status(500).json({
-        status: 'error',
-        message: 'Failed to write file',
-      });
-    }
-  });
-  res.status(200).json({
-    status: 'success',
-    data: user,
-  });
-};
-
-export default {
-  getAllUsers,
-  getUserById,
-  createUser,
-  updateUser,
-  deleteUser,
-};
+export default { updateCurrentUserData, getAllUser, deleteUser };

@@ -38,6 +38,7 @@ const userSchema = new mongoose.Schema({
     type: String,
   },
   passwordChangedAt: {
+    select: false,
     type: Date,
   },
   // Save only the hashed, expiring reset token on the user record.
@@ -46,6 +47,11 @@ const userSchema = new mongoose.Schema({
   },
   forgotPasswordExpires: {
     type: Date,
+  },
+  active: {
+    type: Boolean,
+    default: true,
+    select: false,
   },
 });
 
@@ -60,6 +66,11 @@ userSchema.pre('save', function () {
   // Record password changes so existing JWTs can be invalidated.
   if (!this.isModified('password' || this.isNew)) return;
   this.passwordChangedAt = Date.now() - 2000;
+});
+
+userSchema.pre(/^find/, function () {
+  // Treat deactivated accounts as absent in regular lookup queries.
+  this.find({ active: { $ne: false } });
 });
 
 userSchema.methods.correctPassword = async function (
