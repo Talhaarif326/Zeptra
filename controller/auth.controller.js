@@ -12,9 +12,22 @@ const jwtTokenCreationAndSendingResponse = (user, statusCode, res) => {
   const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN,
   });
+  const cookieOption = {
+    expires: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000),
+    httpOnly: true,
+  };
+
+  if (process.env.NODE_ENV === 'production') cookieOption.secure = true;
+  res.cookie('jwt', token, cookieOption);
   res.status(statusCode).json({
     status: 'success',
     token,
+    data: {
+      user: {
+        name: user.name,
+        email: user.email,
+      },
+    },
   });
 };
 
@@ -119,10 +132,14 @@ const restrictTo = function (...roles) {
 
 // Create a short-lived reset token and email it to the account owner.
 const forgotPassword = catchAsync(async (req, res, next) => {
-  const { email } = req.body;
-  if (!email) {
-    return next(new AppError('Please provide your email address.', 400));
+  const validationResult =
+    await validator.forgotPasswordRequestSchema.safeParseAsync(req.body);
+
+  if (validationResult.error) {
+    return next(new AppError('Please provide a valid email address.', 400));
   }
+  const { email } = validationResult.data;
+
   const user = await userModel.findOne({ email });
   if (!user) {
     return next(new AppError('There is no user with that email address.', 404));

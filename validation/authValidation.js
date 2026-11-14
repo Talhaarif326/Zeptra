@@ -15,4 +15,12 @@ const loginPostRequestSchema = z.object({
   password: z.string(),
 });
 
-export default { signupPostRequestSchema, loginPostRequestSchema };
+const forgotPasswordRequestSchema = z.object({
+  email: z.email(),
+});
+
+export default {
+  signupPostRequestSchema,
+  loginPostRequestSchema,
+  forgotPasswordRequestSchema,
+};

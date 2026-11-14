@@ -1,6 +1,10 @@
 import 'dotenv/config';
 import express from 'express';
 import morgan from 'morgan';
+import rateLimit from 'express-rate-limit';
+import helmet from 'helmet';
+import { xss } from 'express-xss-sanitizer';
+import hpp from 'hpp';
 
 import tourRouter from './routes/tour.routes.js';
 import userRouter from './routes/user.routes.js';
@@ -11,6 +15,9 @@ import AppError from './utils/appError.js';
 const app = express();
 
 // Log HTTP requests in development to make local debugging easier.
+
+app.use(helmet());
+
 if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
@@ -18,6 +25,27 @@ if (process.env.NODE_ENV === 'development') {
 // Parse request bodies and mount feature-specific API routes.
 app.set('query parser', 'extended');
 app.use(express.json());
+app.use(
+  hpp({
+    whitelist: [
+      'price',
+      'duration',
+      'ratingsAverage',
+      'maxGroupSize',
+      'difficulty',
+      'rating',
+    ],
+  }),
+);
+app.use(xss());
+
+// Limit the number of requests from the same IP address.
+const limiter = rateLimit({
+  max: 100,
+  windowMs: 60 * 60 * 1000, // 60 minutes
+  message: 'Too many requests from this IP, please try again later.',
+});
+app.use('/api', limiter);
 
 app.use('/api/v1/tours', tourRouter);
 app.use('/api/v1/users', userRouter);
