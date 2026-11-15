@@ -4,7 +4,7 @@ import 'dotenv/config.js';
 import mongoose from 'mongoose';
 
 import fs from 'fs';
-import TourModel from '../../models/tour.model.js';
+import TourModel from '../../models/tourModel.js';
 
 // Open a database connection for the one-off import/delete command.
 mongoose
@@ -19,7 +19,7 @@ mongoose
 const importDataToDB = async () => {
   try {
     // Load the sample tours and insert them as documents.
-    const data = JSON.parse(fs.readFileSync(`dev-data/data/tours-simple.json`));
+    const data = JSON.parse(fs.readFileSync(`dev-data/data/tours.json`));
 
     await TourModel.create(data);
     console.log('Data Imported Successfully');

@@ -20,10 +20,11 @@ const tourSchema = new mongoose.Schema(
       min: [2, 'Min group size must be at least 2'],
       max: [100, 'Max group size must be at most 100'],
     },
-    ratingsAverage: {
+    ratingsQuantity: {
       type: Number,
+      default: 0,
     },
-    rating: {
+    ratingsAverage: {
       type: Number,
       default: 4.5,
       min: [1, 'Rating must be above 1.0'],
@@ -40,6 +41,21 @@ const tourSchema = new mongoose.Schema(
       type: Number,
       required: [true, 'Price is required'],
     },
+    priceDiscount: {
+      type: Number,
+      validate: {
+        validator: function (val) {
+          return val < this.price;
+        },
+        message: 'Discount price ({VALUE}) should be below regular price',
+      },
+    },
+    guides: [
+      {
+        type: mongoose.Schema.ObjectId,
+        ref: 'User',
+      },
+    ],
     summary: {
       type: String,
       required: [true, 'A tour must have summary'],
@@ -51,7 +67,7 @@ const tourSchema = new mongoose.Schema(
       type: String,
       required: [true, 'A tour must have cover image'],
     },
-    image: {
+    images: {
       type: [String],
     },
     startDates: [Date],
@@ -59,7 +75,7 @@ const tourSchema = new mongoose.Schema(
       type: Date,
       default: Date.now(),
     },
-    Slug: {
+    slug: {
       type: String,
       unique: true,
     },
@@ -67,6 +83,29 @@ const tourSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    startLocation: {
+      type: {
+        type: String,
+        default: 'Point',
+        enum: ['Point'],
+      },
+      coordinates: [Number],
+      address: String,
+      description: String,
+    },
+    locations: [
+      {
+        type: {
+          type: String,
+          default: 'Point',
+          enum: ['Point'],
+        },
+        coordinates: [Number],
+        address: String,
+        description: String,
+        day: Number,
+      },
+    ],
   },
   {
     toJSON: { virtuals: true },
@@ -81,14 +120,24 @@ tourSchema.virtual('durationWeeks').get(function () {
 
 tourSchema.pre('save', function () {
   // Keep the URL-friendly slug in sync whenever a tour is saved.
-  this.Slug = slugify(this.name, { lower: true });
+  this.slug = slugify(this.name, { lower: true });
 });
+
+// Query middlewares
 
 // Hide secret tours from ordinary find and aggregation queries.
 tourSchema.pre(/^find/, function () {
   this.find({ secretTour: { $ne: true } });
 });
 
+tourSchema.pre(/^(find)/, function () {
+  this.populate({
+    path: 'guides',
+    select: 'name email role',
+  });
+});
+
+// Aggregation Middleware
 tourSchema.pre('aggregate', function () {
   this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
 });

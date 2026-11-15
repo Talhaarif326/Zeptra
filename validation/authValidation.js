@@ -8,6 +8,7 @@ const signupPostRequestSchema = z.object({
   confirmPassword: z.string().min(8),
   photo: z.string().optional(),
   passwordChangedAt: z.string().optional(),
+  role: z.string().optional(),
 });
 
 const loginPostRequestSchema = z.object({

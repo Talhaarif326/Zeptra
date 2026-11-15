@@ -42,14 +42,17 @@ const signUp = catchAsync(async (req, res, next) => {
       .join(', ');
     return next(new AppError(message, 400));
   }
-  const { name, email, password, confirmPassword, passwordChangedAt } =
+  const { name, email, password, confirmPassword, passwordChangedAt, role } =
     validationResult.data;
+  console.log(req.body);
+  console.log(role);
   const user = await userModel.create({
     name,
     email,
     password,
     confirmPassword,
     passwordChangedAt,
+    role,
   });
   // Issue new JWT token and send response
   jwtTokenCreationAndSendingResponse(user, 201, res);
