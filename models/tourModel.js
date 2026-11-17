@@ -113,9 +113,19 @@ const tourSchema = new mongoose.Schema(
   },
 );
 
+// Virtual properties
+
+//virtual duration calculation
 tourSchema.virtual('durationWeeks').get(function () {
   // Expose a derived duration without storing a redundant database field.
   return this.duration / 7;
+});
+
+// virtual feilds popluations
+tourSchema.virtual('reviews', {
+  ref: 'Review',
+  localField: '_id',
+  foreignField: 'tour',
 });
 
 tourSchema.pre('save', function () {

@@ -8,6 +8,7 @@ import hpp from 'hpp';
 
 import tourRouter from './routes/tour.routes.js';
 import userRouter from './routes/user.routes.js';
+import reviewRouter from './routes/review.routes.js';
 import errrorHandler from './controller/error.controller.js';
 import AppError from './utils/appError.js';
 
@@ -49,6 +50,7 @@ app.use('/api', limiter);
 
 app.use('/api/v1/tours', tourRouter);
 app.use('/api/v1/users', userRouter);
+app.use('/api/v1/reviews', reviewRouter);
 
 // Turn unmatched URLs into errors handled by the global error middleware.
 app.all('*anything', (req, res, next) => {

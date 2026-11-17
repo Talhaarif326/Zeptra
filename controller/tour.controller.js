@@ -1,4 +1,4 @@
-import TourModel from '../models/tour.model.js';
+import TourModel from '../models/tourModel.js';
 import ApiFeatures from '../utils/apiFeatures.js';
 import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
@@ -39,7 +39,7 @@ const getAllTours = catchAsync(async (req, res, next) => {
 
 const getTourById = catchAsync(async (req, res, next) => {
   // Look up a single tour by MongoDB ID and pass a not-found error if absent.
-  const tour = await TourModel.findById(req.params.id);
+  const tour = await TourModel.findById(req.params.id).populate('reviews');
   if (!tour) {
     return next(new AppError('No Tour Exist with this ID', 404));
   }

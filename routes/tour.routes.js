@@ -1,8 +1,11 @@
 import express from 'express';
 import tourController from '../controller/tour.controller.js';
 import authController from '../controller/auth.controller.js';
+import reviewRouter from './review.routes.js';
 
 const router = express.Router();
+
+router.use('/:tourId/reviews', reviewRouter);
 
 // Alias route configures top-five query defaults before reusing the list handler.
 router
