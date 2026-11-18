@@ -1,7 +1,6 @@
 import TourModel from '../models/tourModel.js';
-import ApiFeatures from '../utils/apiFeatures.js';
 import catchAsync from '../utils/catchAsync.js';
-import AppError from '../utils/appError.js';
+import factory from './handlerFactory.js';
 
 // Add default query options that the shared list handler uses for the top-tour alias.
 const topTourAlias = (req, res, next) => {
@@ -17,73 +16,6 @@ const topTourAlias = (req, res, next) => {
 
   next();
 };
-
-const getAllTours = catchAsync(async (req, res, next) => {
-  // Combine client query parameters with any defaults set by route middleware.
-  const queryOptions = { ...req.query, ...req.topTours };
-  const queryObj = { ...req.query };
-
-  const apiFeature = new ApiFeatures(TourModel.find(), queryObj, queryOptions);
-  apiFeature.filtering();
-  apiFeature.querySorting();
-  apiFeature.fieldLimiting();
-  apiFeature.pagination();
-
-  const Tours = await apiFeature.query;
-  return res.status(200).json({
-    status: 'success',
-    result: Tours.length,
-    data: Tours,
-  });
-});
-
-const getTourById = catchAsync(async (req, res, next) => {
-  // Look up a single tour by MongoDB ID and pass a not-found error if absent.
-  const tour = await TourModel.findById(req.params.id).populate('reviews');
-  if (!tour) {
-    return next(new AppError('No Tour Exist with this ID', 404));
-  }
-  return res.status(200).json({
-    status: 'success',
-    data: tour,
-  });
-});
-
-const createTour = catchAsync(async (req, res, next) => {
-  // Create a tour from the validated-by-Mongoose request fields.
-  const newTour = await TourModel.create(req.body);
-  return res.status(201).json({
-    status: 'success',
-    data: newTour,
-  });
-});
-
-const updateTour = catchAsync(async (req, res, next) => {
-  // Return the updated document and validate changed fields against the schema.
-  const tour = await TourModel.findByIdAndUpdate(req.params.id, req.body, {
-    returnDocument: 'after',
-    runValidators: true,
-  });
-  if (!tour) {
-    return next(new AppError('No Tour Exist with this ID', 404));
-  }
-  return res.status(200).json({
-    status: 'success',
-    data: tour,
-  });
-});
-
-const deleteTour = catchAsync(async (req, res, next) => {
-  // Delete by ID and report a not-found error if there was no matching tour.
-  const tour = await TourModel.findByIdAndDelete(req.params.id);
-  if (!tour) {
-    return next(new AppError('No Tour Exist with this ID', 404));
-  }
-  return res.status(200).json({
-    status: 'success',
-    message: `Tour with ID ${req.params.id} deleted successfully`,
-  });
-});
 
 const getTourStats = catchAsync(async (req, res, next) => {
   // Aggregate high-rated tours into difficulty groups and summarize their prices.
@@ -173,6 +105,20 @@ const getMonthlyPlan = catchAsync(async (req, res, next) => {
     data: plan,
   });
 });
+
+const getAllTours = factory.getAll(TourModel);
+
+// Only the detail route asks the factory to populate the tour's reviews.
+const getTourById = factory.getOne(TourModel, 'reviews');
+
+// Update a tour by ID.
+const updateTour = factory.updateOne(TourModel);
+
+// Create a new tour.
+const createTour = factory.createOne(TourModel);
+
+// Delete a tour by ID.
+const deleteTour = factory.deleteOne(TourModel);
 
 export default {
   getAllTours,

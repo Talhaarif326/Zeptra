@@ -1,49 +1,31 @@
 import Review from '../models/reviewModel.js';
-import catchAsync from '../utils/catchAsync.js';
-import AppError from '../utils/appError.js';
-import validator from '../validation/reviewValidation.js';
 
-const getAllReviews = catchAsync(async (req, res, next) => {
-  let filter = {};
-  if (req.params.tourId) {
-    filter = { tour: req.params.tourId };
-  }
-  const reviews = await Review.find(filter);
-  res.status(200).json({
-    status: 'success',
-    result: reviews.length,
-    data: reviews,
-  });
-});
+import factory from './handlerFactory.js';
 
-const createReview = catchAsync(async (req, res, next) => {
-  const validationResult = validator.ReviewPostRequestSchema.safeParse(
-    req.body,
-  );
-
-  if (validationResult.error) {
-    const message = validationResult.error.issues
-      .map((issue) => issue.message)
-      .join(', ');
-    return next(new AppError(message, 400));
+const setTourUserIDs = (req, res, next) => {
+  // Fill missing references from the request context; supplied IDs take precedence.
+  if (!req.body.tour) {
+    req.body.tour = req.params.tourId;
   }
 
-  if (!validationResult.data.tour) {
-    validationResult.data.tour = req.params.tourId;
+  if (!req.body.user) {
+    req.body.user = req.user.id;
   }
+  next();
+};
 
-  if (!validationResult.data.user) {
-    validationResult.data.user = req.user.id;
-  }
+// The same list handler serves standalone and nested review routes.
+const getAllReviews = factory.getAll(Review);
 
-  const review = await Review.create(validationResult.data);
+const updateReview = factory.updateOne(Review);
+const createReview = factory.createOne(Review);
+const deleteReview = factory.deleteOne(Review);
 
-  res.status(201).json({
-    status: 'success',
-    data: {
-      review,
-    },
-  });
-});
+export default {
+  createReview,
+  getAllReviews,
+  updateReview,
+  deleteReview,
 
-export default { createReview, getAllReviews };
+  setTourUserIDs,
+};

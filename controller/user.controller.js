@@ -1,6 +1,7 @@
 import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
 import userModel from '../models/userModel.js';
+import factory from './handlerFactory.js';
 
 const filterReqBody = (reqBody, ...allowedFields) => {
   // Whitelist profile fields so callers cannot change roles or account status.
@@ -12,16 +13,6 @@ const filterReqBody = (reqBody, ...allowedFields) => {
   });
   return newReqBody;
 };
-
-const getAllUser = catchAsync(async (req, res, next) => {
-  // The model's find middleware excludes deactivated accounts.
-  const users = await userModel.find();
-  res.status(200).json({
-    status: 'success',
-    results: users.length,
-    data: users,
-  });
-});
 
 const updateCurrentUserData = catchAsync(async (req, res, next) => {
   // Use the authenticated user's ID; clients cannot choose another account.
@@ -49,20 +40,8 @@ const updateCurrentUserData = catchAsync(async (req, res, next) => {
   });
 });
 
-const deleteUser = catchAsync(async (req, res, next) => {
-  // Deactivate the authenticated account instead of permanently deleting it.
-  const { id } = req.user;
-
-  const deletedUser = await userModel.findByIdAndUpdate(id, { active: false });
-
-  if (!deletedUser) {
-    return next(new AppError('User not found.', 404));
-  }
-
-  res.status(204).json({
-    status: 'success',
-    data: null,
-  });
-});
+const getAllUser = factory.getAll(userModel);
+// The shared handler permanently removes the account rather than setting active to false.
+const deleteUser = factory.deleteOne(userModel);
 
 export default { updateCurrentUserData, getAllUser, deleteUser };

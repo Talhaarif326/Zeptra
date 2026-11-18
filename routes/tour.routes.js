@@ -5,6 +5,7 @@ import reviewRouter from './review.routes.js';
 
 const router = express.Router();
 
+// Reuse the standalone review routes under a specific tour.
 router.use('/:tourId/reviews', reviewRouter);
 
 // Alias route configures top-five query defaults before reusing the list handler.

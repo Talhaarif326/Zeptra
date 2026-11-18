@@ -25,7 +25,7 @@ class ApiFeatures {
   }
 
   querySorting() {
-    // Accept comma-separated sort fields; default to newest tours first.
+    // Accept comma-separated sort fields; use descending createdAt when none are given.
     if (this.queryOptions.sort) {
       const SortBy = this.queryOptions.sort.split(',').join(' ');
       this.query = this.query.sort(SortBy);

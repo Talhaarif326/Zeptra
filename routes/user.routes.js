@@ -1,15 +1,29 @@
 import express from 'express';
 import userController from '../controller/user.controller.js';
 import authController from '../controller/auth.controller.js';
+import validateBody from '../middleware/validator.js';
+import validator from '../validation/authValidation.js';
 
 const router = express.Router();
 
-// Authentication endpoints are separate from the file-backed user CRUD routes.
-router.post('/signup', authController.signUp);
-router.post('/login', authController.login);
+// Signup and login share validation middleware but use different request schemas.
+router.post(
+  '/signup',
+  validateBody(validator.signupPostRequestSchema),
+  authController.signUp,
+);
+router.post(
+  '/login',
+  validateBody(validator.loginPostRequestSchema),
+  authController.login,
+);
 
-// Start password recovery, then submit a new password with the emailed token.
-router.post('/forgot-password', authController.forgotPassword);
+// Validate the email before looking up the account and sending a reset token.
+router.post(
+  '/forgot-password',
+  validateBody(validator.forgotPasswordRequestSchema),
+  authController.forgotPassword,
+);
 router.patch('/reset-password/:token', authController.resetPassword);
 
 // Password changes require authentication and current-password verification.
@@ -27,11 +41,7 @@ router.patch(
   authController.protect,
   userController.updateCurrentUserData,
 );
-// Users can deactivate only their own account after authenticating.
-router.delete(
-  '/delete-current-user',
-  authController.protect,
-  userController.deleteUser,
-);
+// This route requires login but does not limit deletion to the caller's own ID.
+router.delete('/:id', authController.protect, userController.deleteUser);
 
 export default router;

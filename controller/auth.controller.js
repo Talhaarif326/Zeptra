@@ -1,7 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { promisify } from 'util';
 import crypto from 'node:crypto';
-import validator from '../validation/authValidation.js';
 import userModel from '../models/userModel.js';
 import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
@@ -31,21 +30,10 @@ const jwtTokenCreationAndSendingResponse = (user, statusCode, res) => {
   });
 };
 
-// Validate registration input, create the account, then return a signed JWT.
+// The signup route has already validated req.body before account creation.
 const signUp = catchAsync(async (req, res, next) => {
-  const validationResult =
-    await validator.signupPostRequestSchema.safeParseAsync(req.body);
-
-  if (validationResult.error) {
-    const message = validationResult.error.issues
-      .map((issue) => issue.message)
-      .join(', ');
-    return next(new AppError(message, 400));
-  }
   const { name, email, password, confirmPassword, passwordChangedAt, role } =
-    validationResult.data;
-  console.log(req.body);
-  console.log(role);
+    req.body;
   const user = await userModel.create({
     name,
     email,
@@ -59,18 +47,7 @@ const signUp = catchAsync(async (req, res, next) => {
 });
 
 const login = catchAsync(async (req, res, next) => {
-  // Validate credentials, compare the password hash, and issue a JWT on success.
-  const validationResult =
-    await validator.loginPostRequestSchema.safeParseAsync(req.body);
-
-  if (validationResult.error) {
-    const message = validationResult.error.issues
-      .map((issue) => issue.message)
-      .join(', ');
-    return next(new AppError(message, 400));
-  }
-
-  const { email, password } = validationResult.data;
+  const { email, password } = req.body;
   // Password is excluded from normal queries, so select it for comparison.
   const user = await userModel.findOne({ email }).select('+password');
 
@@ -135,13 +112,7 @@ const restrictTo = function (...roles) {
 
 // Create a short-lived reset token and email it to the account owner.
 const forgotPassword = catchAsync(async (req, res, next) => {
-  const validationResult =
-    await validator.forgotPasswordRequestSchema.safeParseAsync(req.body);
-
-  if (validationResult.error) {
-    return next(new AppError('Please provide a valid email address.', 400));
-  }
-  const { email } = validationResult.data;
+  const { email } = req.body;
 
   const user = await userModel.findOne({ email });
   if (!user) {

@@ -121,7 +121,7 @@ tourSchema.virtual('durationWeeks').get(function () {
   return this.duration / 7;
 });
 
-// virtual feilds popluations
+// Match reviews by their tour reference without storing an array of review IDs here.
 tourSchema.virtual('reviews', {
   ref: 'Review',
   localField: '_id',

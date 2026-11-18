@@ -28,6 +28,7 @@ const reviewSchema = new mongoose.Schema({
 
 // reviewSchema.index({ user: 1, tour: 1 }, { unique: true });
 
+// Include the author's name, email, and role when querying reviews.
 reviewSchema.pre(/^find/, function () {
   this.populate({
     path: 'user',
