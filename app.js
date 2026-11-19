@@ -15,17 +15,20 @@ import AppError from './utils/appError.js';
 // Configure the Express application; server.js is responsible for listening on a port.
 const app = express();
 
-// Log HTTP requests in development to make local debugging easier.
-
+// Application middleware runs in registration order, before the resource routers.
+// Set security-related HTTP response headers.
 app.use(helmet());
 
+// Log each request in development only.
 if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
 
-// Parse request bodies and mount feature-specific API routes.
+// Enable nested query parameters for filters such as price[gte].
 app.set('query parser', 'extended');
+// Parse JSON bodies before sanitization and route-level validation.
 app.use(express.json());
+// Configure duplicate-parameter handling, allowing repeated values for the listed filters.
 app.use(
   hpp({
     whitelist: [
@@ -38,6 +41,7 @@ app.use(
     ],
   }),
 );
+// Sanitize incoming values before controllers use them; Zod handles schema validation separately.
 app.use(xss());
 
 // Limit the number of requests from the same IP address.
@@ -48,11 +52,13 @@ const limiter = rateLimit({
 });
 app.use('/api', limiter);
 
+// Resource routers: tours also mounts the review router for nested review URLs.
 app.use('/api/v1/tours', tourRouter);
 app.use('/api/v1/users', userRouter);
 app.use('/api/v1/reviews', reviewRouter);
 
-// Turn unmatched URLs into errors handled by the global error middleware.
+// Fallback and error middleware run after resource routes.
+// Forward unmatched paths to the same error handler used by controllers.
 app.all('*anything', (req, res, next) => {
   const err = new AppError('Route not found', 404);
   next(err);

@@ -6,12 +6,14 @@ import validator from '../validation/authValidation.js';
 
 const router = express.Router();
 
-// Signup and login share validation middleware but use different request schemas.
+// Public account routes: no existing session is required here.
+// Signup validates registration fields before creating a user with the model's default role.
 router.post(
   '/signup',
   validateBody(validator.signupPostRequestSchema),
   authController.signUp,
 );
+// Login uses a separate schema and verifies credentials before issuing a token.
 router.post(
   '/login',
   validateBody(validator.loginPostRequestSchema),
@@ -24,24 +26,34 @@ router.post(
   validateBody(validator.forgotPasswordRequestSchema),
   authController.forgotPassword,
 );
+// Recovery uses the emailed token as proof, rather than requiring an existing JWT.
 router.patch('/reset-password/:token', authController.resetPassword);
 
-// Password changes require authentication and current-password verification.
-router.patch(
-  '/update-password/',
-  authController.protect,
-  authController.updatePassword,
-);
+// Authenticated account routes: protect sets req.user for all handlers below.
+router.use(authController.protect);
 
-// List active users; user creation is available through the signup endpoint.
-router.route('/').get(userController.getAllUser);
+// Password changes additionally require the current password.
+router.route('/update-password').patch(authController.updatePassword);
 
+// Only admins can list active accounts.
+router
+  .route('/')
+  .get(authController.restrictTo('admin'), userController.getAllUser);
+
+// Match /me before /:id and pass the caller's ID to the shared detail handler.
+router.route('/me').get(userController.getMe, userController.getUser);
+
+// Users and admins may edit their own profile; guide roles are not included.
 router.patch(
   '/update-current-user',
-  authController.protect,
+
+  authController.restrictTo('user', 'admin'),
   userController.updateCurrentUserData,
 );
-// This route requires login but does not limit deletion to the caller's own ID.
-router.delete('/:id', authController.protect, userController.deleteUser);
+// For an explicit ID, DELETE is admin-only; GET allows any authenticated role.
+router
+  .route('/:id')
+  .delete(authController.restrictTo('admin'), userController.deleteUser)
+  .get(userController.getUser);
 
 export default router;

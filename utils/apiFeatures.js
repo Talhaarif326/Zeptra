@@ -1,11 +1,13 @@
 // Apply supported query-string features to a Mongoose query, one step at a time.
 class ApiFeatures {
+  // Keep mutable filters separate from the sort, field, and page options used later.
   constructor(query, queryObj, queryOptions) {
     this.query = query;
     this.queryObj = queryObj;
     this.queryOptions = queryOptions;
   }
 
+  // Query-builder methods: each updates the pending query and returns this instance.
   filtering() {
     // Exclude API-control parameters so the rest can filter on document fields.
     const excludedParameters = ['sort', 'page', 'limit', 'fields'];

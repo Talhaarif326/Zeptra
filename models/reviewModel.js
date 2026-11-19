@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 
+// Each review references its author and tour instead of embedding their records.
 const reviewSchema = new mongoose.Schema({
   review: {
     type: String,
@@ -26,9 +27,11 @@ const reviewSchema = new mongoose.Schema({
   },
 });
 
+// This optional compound index is disabled; the schema allows repeat reviews.
 // reviewSchema.index({ user: 1, tour: 1 }, { unique: true });
 
-// Include the author's name, email, and role when querying reviews.
+// Query middleware: like the tour's guides hook, this populates a reference on find queries.
+// Include the author's name, email, and role alongside the review.
 reviewSchema.pre(/^find/, function () {
   this.populate({
     path: 'user',

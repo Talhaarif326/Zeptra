@@ -1,7 +1,8 @@
 import { isValidObjectId } from 'mongoose';
 import z from 'zod';
 
-// The controller can supply the author from the login and the tour from a nested URL.
+// Review request schemas: POST accepts references, while PATCH only accepts editable fields.
+// On POST, omitted references can be filled from the login and the nested tour URL.
 const ReviewPostRequestSchema = z.object({
   review: z.string(),
   rating: z.number().min(1).max(5),

@@ -2,7 +2,7 @@ import TourModel from '../models/tourModel.js';
 import catchAsync from '../utils/catchAsync.js';
 import factory from './handlerFactory.js';
 
-// Add default query options that the shared list handler uses for the top-tour alias.
+// Route middleware: set the top-five options, then continue into the shared list handler.
 const topTourAlias = (req, res, next) => {
   Object.defineProperty(req, 'topTours', {
     value: {
@@ -17,6 +17,7 @@ const topTourAlias = (req, res, next) => {
   next();
 };
 
+// Report handlers: both run aggregation pipelines rather than the CRUD list query.
 const getTourStats = catchAsync(async (req, res, next) => {
   // Aggregate high-rated tours into difficulty groups and summarize their prices.
   const stats = await TourModel.aggregate([
@@ -106,6 +107,8 @@ const getMonthlyPlan = catchAsync(async (req, res, next) => {
   });
 });
 
+// Tour CRUD handlers: bind each shared operation to TourModel.
+// Both the ordinary list and top-five alias use this handler.
 const getAllTours = factory.getAll(TourModel);
 
 // Only the detail route asks the factory to populate the tour's reviews.

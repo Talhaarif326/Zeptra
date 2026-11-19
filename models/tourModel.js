@@ -41,6 +41,7 @@ const tourSchema = new mongoose.Schema(
       type: Number,
       required: [true, 'Price is required'],
     },
+    // A schema validator compares the discount with the document price on save.
     priceDiscount: {
       type: Number,
       validate: {
@@ -113,9 +114,7 @@ const tourSchema = new mongoose.Schema(
   },
 );
 
-// Virtual properties
-
-//virtual duration calculation
+// Virtuals: durationWeeks is computed locally; reviews is resolved by populate().
 tourSchema.virtual('durationWeeks').get(function () {
   // Expose a derived duration without storing a redundant database field.
   return this.duration / 7;
@@ -128,26 +127,28 @@ tourSchema.virtual('reviews', {
   foreignField: 'tour',
 });
 
+// Document middleware: `this` is the tour being saved.
+// Generate the slug on save; findByIdAndUpdate does not run this hook.
 tourSchema.pre('save', function () {
-  // Keep the URL-friendly slug in sync whenever a tour is saved.
   this.slug = slugify(this.name, { lower: true });
 });
 
-// Query middlewares
-
-// Hide secret tours from ordinary find and aggregation queries.
+// Query middleware: both pre hooks modify find-family queries before execution.
+// Exclude secret tours from lookups, including find-based updates and deletions.
 tourSchema.pre(/^find/, function () {
   this.find({ secretTour: { $ne: true } });
 });
 
+// Populate the guides' names, email addresses, and roles on matching queries.
 tourSchema.pre(/^(find)/, function () {
   this.populate({
     path: 'guides',
-    select: 'name email role',
+    select: 'name photo',
   });
 });
 
-// Aggregation Middleware
+// Aggregate middleware: `this` is the aggregation, not a query or document.
+// Filter out secret tours before statistics or monthly-plan stages run.
 tourSchema.pre('aggregate', function () {
   this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
 });

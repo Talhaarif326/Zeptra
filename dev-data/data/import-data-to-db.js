@@ -5,6 +5,8 @@ import mongoose from 'mongoose';
 
 import fs from 'fs';
 import TourModel from '../../models/tourModel.js';
+import reviewsModel from '../../models/reviewModel.js';
+import userModel from '../../models/userModel.js';
 
 // Open a database connection for the one-off import/delete command.
 mongoose
@@ -16,12 +18,19 @@ mongoose
     console.error('Error connecting to MongoDB:', err);
   });
 
+// Seed commands: both operate on tours, reviews, and users in the configured database.
+// --import reads the three fixture files and creates documents through their models.
 const importDataToDB = async () => {
   try {
-    // Load the sample tours and insert them as documents.
-    const data = JSON.parse(fs.readFileSync(`dev-data/data/tours.json`));
+    // The fixture IDs link review authors and tours across these files.
+    const tours = JSON.parse(fs.readFileSync(`dev-data/data/tours.json`));
+    const reviews = JSON.parse(fs.readFileSync(`dev-data/data/reviews.json`));
+    const users = JSON.parse(fs.readFileSync(`dev-data/data/users.json`));
 
-    await TourModel.create(data);
+    await TourModel.create(tours);
+    await reviewsModel.create(reviews);
+    // Skip user document validation for fixtures; save middleware still runs.
+    await userModel.create(users, { validateBeforeSave: false });
     console.log('Data Imported Successfully');
   } catch (error) {
     console.log(error);
@@ -29,10 +38,12 @@ const importDataToDB = async () => {
   process.exit();
 };
 
+// --delete clears all three collections, including documents not loaded from fixtures.
 const deleteDataFromDB = async () => {
   try {
-    // Remove every tour document to reset the sample collection.
     await TourModel.deleteMany();
+    await reviewsModel.deleteMany();
+    await userModel.deleteMany();
     console.log('Data Delete Successfully');
   } catch (error) {
     console.log(error);

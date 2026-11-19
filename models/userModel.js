@@ -55,24 +55,27 @@ const userSchema = new mongoose.Schema({
   },
 });
 
+// Document middleware: both save hooks operate on the same user document.
+// Hash a changed password and discard its confirmation before writing the user.
 userSchema.pre('save', async function () {
-  // Hash only modified passwords; never store the submitted plaintext password.
   if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 12);
   this.confirmPassword = undefined;
 });
 
+// Backdate the password-change timestamp slightly for comparison with JWT issue times.
 userSchema.pre('save', function () {
-  // Record password changes so existing JWTs can be invalidated.
   if (!this.isModified('password' || this.isNew)) return;
   this.passwordChangedAt = Date.now() - 2000;
 });
 
+// Query middleware: like the tour visibility hook, this adds a condition to find operations.
+// Exclude inactive accounts, including when protect looks up the bearer of a token.
 userSchema.pre(/^find/, function () {
-  // Treat deactivated accounts as absent in regular lookup queries.
   this.find({ active: { $ne: false } });
 });
 
+// Instance methods: callers invoke these on a user document, not on the User model.
 userSchema.methods.correctPassword = async function (
   candidatePassword,
   userPassword,
@@ -81,6 +84,7 @@ userSchema.methods.correctPassword = async function (
   return await bcrypt.compare(candidatePassword, userPassword);
 };
 
+// Compare token issue time with the change timestamp when that field is loaded.
 userSchema.methods.passwordChangedAfter = function (timeStamp) {
   if (this.passwordChangedAt) {
     // JWT iat values are Unix seconds, while the database date is milliseconds.
@@ -94,8 +98,8 @@ userSchema.methods.passwordChangedAfter = function (timeStamp) {
   return false;
 };
 
+// Return the raw token for email; the caller must save the hash and expiry set here.
 userSchema.methods.createForgotPasswordToken = function () {
-  // Return a random token to the caller but persist only its SHA-256 hash.
   const resetToken = crypto.randomBytes(32).toString('hex');
   this.forgotPasswordToken = crypto
     .createHash('sha256')

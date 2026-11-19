@@ -1,6 +1,8 @@
 /* eslint-disable no-console */
 /* eslint-disable import/first */
 /* eslint-disable n/no-process-exit */
+// Process error listeners handle failures outside the Express request/error pipeline.
+// An uncaught exception is logged before exiting the process.
 process.on('uncaughtException', (err) => {
   console.error(`Uncaught Exception : ${err.name} ${err.message}`);
   process.exit();

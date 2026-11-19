@@ -3,6 +3,7 @@ import AppError from '../utils/appError.js';
 import userModel from '../models/userModel.js';
 import factory from './handlerFactory.js';
 
+// Plain helper: returns a new object; unlike middleware, it does not receive next.
 const filterReqBody = (reqBody, ...allowedFields) => {
   // Whitelist profile fields so callers cannot change roles or account status.
   const newReqBody = {};
@@ -39,9 +40,23 @@ const updateCurrentUserData = catchAsync(async (req, res, next) => {
     data: updatedUser,
   });
 });
-
+// Route middleware: adapt /me to getOne's :id contract without trusting a client ID.
+const getMe = (req, res, next) => {
+  req.params.id = req.user.id;
+  next();
+};
+// Model-bound handlers: the router supplies the access rules for these operations.
+// Read one user by the ID supplied by /me or /:id.
+const getUser = factory.getOne(userModel);
+// List matching users using the shared filter, sort, projection, and pagination steps.
 const getAllUser = factory.getAll(userModel);
 // The shared handler permanently removes the account rather than setting active to false.
 const deleteUser = factory.deleteOne(userModel);
 
-export default { updateCurrentUserData, getAllUser, deleteUser };
+export default {
+  updateCurrentUserData,
+  getAllUser,
+  deleteUser,
+  getUser,
+  getMe,
+};

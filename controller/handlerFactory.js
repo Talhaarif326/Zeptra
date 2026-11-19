@@ -2,7 +2,9 @@ import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
 import ApiFeatures from '../utils/apiFeatures.js';
 
-// Routes using the single-document handlers must name the URL parameter :id.
+// Handler factories bind a model when routes are built; Express calls the returned handler per request.
+// Write handlers: create reads the body; update and delete select a document by :id.
+// Permanently delete the document, or forward a 404 if no document matched.
 const deleteOne = (model) =>
   catchAsync(async (req, res, next) => {
     const doc = await model.findByIdAndDelete(req.params.id);
@@ -46,6 +48,8 @@ const updateOne = (model) =>
     });
   });
 
+// Read handlers: getOne returns one document; getAll builds a collection query.
+// Resolve :id and optionally load related records requested by the controller.
 const getOne = (model, populateOptions) =>
   catchAsync(async (req, res, next) => {
     let query = model.findById(req.params.id);
@@ -66,6 +70,7 @@ const getOne = (model, populateOptions) =>
     });
   });
 
+// Apply list options before executing the query and reporting the current page size.
 const getAll = (model) =>
   catchAsync(async (req, res, next) => {
     // Nested review lists start with the parent tour as their filter.

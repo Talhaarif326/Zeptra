@@ -30,22 +30,21 @@ const jwtTokenCreationAndSendingResponse = (user, statusCode, res) => {
   });
 };
 
-// The signup route has already validated req.body before account creation.
+// Public session handlers: both issue a JWT, but only signup creates a user.
+// Copy registration fields explicitly so the model assigns the role and change timestamp.
 const signUp = catchAsync(async (req, res, next) => {
-  const { name, email, password, confirmPassword, passwordChangedAt, role } =
-    req.body;
+  const { name, email, password, confirmPassword } = req.body;
   const user = await userModel.create({
     name,
     email,
     password,
     confirmPassword,
-    passwordChangedAt,
-    role,
   });
   // Issue new JWT token and send response
   jwtTokenCreationAndSendingResponse(user, 201, res);
 });
 
+// Authenticate an existing account without revealing which credential was incorrect.
 const login = catchAsync(async (req, res, next) => {
   const { email, password } = req.body;
   // Password is excluded from normal queries, so select it for comparison.
@@ -58,8 +57,9 @@ const login = catchAsync(async (req, res, next) => {
   jwtTokenCreationAndSendingResponse(user, 201, res);
 });
 
+// Access middleware: protect establishes identity; restrictTo checks that identity's role.
+// Authenticate the bearer token and attach the matching active user to the request.
 const protect = catchAsync(async (req, res, next) => {
-  // Authenticate requests that use this middleware before reaching the handler.
   let token;
   // Read the token only from a Bearer authorization header.
   if (
@@ -87,7 +87,7 @@ const protect = catchAsync(async (req, res, next) => {
       ),
     );
   }
-  // Invalidate tokens issued before the user's most recent password change.
+  // This comparison needs passwordChangedAt, which the default user query excludes.
   if (existingUser.passwordChangedAfter(decoded.iat)) {
     return next(
       new AppError('User recently changed password. Please log in again.', 401),
@@ -98,7 +98,7 @@ const protect = catchAsync(async (req, res, next) => {
   next();
 });
 
-// Create middleware that allows only the listed roles to continue.
+// Run after protect: check the account's role, not ownership of the target document.
 const restrictTo = function (...roles) {
   return (req, res, next) => {
     if (!roles.includes(req.user.role)) {
@@ -110,7 +110,8 @@ const restrictTo = function (...roles) {
   };
 };
 
-// Create a short-lived reset token and email it to the account owner.
+// Password handlers: recovery uses an emailed token; a signed-in change uses the current password.
+// Start recovery by storing a token hash and emailing the raw token.
 const forgotPassword = catchAsync(async (req, res, next) => {
   const { email } = req.body;
 
@@ -152,6 +153,7 @@ const forgotPassword = catchAsync(async (req, res, next) => {
   }
 });
 
+// Finish recovery only when the submitted token matches an unexpired hash.
 const resetPassword = catchAsync(async (req, res, next) => {
   const userProvidedtoken = req.params.token;
 
@@ -186,8 +188,8 @@ const resetPassword = catchAsync(async (req, res, next) => {
   jwtTokenCreationAndSendingResponse(user, 201, res);
 });
 
+// Change the signed-in user's password after verifying their current one.
 const updatePassword = catchAsync(async (req, res, next) => {
-  // protect middleware attaches the authenticated account to the request.
   const { id } = req.user;
   const { currentPassword, password, confirmPassword } = req.body;
 
@@ -213,7 +215,7 @@ const updatePassword = catchAsync(async (req, res, next) => {
   user.confirmPassword = confirmPassword;
   await user.save();
 
-  // Return a fresh token because the old token is invalidated by the password change.
+  // Return a token issued after the new password was saved.
   jwtTokenCreationAndSendingResponse(user, 201, res);
 });
 
