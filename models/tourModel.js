@@ -20,6 +20,7 @@ const tourSchema = new mongoose.Schema(
       min: [2, 'Min group size must be at least 2'],
       max: [100, 'Max group size must be at most 100'],
     },
+    // Review hooks recalculate these stored fields from the tour's reviews.
     ratingsQuantity: {
       type: Number,
       default: 0,
@@ -78,7 +79,6 @@ const tourSchema = new mongoose.Schema(
     },
     slug: {
       type: String,
-      unique: true,
     },
     secretTour: {
       type: Boolean,
@@ -139,7 +139,7 @@ tourSchema.pre(/^find/, function () {
   this.find({ secretTour: { $ne: true } });
 });
 
-// Populate the guides' names, email addresses, and roles on matching queries.
+// Populate each guide's name and photo on matching queries.
 tourSchema.pre(/^(find)/, function () {
   this.populate({
     path: 'guides',
@@ -152,6 +152,12 @@ tourSchema.pre(/^(find)/, function () {
 tourSchema.pre('aggregate', function () {
   this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
 });
+
+// Tour indexes: these declarations describe how MongoDB can look up and order tours.
+// Compound index: lowest price first, then highest average rating among equal prices.
+tourSchema.index({ price: 1, ratingsAverage: -1 });
+// Single-field index for slug lookups; the slug field already declares a unique index.
+tourSchema.index({ slug: 1 }, { unique: true });
 
 const TourModel = mongoose.model('Tour', tourSchema);
 export default TourModel;

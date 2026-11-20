@@ -1,4 +1,5 @@
 import mongoose from 'mongoose';
+import tourModel from './tourModel.js';
 
 // Each review references its author and tour instead of embedding their records.
 const reviewSchema = new mongoose.Schema({
@@ -27,16 +28,65 @@ const reviewSchema = new mongoose.Schema({
   },
 });
 
-// This optional compound index is disabled; the schema allows repeat reviews.
-// reviewSchema.index({ user: 1, tour: 1 }, { unique: true });
+// Compound unique index: MongoDB enforces uniqueness on the (user, tour) pair.
+// A user can review different tours, and a tour can have reviews from different users.
+reviewSchema.index({ user: 1, tour: 1 }, { unique: true });
 
 // Query middleware: like the tour's guides hook, this populates a reference on find queries.
-// Include the author's name, email, and role alongside the review.
+// Include the author's name and photo alongside the review.
 reviewSchema.pre(/^find/, function () {
   this.populate({
     path: 'user',
-    select: 'name email role',
+    select: 'name photo',
   });
+});
+
+// Model static: Review.calcAverageRating(tourId) summarizes all reviews for one tour.
+// Unlike an instance method, `this` here is the Review model, not an individual review.
+reviewSchema.statics.calcAverageRating = async function (tourId) {
+  const stats = await this.aggregate([
+    {
+      $match: { tour: tourId },
+    },
+    {
+      // Count every matching review; $avg uses only numeric ratings.
+      $group: {
+        _id: '$tour',
+        averageRating: { $avg: '$rating' },
+        ratingQuantity: { $sum: 1 },
+      },
+    },
+  ]);
+  // Store the summary on the tour so reads need not aggregate the reviews again.
+  if (stats.length > 0) {
+    await tourModel.findByIdAndUpdate(tourId, {
+      ratingsAverage: stats[0].averageRating,
+      ratingsQuantity: stats[0].ratingQuantity,
+    });
+  } else {
+    // Removing the last review leaves no group; clear the previous average and count.
+    await tourModel.findByIdAndUpdate(tourId, {
+      ratingsAverage: 4.5,
+      ratingsQuantity: 0,
+    });
+  }
+};
+
+// Document middleware: after a save, the review itself supplies the tour ID.
+reviewSchema.post('save', function () {
+  // The document's constructor is the Review model that owns the static method.
+  this.constructor.calcAverageRating(this.tour);
+});
+
+// Paired query hooks: findByIdAndUpdate and findByIdAndDelete do not run save hooks.
+// Before the write, clone the query to read the matching review without executing the write.
+reviewSchema.pre(/^findOneAnd/, async function () {
+  this.reviewDoc = await this.clone().findOne();
+});
+
+// After the write, the saved reference identifies the tour even if the review was deleted.
+reviewSchema.post(/^findOneAnd/, function () {
+  this.reviewDoc.constructor.calcAverageRating(this.reviewDoc.tour);
 });
 
 const Review = mongoose.model('Review', reviewSchema);

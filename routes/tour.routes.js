@@ -23,6 +23,10 @@ router.route('/monthly-plan/:year').get(tourController.getMonthlyPlan);
 // Fetch one tour with its reviews without requiring a login.
 router.route('/:id').get(tourController.getTourById);
 
+router
+  .route('/within/:distance/:latlng/:unit')
+  .get(tourController.getToursWithin);
+
 // Authenticated routes: list and create accept any active account; changes by ID require admin.
 router.use(authController.protect);
 

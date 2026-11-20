@@ -1,6 +1,7 @@
 import TourModel from '../models/tourModel.js';
 import catchAsync from '../utils/catchAsync.js';
 import factory from './handlerFactory.js';
+import AppError from '../utils/appError.js';
 
 // Route middleware: set the top-five options, then continue into the shared list handler.
 const topTourAlias = (req, res, next) => {
@@ -107,6 +108,38 @@ const getMonthlyPlan = catchAsync(async (req, res, next) => {
   });
 });
 
+const getToursWithin = catchAsync(async (req, res, next) => {
+  const { distance, latlng, unit } = req.params;
+
+  if (!distance || !latlng || !unit) {
+    return next(
+      new AppError(
+        'Please provide distance, latitude, longitude, and unit',
+        400,
+      ),
+    );
+  }
+  const [lat, lng] = latlng.split(',').map(Number);
+
+  // Convert distance to radians based on the unit.
+  const radius = unit === 'mi' ? distance / 3963.2 : distance / 6378.1;
+
+  // Find tours within the specified distance.
+  const tours = await TourModel.find({
+    startLocation: {
+      $geoWithin: {
+        $centerSphere: [[lng, lat], radius],
+      },
+    },
+  });
+
+  res.status(200).json({
+    status: 'success',
+    result: tours.length,
+    data: tours,
+  });
+});
+
 // Tour CRUD handlers: bind each shared operation to TourModel.
 // Both the ordinary list and top-five alias use this handler.
 const getAllTours = factory.getAll(TourModel);
@@ -132,4 +165,5 @@ export default {
   topTourAlias,
   getTourStats,
   getMonthlyPlan,
+  getToursWithin,
 };
