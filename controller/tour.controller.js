@@ -108,6 +108,7 @@ const getMonthlyPlan = catchAsync(async (req, res, next) => {
   });
 });
 
+// Return tours whose start location falls inside a spherical search radius.
 const getToursWithin = catchAsync(async (req, res, next) => {
   const { distance, latlng, unit } = req.params;
 
@@ -121,10 +122,12 @@ const getToursWithin = catchAsync(async (req, res, next) => {
   }
   const [lat, lng] = latlng.split(',').map(Number);
 
-  // Convert distance to radians based on the unit.
+  // $centerSphere expects radians: divide miles or kilometers by Earth's radius.
+  // Only `mi` selects miles; every other unit currently follows the kilometer branch.
   const radius = unit === 'mi' ? distance / 3963.2 : distance / 6378.1;
 
-  // Find tours within the specified distance.
+  // URLs use latitude,longitude; MongoDB coordinates use [longitude, latitude].
+  // A find query also applies the model's secret-tour filter and guide population.
   const tours = await TourModel.find({
     startLocation: {
       $geoWithin: {
@@ -132,6 +135,47 @@ const getToursWithin = catchAsync(async (req, res, next) => {
       },
     },
   });
+
+  res.status(200).json({
+    status: 'success',
+    result: tours.length,
+    data: tours,
+  });
+});
+
+// Measure each tour's start location from the supplied point, nearest first.
+const getToursDistances = catchAsync(async (req, res, next) => {
+  const { latlng, unit } = req.params;
+
+  if (!latlng || !unit) {
+    return next(
+      new AppError('Please provide latitude, longitude, and unit', 400),
+    );
+  }
+
+  // GeoJSON distances are in meters; convert the result to miles or kilometers.
+  const distanceMultiplier = unit === 'mi' ? 0.000621371 : 0.001;
+  const [lat, lng] = latlng.split(',').map(Number);
+
+  // $geoNear must remain the first stage and needs the startLocation 2dsphere index.
+  // The model's aggregate hook adds the secret-tour filter inside $geoNear.query.
+  const tours = await TourModel.aggregate([
+    {
+      $geoNear: {
+        // Reverse the URL's latitude,longitude order for the GeoJSON point.
+        near: { type: 'Point', coordinates: [lng, lat] },
+        distanceField: 'distance',
+        distanceMultiplier: distanceMultiplier,
+      },
+    },
+    {
+      // Keep the distance listing small; MongoDB also includes _id by default.
+      $project: {
+        name: 1,
+        distance: 1,
+      },
+    },
+  ]);
 
   res.status(200).json({
     status: 'success',
@@ -166,4 +210,5 @@ export default {
   getTourStats,
   getMonthlyPlan,
   getToursWithin,
+  getToursDistances,
 };

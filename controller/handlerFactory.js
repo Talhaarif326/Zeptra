@@ -7,10 +7,7 @@ import ApiFeatures from '../utils/apiFeatures.js';
 // Permanently delete the document, or forward a 404 if no document matched.
 const deleteOne = (model) =>
   catchAsync(async (req, res, next) => {
-    // Debug the lookup by comparing the route parameters with the deletion result below.
-    console.log(req.params);
     const doc = await model.findByIdAndDelete(req.params.id);
-    console.log(doc);
 
     if (!doc) {
       return next(new AppError('No document found with that ID', 404));

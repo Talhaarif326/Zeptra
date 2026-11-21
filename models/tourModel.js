@@ -148,16 +148,32 @@ tourSchema.pre(/^(find)/, function () {
 });
 
 // Aggregate middleware: `this` is the aggregation, not a query or document.
-// Filter out secret tours before statistics or monthly-plan stages run.
+// Exclude secret tours from both reports and distance searches.
 tourSchema.pre('aggregate', function () {
-  this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
+  const firstStage = this.pipeline()[0];
+
+  if (firstStage && firstStage.$geoNear) {
+    // MongoDB requires $geoNear first, so merge visibility into its own filter.
+    // Preserve any other conditions already supplied by the distance query.
+    firstStage.$geoNear.query = {
+      ...firstStage.$geoNear.query,
+      secretTour: { $ne: true },
+    };
+  } else {
+    // Ordinary report pipelines can safely begin with a visibility $match.
+    this.pipeline().unshift({ $match: { secretTour: { $ne: true } } });
+  }
 });
 
 // Tour indexes: these declarations describe how MongoDB can look up and order tours.
-// Compound index: lowest price first, then highest average rating among equal prices.
+// Support queries sorted by price ascending and then ratingsAverage descending.
+// The index does not itself apply a sort to query results.
 tourSchema.index({ price: 1, ratingsAverage: -1 });
-// Single-field index for slug lookups; the slug field already declares a unique index.
+// Enforce unique generated slugs and support direct slug lookups in MongoDB.
 tourSchema.index({ slug: 1 }, { unique: true });
+
+// Index GeoJSON start points for spherical searches, including the required $geoNear lookup.
+tourSchema.index({ startLocation: '2dsphere' });
 
 const TourModel = mongoose.model('Tour', tourSchema);
 export default TourModel;

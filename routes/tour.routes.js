@@ -23,9 +23,13 @@ router.route('/monthly-plan/:year').get(tourController.getMonthlyPlan);
 // Fetch one tour with its reviews without requiring a login.
 router.route('/:id').get(tourController.getTourById);
 
+// Public radius search: latlng is latitude,longitude; use mi or km for the distance.
 router
   .route('/within/:distance/:latlng/:unit')
   .get(tourController.getToursWithin);
+
+// Public distance listing: return tour names and distances from the supplied point.
+router.route('/distances/:latlng/:unit').get(tourController.getToursDistances);
 
 // Authenticated routes: list and create accept any active account; changes by ID require admin.
 router.use(authController.protect);

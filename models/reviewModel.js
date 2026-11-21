@@ -30,6 +30,7 @@ const reviewSchema = new mongoose.Schema({
 
 // Compound unique index: MongoDB enforces uniqueness on the (user, tour) pair.
 // A user can review different tours, and a tour can have reviews from different users.
+// Existing duplicate pairs must be resolved before MongoDB can build this index.
 reviewSchema.index({ user: 1, tour: 1 }, { unique: true });
 
 // Query middleware: like the tour's guides hook, this populates a reference on find queries.
@@ -64,7 +65,7 @@ reviewSchema.statics.calcAverageRating = async function (tourId) {
       ratingsQuantity: stats[0].ratingQuantity,
     });
   } else {
-    // Removing the last review leaves no group; clear the previous average and count.
+    // Removing the last review leaves no group; restore the tour's default rating and count.
     await tourModel.findByIdAndUpdate(tourId, {
       ratingsAverage: 4.5,
       ratingsQuantity: 0,
@@ -75,6 +76,7 @@ reviewSchema.statics.calcAverageRating = async function (tourId) {
 // Document middleware: after a save, the review itself supplies the tour ID.
 reviewSchema.post('save', function () {
   // The document's constructor is the Review model that owns the static method.
+  // This hook starts the async recalculation without waiting for its completion.
   this.constructor.calcAverageRating(this.tour);
 });
 
@@ -86,6 +88,8 @@ reviewSchema.pre(/^findOneAnd/, async function () {
 
 // After the write, the saved reference identifies the tour even if the review was deleted.
 reviewSchema.post(/^findOneAnd/, function () {
+  // This assumes the pre-hook found a review; a missing match needs a separate guard.
+  // As in the save hook, the recalculation promise is not awaited or returned.
   this.reviewDoc.constructor.calcAverageRating(this.reviewDoc.tour);
 });
 
