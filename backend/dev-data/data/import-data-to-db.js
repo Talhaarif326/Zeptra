@@ -4,9 +4,9 @@ import 'dotenv/config.js';
 import mongoose from 'mongoose';
 
 import fs from 'fs';
-import TourModel from '../../models/tourModel.js';
-import reviewsModel from '../../models/reviewModel.js';
-import userModel from '../../models/userModel.js';
+import TourModel from '../../src/models/tourModel.js';
+import reviewsModel from '../../src/models/reviewModel.js';
+import userModel from '../../src/models/userModel.js';
 
 // Open a database connection for the one-off import/delete command.
 mongoose

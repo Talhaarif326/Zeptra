@@ -1,12 +1,12 @@
-# Dependencies
-node_modules/
+# Paths are relative to this repository; a leading / anchors a rule here.
 
-# Environment variables (keep the example template trackable)
+# Environment files in any folder; keep example templates trackable
 .env
 .env.*
 !.env.example
 
-# Logs and test/build output
+# Dependencies, logs, and build output
+node_modules/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -17,3 +17,99 @@ build/
 
 # OS files
 .DS_Store
+
+# Flutter
+/frontend/**/*.class
+/frontend/**/*.pyc
+/frontend/**/*.swp
+/frontend/**/.atom/
+/frontend/**/.build/
+/frontend/**/.buildlog/
+/frontend/**/.history
+/frontend/**/.svn/
+/frontend/**/.swiftpm/
+/frontend/**/migrate_working_dir/
+/frontend/**/*.iml
+/frontend/**/*.ipr
+/frontend/**/*.iws
+/frontend/**/.idea/
+/frontend/**/doc/api/
+/frontend/**/ios/Flutter/.last_build_id
+/frontend/**/.dart_tool/
+/frontend/**/.flutter-plugins-dependencies
+/frontend/**/.pub-cache/
+/frontend/**/.pub/
+/frontend/build/
+/frontend/coverage/
+/frontend/**/app.*.symbols
+/frontend/**/app.*.map.json
+/frontend/android/app/debug
+/frontend/android/app/profile
+/frontend/android/app/release
+
+# Android
+/frontend/android/**/gradle-wrapper.jar
+/frontend/android/.gradle
+/frontend/android/captures/
+/frontend/android/gradlew
+/frontend/android/gradlew.bat
+/frontend/android/local.properties
+/frontend/android/**/GeneratedPluginRegistrant.java
+/frontend/android/**/.cxx/
+/frontend/android/**/key.properties
+/frontend/android/**/*.keystore
+/frontend/android/**/*.jks
+
+# iOS
+/frontend/ios/**/dgph
+/frontend/ios/**/*.mode1v3
+/frontend/ios/**/*.mode2v3
+/frontend/ios/**/*.moved-aside
+/frontend/ios/**/*.pbxuser
+/frontend/ios/**/*.perspectivev3
+/frontend/ios/**/*sync/
+/frontend/ios/**/.sconsign.dblite
+/frontend/ios/**/.tags*
+/frontend/ios/**/.vagrant/
+/frontend/ios/**/DerivedData/
+/frontend/ios/**/Icon?
+/frontend/ios/**/Pods/
+/frontend/ios/**/.symlinks/
+/frontend/ios/**/profile
+/frontend/ios/**/xcuserdata
+/frontend/ios/**/.generated/
+/frontend/ios/Flutter/App.framework
+/frontend/ios/Flutter/Flutter.framework
+/frontend/ios/Flutter/Flutter.podspec
+/frontend/ios/Flutter/Generated.xcconfig
+/frontend/ios/Flutter/ephemeral/
+/frontend/ios/Flutter/app.flx
+/frontend/ios/Flutter/app.zip
+/frontend/ios/Flutter/flutter_assets/
+/frontend/ios/Flutter/flutter_export_environment.sh
+/frontend/ios/**/ServiceDefinitions.json
+/frontend/ios/Runner/GeneratedPluginRegistrant.*
+!/frontend/ios/**/default.mode1v3
+!/frontend/ios/**/default.mode2v3
+!/frontend/ios/**/default.pbxuser
+!/frontend/ios/**/default.perspectivev3
+
+# macOS
+/frontend/macos/**/Flutter/ephemeral/
+/frontend/macos/**/Pods/
+/frontend/macos/**/dgph
+/frontend/macos/**/xcuserdata/
+
+# Linux
+/frontend/linux/flutter/ephemeral
+
+# Windows
+/frontend/windows/flutter/ephemeral/
+/frontend/windows/**/*.suo
+/frontend/windows/**/*.user
+/frontend/windows/**/*.userosscache
+/frontend/windows/**/*.sln.docstates
+/frontend/windows/**/x64/
+/frontend/windows/**/x86/
+/frontend/windows/**/*.[Cc]ache
+!/frontend/windows/**/*.[Cc]ache/
