@@ -18,7 +18,7 @@ class SplashScreen extends StatelessWidget {
         },
         listener: (context, state) {
           if (state.isLoading) {
-            Navigator.pushNamed(context, RouteManger.login);
+            Navigator.pushNamed(context, RouteManager.overview);
           }
         },
         child: Scaffold(

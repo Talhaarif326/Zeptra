@@ -1,11 +1,20 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color primary = Color(0xFF087F8C);
-  static const Color background = Color(0xFFF4F8FA);
+  static const Color primary = Color(0xFF6524DF);
+  static const Color secondary = Color(0xFF397DF5);
+  static const Color accent = Color(0xFF08C9E8);
+  static const Color background = Color(0xFFF8F7FD);
   static const Color surface = Colors.white;
   static const Color onPrimary = Colors.white;
-  static const Color textPrimary = Color(0xFF172B3A);
-  static const Color textSecondary = Color(0xFF596D7B);
-  static const Color border = Color(0xFFDCE5EA);
+  static const Color textPrimary = Color(0xFF211344);
+  static const Color textSecondary = Color(0xFF6B6280);
+  static const Color border = Color(0xFFE3DDF2);
+  static const Color primaryLight = Color(0xFFF0EAFE);
+
+  static const LinearGradient brandGradient = LinearGradient(
+    colors: [primary, secondary, accent],
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+  );
 }

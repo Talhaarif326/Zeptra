@@ -59,6 +59,8 @@ class AppSize {
   static const double sizeDouble200 = 200;
   static const double sizeDouble420 = 420;
   static const double bodyLineHeight = 1.5;
+  static const double tourCoverHeight = 220;
+  static const double tourGalleryHeight = 140;
 }
 
 class AppPadding {

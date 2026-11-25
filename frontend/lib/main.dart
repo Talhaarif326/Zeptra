@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/app_theme.dart';
 import 'package:frontend/core/route_manger.dart';
 
 void main() {
@@ -13,7 +14,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Zeptra',
-      initialRoute: RouteManger.splash,
+      theme: AppTheme.light,
+      initialRoute: RouteManager.splash,
       onGenerateRoute: RouteGenerator.onGenerate,
     );
   }
