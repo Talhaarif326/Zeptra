@@ -18,7 +18,11 @@ class SplashScreen extends StatelessWidget {
         },
         listener: (context, state) {
           if (state.isLoading) {
-            Navigator.pushNamed(context, RouteManager.overview);
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              RouteManager.overview,
+              (route) => false,
+            );
           }
         },
         child: Scaffold(
@@ -31,7 +35,6 @@ class SplashScreen extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
-            // child: const Text('Splash Screen'),
           ),
         ),
       ),
