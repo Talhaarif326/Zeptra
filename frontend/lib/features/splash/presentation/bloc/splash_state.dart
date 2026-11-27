@@ -1,5 +1,6 @@
 part of 'splash_bloc.dart';
 
+// Despite its name, isLoading becomes true when the splash delay finishes.
 @freezed
 sealed class SplashState with _$SplashState {
   const factory SplashState({@Default(false) bool isLoading}) = _SplashState;

@@ -3,6 +3,7 @@ import 'package:frontend/core/app_colors.dart';
 import 'package:frontend/core/appsize.dart';
 import 'package:frontend/core/models/tour_model.dart';
 
+// Present details from the selected tour model using bundled images.
 class TourFacts extends StatelessWidget {
   const TourFacts({super.key, required this.tour});
   final TourModel tour;
@@ -32,6 +33,7 @@ class TourFacts extends StatelessWidget {
                   children: [
                     Text(tour.name, style: textTheme.headlineLarge),
                     const SizedBox(height: AppSize.sizeDouble12),
+                    // Keep price and rating side by side while allowing their text to wrap.
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -155,6 +157,7 @@ class TourFacts extends StatelessWidget {
                       tour.startLocation.address,
                       style: textTheme.bodyMedium,
                     ),
+                    // Only show optional sections when the tour supplies their data.
                     if (tour.startDates.isNotEmpty) ...[
                       const SizedBox(height: AppSize.sizeDouble24),
                       Text('Start Dates', style: textTheme.titleLarge),
@@ -165,6 +168,7 @@ class TourFacts extends StatelessWidget {
                         children: [
                           for (final date in tour.startDates)
                             Text(
+                              // Format dates using the locale supplied by MaterialApp.
                               MaterialLocalizations.of(
                                 context,
                               ).formatMediumDate(date),
@@ -173,6 +177,7 @@ class TourFacts extends StatelessWidget {
                         ],
                       ),
                     ],
+                    // Render itinerary stops in the order provided by the tour data.
                     if (tour.locations.isNotEmpty) ...[
                       const Divider(
                         height: AppSize.sizeDouble40,
@@ -208,6 +213,7 @@ class TourFacts extends StatelessWidget {
                           ),
                         ),
                     ],
+                    // Resolve gallery filenames against the same asset directory as tour covers.
                     if (tour.images.isNotEmpty) ...[
                       const Divider(
                         height: AppSize.sizeDouble40,

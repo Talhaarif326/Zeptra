@@ -1,5 +1,6 @@
 part of 'signup_bloc.dart';
 
+// Registration form actions, including both password inputs and their shared toggle.
 @freezed
 sealed class SignupEvent with _$SignupEvent {
   const factory SignupEvent.onNameChange(String name) = _onNameChange;

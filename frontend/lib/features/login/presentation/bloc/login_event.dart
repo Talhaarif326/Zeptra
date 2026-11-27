@@ -1,5 +1,6 @@
 part of 'login_bloc.dart';
 
+// UI actions: update credentials, submit sign-in, or toggle password visibility.
 @freezed
 sealed class LoginEvent with _$LoginEvent {
   const factory LoginEvent.onPasswordChanged({@Default('') String password}) =

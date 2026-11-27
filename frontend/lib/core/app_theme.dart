@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:frontend/core/app_colors.dart';
 import 'package:frontend/core/appsize.dart';
 
+// Centralize typography and Material component styles for a consistent interface.
 class AppTheme {
+  // Use the same uppercase brand treatment on the authentication screens.
   static const TextStyle brandLabel = TextStyle(
     color: AppColors.primary,
     fontWeight: FontWeight.w700,
     letterSpacing: AppSize.sizeDouble3,
   );
 
+  // Seed Material defaults, then override the colors and components used by Zeptra.
   static final ThemeData light = ThemeData(
     colorScheme: ColorScheme.fromSeed(
       seedColor: AppColors.primary,
@@ -77,6 +80,7 @@ class AppTheme {
         borderRadius: BorderRadius.circular(AppSize.sizeDouble10),
       ),
     ),
+    // Share field spacing, borders, and backgrounds across forms.
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: AppColors.surface,
@@ -89,6 +93,7 @@ class AppTheme {
         borderSide: const BorderSide(color: AppColors.border),
       ),
     ),
+    // Give primary actions a consistent height, shape, and label style.
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
         backgroundColor: AppColors.primary,

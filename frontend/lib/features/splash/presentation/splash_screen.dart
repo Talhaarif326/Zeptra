@@ -3,12 +3,14 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/route_manger.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 
+// Show the launch artwork, then enter the overview after the demo delay.
 class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
+      // Start the splash event as soon as the route creates its bloc.
       create: (context) =>
           SplashBloc()..add(const SplashEvent.checkAuthStatus()),
 
@@ -18,6 +20,7 @@ class SplashScreen extends StatelessWidget {
         },
         listener: (context, state) {
           if (state.isLoading) {
+            // Remove splash from the stack so Back cannot return to it.
             Navigator.pushNamedAndRemoveUntil(
               context,
               RouteManager.overview,

@@ -4,7 +4,9 @@ import 'package:frontend/core/app_theme.dart';
 import 'package:frontend/core/appsize.dart';
 import 'package:frontend/core/route_manger.dart';
 import 'package:frontend/features/login/presentation/bloc/login_bloc.dart';
+import 'package:frontend/main.dart';
 
+// Connect the login form to the shared bloc and react to submission results.
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -15,15 +17,20 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => LoginBloc(),
+    // Reuse the locator-owned bloc without closing it when this route is removed.
+    return BlocProvider.value(
+      value: getIt<LoginBloc>(),
+      // Handle navigation and feedback separately from rebuilding form widgets.
       child: BlocListener<LoginBloc, LoginState>(
         listenWhen: (previous, current) =>
             current.isSuccessful != previous.isSuccessful ||
             current.errorMessage != previous.errorMessage,
         listener: (context, state) {
           if (state.isSuccessful) {
-            Navigator.of(context).pushReplacementNamed(RouteManager.home);
+            // Remove previous routes after successful demo sign-in.
+            Navigator.of(
+              context,
+            ).pushNamedAndRemoveUntil(RouteManager.overview, (route) => false);
           } else {
             ScaffoldMessenger.of(
               context,
@@ -36,6 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 }
 
+// Collect credentials and validate their format before dispatching submission.
 class LoginView extends StatelessWidget {
   const LoginView({super.key});
 
@@ -134,6 +142,7 @@ class LoginView extends StatelessWidget {
                   builder: (context, state) {
                     return FilledButton(
                       onPressed: () {
+                        // Field validators must pass before the bloc checks the demo credentials.
                         if (formKey.currentState!.validate()) {
                           context.read<LoginBloc>().add(
                             LoginEvent.onLoginPressed(),

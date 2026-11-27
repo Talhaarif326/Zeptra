@@ -1,5 +1,6 @@
 part of 'signup_bloc.dart';
 
+// Immutable registration input and feedback for the current signup screen.
 @freezed
 sealed class SignupState with _$SignupState {
   const factory SignupState({
@@ -8,6 +9,7 @@ sealed class SignupState with _$SignupState {
     @Default('') String password,
     @Default('') String confirmPassword,
     @Default(false) bool isPasswordVisible,
+    // Demo submission status only; this does not establish a login session.
     @Default(false) bool isSuccessful,
     String? errorMessage,
   }) = _SignupState;

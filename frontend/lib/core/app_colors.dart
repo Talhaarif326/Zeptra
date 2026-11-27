@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+// Shared brand, surface, and text colors used by the theme and individual widgets.
 class AppColors {
   static const Color primary = Color(0xFF6524DF);
   static const Color secondary = Color(0xFF397DF5);
@@ -12,6 +13,7 @@ class AppColors {
   static const Color border = Color(0xFFE3DDF2);
   static const Color primaryLight = Color(0xFFF0EAFE);
 
+  // Blend the three brand colors for surfaces that need a gradient.
   static const LinearGradient brandGradient = LinearGradient(
     colors: [primary, secondary, accent],
     begin: Alignment.centerLeft,

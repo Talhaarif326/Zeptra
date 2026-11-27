@@ -1,11 +1,14 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+// Generated parts provide immutable models, copyWith, and JSON conversion.
 part 'tour_model.freezed.dart';
 part 'tour_model.g.dart';
 
 @freezed
+// Tour data used by the sample-data loader, home cards, and detail screen.
 abstract class TourModel with _$TourModel {
   const factory TourModel({
+    // Map the backend document key to the Dart-facing id property.
     @JsonKey(name: '_id') required String id,
     required String name,
     required int duration,
@@ -19,6 +22,7 @@ abstract class TourModel with _$TourModel {
     required String imageCover,
     required List<String> images,
     required List<DateTime> startDates,
+    // Sample data stores guide IDs rather than expanded user objects.
     required List<String> guides,
     required StartLocation startLocation,
     required List<TourLocation> locations,
@@ -29,6 +33,7 @@ abstract class TourModel with _$TourModel {
 }
 
 @freezed
+// Starting point and address; GeoJSON coordinates use longitude, then latitude.
 abstract class StartLocation with _$StartLocation {
   const factory StartLocation({
     required String description,
@@ -42,6 +47,7 @@ abstract class StartLocation with _$StartLocation {
 }
 
 @freezed
+// An itinerary stop with its location and scheduled tour day.
 abstract class TourLocation with _$TourLocation {
   const factory TourLocation({
     @JsonKey(name: '_id') required String id,

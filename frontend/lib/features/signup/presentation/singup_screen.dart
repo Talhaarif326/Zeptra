@@ -5,6 +5,7 @@ import 'package:frontend/core/appsize.dart';
 import 'package:frontend/core/route_manger.dart';
 import 'package:frontend/features/signup/presentation/bloc/signup_bloc.dart';
 
+// Own the registration bloc and display feedback from demo submissions.
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
 
@@ -15,9 +16,11 @@ class SignupScreen extends StatefulWidget {
 class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) {
+    // Create a fresh form state for this route; the provider closes its bloc on disposal.
     return BlocProvider(
       create: (context) => SignupBloc(),
       child: BlocListener<SignupBloc, SignupState>(
+        // Ignore the state emitted solely to clear a previous feedback message.
         listenWhen: (previous, current) =>
             current.errorMessage != null ||
             current.isSuccessful != previous.isSuccessful,
@@ -44,6 +47,7 @@ class _SignupScreenState extends State<SignupScreen> {
   }
 }
 
+// Validate registration fields in the UI and forward changes to SignupBloc.
 class SignupView extends StatelessWidget {
   const SignupView({super.key});
 
@@ -194,6 +198,7 @@ class SignupView extends StatelessWidget {
                       ),
                       autovalidateMode: AutovalidateMode.onUserInteraction,
                       validator: (value) {
+                        // Compare confirmation with the password currently held by the bloc.
                         final confirmPassword = value?.trim() ?? '';
                         if (confirmPassword.isEmpty) {
                           return 'Please confirm your password';
@@ -214,6 +219,7 @@ class SignupView extends StatelessWidget {
                 const SizedBox(height: AppSize.sizeDouble28),
                 FilledButton(
                   onPressed: () {
+                    // Only submit after the email and both password validators pass.
                     if (formKey.currentState!.validate()) {
                       context.read<SignupBloc>().add(
                         const SignupEvent.onSignupPressed(),
@@ -224,6 +230,7 @@ class SignupView extends StatelessWidget {
                 ),
                 const SizedBox(height: AppSize.sizeDouble24),
                 TextButton(
+                  // Return to the prior route when possible; otherwise replace signup with login.
                   onPressed: () => Navigator.canPop(context)
                       ? Navigator.pop(context)
                       : Navigator.pushReplacementNamed(

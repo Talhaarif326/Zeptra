@@ -1,3 +1,4 @@
+// Reusable sizes for icons, text, spacing, and tour images.
 class AppSize {
   static const int size12 = 12;
   static const int size5 = 5;
@@ -27,6 +28,7 @@ class AppSize {
   static const int size100 = 100;
   static const int size200 = 200;
 
+  // Double values match Flutter layout and typography parameters.
   static const double sizeDouble12 = 12;
   static const double sizeDouble4 = 4;
   static const double sizeDouble5 = 5;
@@ -63,6 +65,7 @@ class AppSize {
   static const double tourGalleryHeight = 140;
 }
 
+// Shared inset values for screen margins and component padding.
 class AppPadding {
   static const double padding12 = 12;
   static const double padding5 = 5;
@@ -80,6 +83,7 @@ class AppPadding {
   static const double padding40 = 40;
 }
 
+// Common timing values available for page transitions.
 class AppDuration {
   static const Duration pageTransition = Duration(milliseconds: 300);
 }
