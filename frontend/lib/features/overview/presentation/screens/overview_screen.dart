@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/features/home/presentation/home_screen.dart';
-import 'package:frontend/features/login/presentation/bloc/login_bloc.dart';
+import 'package:frontend/features/tours/presentation/screens/home_screen.dart';
+import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
 import 'package:frontend/features/overview/presentation/bloc/overview_bloc.dart';
-import 'package:frontend/features/profile/presentation/profile_screen.dart';
-import 'package:frontend/main.dart';
+import 'package:frontend/features/profile/presentation/screens/profile_screen.dart';
+import 'package:frontend/core/di/service_locator.dart';
 
 // Main navigation shell for the Home and Profile screens.
 class OverviewScreen extends StatefulWidget {

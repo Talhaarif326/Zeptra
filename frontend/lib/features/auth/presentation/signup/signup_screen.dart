@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/app_theme.dart';
-import 'package:frontend/core/appsize.dart';
-import 'package:frontend/core/route_manger.dart';
-import 'package:frontend/features/signup/presentation/bloc/signup_bloc.dart';
+import 'package:frontend/core/theme/app_theme.dart';
+import 'package:frontend/core/theme/appsize.dart';
+import 'package:frontend/core/routing/route_manager.dart';
+import 'package:frontend/features/auth/presentation/signup/bloc/signup_bloc.dart';
 
 // Own the registration bloc and display feedback from demo submissions.
 class SignupScreen extends StatefulWidget {

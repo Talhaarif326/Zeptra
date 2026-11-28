@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/core/appsize.dart';
+import 'package:frontend/core/theme/appsize.dart';
 
 // Preview the tour creation fields using the sample payload below.
 class CreateTourBottomSheet {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/core/app_colors.dart';
-import 'package:frontend/core/appsize.dart';
-import 'package:frontend/core/route_manger.dart';
+import 'package:frontend/core/theme/app_colors.dart';
+import 'package:frontend/core/theme/appsize.dart';
+import 'package:frontend/core/routing/route_manager.dart';
 
 // Choose the guest or logged-in layout from the demo login status.
 class ProfileScreen extends StatelessWidget {

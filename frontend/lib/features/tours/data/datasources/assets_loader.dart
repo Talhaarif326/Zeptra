@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
-import 'package:frontend/core/models/tour_model.dart';
+import 'package:frontend/features/tours/data/models/tour_model.dart';
 
 // Read bundled demo tours until the app is connected to the backend.
 class AssetsLoader {

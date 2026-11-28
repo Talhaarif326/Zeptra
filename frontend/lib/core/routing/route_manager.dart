@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/features/home/presentation/home_screen.dart';
-import 'package:frontend/features/login/presentation/login_screen.dart';
-import 'package:frontend/features/overview/presentation/overview_screen.dart';
-import 'package:frontend/features/signup/presentation/singup_screen.dart';
-import 'package:frontend/features/splash/presentation/splash_screen.dart';
-import 'package:frontend/widgets/create_new_tour_widget.dart';
+import 'package:frontend/features/tours/presentation/screens/home_screen.dart';
+import 'package:frontend/features/auth/presentation/login/login_screen.dart';
+import 'package:frontend/features/overview/presentation/screens/overview_screen.dart';
+import 'package:frontend/features/auth/presentation/signup/signup_screen.dart';
+import 'package:frontend/features/splash/presentation/screens/splash_screen.dart';
+import 'package:frontend/features/tours/presentation/screens/create_new_tour_widget.dart';
 
 // Keep named route strings in one place so callers and the route generator agree.
 class RouteManager {

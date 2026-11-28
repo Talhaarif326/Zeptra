@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/route_manger.dart';
+import 'package:frontend/core/routing/route_manager.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 
 // Show the launch artwork, then enter the overview after the demo delay.

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:frontend/core/app_colors.dart';
-import 'package:frontend/core/appsize.dart';
-import 'package:frontend/core/models/tour_model.dart';
+import 'package:frontend/core/theme/app_colors.dart';
+import 'package:frontend/core/theme/appsize.dart';
+import 'package:frontend/features/tours/data/models/tour_model.dart';
 
 // Present details from the selected tour model using bundled images.
 class TourFacts extends StatelessWidget {
