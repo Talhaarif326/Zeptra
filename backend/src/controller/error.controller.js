@@ -1,3 +1,4 @@
+import ApiResponse from '../utils/apiResponse.js';
 import AppError from '../utils/appError.js';
 
 // Database error translators: map known database failures to HTTP 400 errors.
@@ -9,7 +10,10 @@ const handleCastErrorDB = (err) => {
 
 // Report a value rejected by a unique index (MongoDB error 11000).
 const handleDuplicateErrorDB = (err) => {
-  const value = err.errmsg.match(/"([^"]+)"/)[1];
+  const value =
+    Object.values(err.keyValue ?? {}).join(', ') ||
+    err.errmsg?.match(/"([^"]+)"/)?.[1] ||
+    'already exists';
 
   const message = `Duplicate field value: ${value}`;
   return new AppError(message, 400);
@@ -36,27 +40,22 @@ const handleJsonWebTokenExpireError = () => {
 
 // Response helpers: choose how much error detail to return for the current environment.
 const sendDevErrors = (err, res) => {
-  // Development responses include details useful for debugging.
-  res.status(err.statusCode).json({
-    status: err.status,
-    message: err.message,
-    error: err,
-    stack: err.stack,
-  });
+  // Error text belongs in message; there is no resource data on failure.
+  res
+    .status(err.statusCode)
+    .json(new ApiResponse(err.status, err.statusCode, err.message, null));
 };
 
 const sendProdErrors = (err, res) => {
   // Expose expected application errors, but hide unexpected internal failures.
   if (err.operational) {
-    res.status(err.statusCode).json({
-      status: err.status,
-      message: err.message,
-    });
+    res
+      .status(err.statusCode)
+      .json(new ApiResponse(err.status, err.statusCode, err.message, null));
   } else {
-    res.status(500).json({
-      status: 'Error',
-      message: 'something went wrong!',
-    });
+    res
+      .status(500)
+      .json(new ApiResponse('error', 500, 'something went wrong!', null));
   }
 };
 
@@ -68,7 +67,8 @@ const globalErrorHandler = (err, req, res, next) => {
 
   if (process.env.NODE_ENV === 'development') {
     sendDevErrors(err, res);
-  } else if (process.env.NODE_ENV === 'production') {
+  } else {
+    // Also return the JSON envelope when NODE_ENV is unset or used for tests.
     let error = err;
 
     // Translate known library errors into operational errors before responding.

@@ -382,7 +382,8 @@ String toString() {
 /// @nodoc
 mixin _$LoginState {
 
- String get password; String get email; bool get isPasswordVisible; bool get isSuccessful; String? get errorMessage;
+ String get password; String get email; bool get isPasswordVisible; bool get isSuccessful;// Transient submission feedback; the bloc clears it after emitting a result.
+ String? get errorMessage;
 /// Create a copy of LoginState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -579,6 +580,7 @@ class _LoginState implements LoginState {
 @override@JsonKey() final  String email;
 @override@JsonKey() final  bool isPasswordVisible;
 @override@JsonKey() final  bool isSuccessful;
+// Transient submission feedback; the bloc clears it after emitting a result.
 @override@JsonKey() final  String? errorMessage;
 
 /// Create a copy of LoginState

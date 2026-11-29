@@ -11,6 +11,7 @@ import userRouter from './routes/user.routes.js';
 import reviewRouter from './routes/review.routes.js';
 import errrorHandler from './controller/error.controller.js';
 import AppError from './utils/appError.js';
+import ApiResponse from './utils/apiResponse.js';
 
 // Configure the Express application; server.js is responsible for listening on a port.
 const app = express();
@@ -48,7 +49,12 @@ app.use(xss());
 const limiter = rateLimit({
   max: 100,
   windowMs: 60 * 60 * 1000, // 60 minutes
-  message: 'Too many requests from this IP, please try again later.',
+  message: new ApiResponse(
+    'fail',
+    429,
+    'Too many requests from this IP, please try again later.',
+    null,
+  ),
 });
 app.use('/api', limiter);
 

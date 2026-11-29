@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/theme/app_theme.dart';
 import 'package:frontend/core/routing/route_manager.dart';
 
 // Initialize Flutter and register dependencies before building the widget tree.
-void main() {
+void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env');
   setUpLocator();
   runApp(const MyApp());
 }

@@ -5,9 +5,10 @@ import userModel from '../models/userModel.js';
 import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
 import sendEmail from '../utils/email.js';
+import ApiResponse from '../utils/apiResponse.js';
 
 // Sign a JWT and return the standard success response for signup, login, and password changes.
-const jwtTokenCreationAndSendingResponse = (user, statusCode, res) => {
+const jwtTokenCreationAndSendingResponse = (user, statusCode, res, message) => {
   const token = jwt.sign({ id: user.id }, process.env.JWT_SECRET, {
     expiresIn: process.env.JWT_EXPIRES_IN,
   });
@@ -18,16 +19,12 @@ const jwtTokenCreationAndSendingResponse = (user, statusCode, res) => {
 
   if (process.env.NODE_ENV === 'production') cookieOption.secure = true;
   res.cookie('jwt', token, cookieOption);
-  res.status(statusCode).json({
-    status: 'success',
-    token,
-    data: {
-      user: {
-        name: user.name,
-        email: user.email,
-      },
-    },
-  });
+  res.status(statusCode).json(
+    new ApiResponse('success', statusCode, message, {
+      token,
+      user: { name: user.name, email: user.email },
+    }),
+  );
 };
 
 // Public session handlers: both issue a JWT, but only signup creates a user.
@@ -41,7 +38,12 @@ const signUp = catchAsync(async (req, res, next) => {
     confirmPassword,
   });
   // Issue new JWT token and send response
-  jwtTokenCreationAndSendingResponse(user, 201, res);
+  jwtTokenCreationAndSendingResponse(
+    user,
+    201,
+    res,
+    'Account created successfully.',
+  );
 });
 
 // Authenticate an existing account without revealing which credential was incorrect.
@@ -54,7 +56,7 @@ const login = catchAsync(async (req, res, next) => {
     return next(new AppError('Incorrect email or password', 401));
   }
   // Issue new JWT token and send response
-  jwtTokenCreationAndSendingResponse(user, 201, res);
+  jwtTokenCreationAndSendingResponse(user, 201, res, 'Logged in successfully.');
 });
 
 // Access middleware: protect establishes identity; restrictTo checks that identity's role.
@@ -135,10 +137,9 @@ const forgotPassword = catchAsync(async (req, res, next) => {
       message,
     });
 
-    res.status(200).json({
-      status: 'success',
-      message: 'Token sent to email!',
-    });
+    res
+      .status(200)
+      .json(new ApiResponse('success', 200, 'Token sent to email!', null));
   } catch (err) {
     user.passwordResetToken = undefined;
     user.passwordResetExpires = undefined;
@@ -185,7 +186,12 @@ const resetPassword = catchAsync(async (req, res, next) => {
 
   // Saving the password updates its change date through model middleware;
   // issue a fresh JWT so the user is logged in after resetting it.
-  jwtTokenCreationAndSendingResponse(user, 201, res);
+  jwtTokenCreationAndSendingResponse(
+    user,
+    201,
+    res,
+    'Password reset successfully.',
+  );
 });
 
 // Change the signed-in user's password after verifying their current one.
@@ -216,7 +222,12 @@ const updatePassword = catchAsync(async (req, res, next) => {
   await user.save();
 
   // Return a token issued after the new password was saved.
-  jwtTokenCreationAndSendingResponse(user, 201, res);
+  jwtTokenCreationAndSendingResponse(
+    user,
+    201,
+    res,
+    'Password updated successfully.',
+  );
 });
 
 export default {

@@ -1,0 +1,172 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/core/theme/app_theme.dart';
+import 'package:frontend/core/theme/appsize.dart';
+import 'package:frontend/core/routing/route_manager.dart';
+import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
+import 'package:frontend/core/di/service_locator.dart';
+
+// Connect the login form to the shared bloc and react to submission results.
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  @override
+  Widget build(BuildContext context) {
+    // Reuse the locator-owned bloc without closing it when this route is removed.
+    return BlocProvider.value(
+      value: getIt<LoginBloc>(),
+      // Handle navigation and feedback separately from rebuilding form widgets.
+      child: BlocListener<LoginBloc, LoginState>(
+        listenWhen: (previous, current) =>
+            current.isSuccessful != previous.isSuccessful ||
+            current.errorMessage != previous.errorMessage,
+        listener: (context, state) {
+          if (state.isSuccessful) {
+            // Remove previous routes after successful demo sign-in.
+            Navigator.of(
+              context,
+            ).pushNamedAndRemoveUntil(RouteManager.overview, (route) => false);
+          } else {
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
+          }
+        },
+        child: LoginView(),
+      ),
+    );
+  }
+}
+
+// Collect credentials and validate their format before dispatching submission.
+class LoginView extends StatelessWidget {
+  const LoginView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final formKey = GlobalKey<FormState>();
+
+    return Scaffold(
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppPadding.padding24,
+            vertical: AppPadding.padding32,
+          ),
+          child: Form(
+            key: formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const Text('ZEPTRA', style: AppTheme.brandLabel),
+                const SizedBox(height: AppSize.sizeDouble32),
+                Text('Welcome back', style: theme.textTheme.headlineLarge),
+                const SizedBox(height: AppSize.sizeDouble10),
+                const Text('Sign in to your account to get started.'),
+                const SizedBox(height: AppSize.sizeDouble32),
+                TextFormField(
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  autofillHints: const [AutofillHints.email],
+                  autocorrect: false,
+                  decoration: const InputDecoration(
+                    labelText: 'Email address',
+                    hintText: 'you@example.com',
+                    prefixIcon: Icon(Icons.mail_outline_rounded),
+                  ),
+                  autovalidateMode: AutovalidateMode.onUserInteraction,
+                  validator: (value) {
+                    final email = value?.trim() ?? '';
+                    if (email.isEmpty) {
+                      return 'Enter your email address.';
+                    }
+                    if (!RegExp(
+                      r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
+                    ).hasMatch(email)) {
+                      return 'Enter a valid email address.';
+                    }
+                    return null;
+                  },
+                  onChanged: (value) {
+                    context.read<LoginBloc>().add(
+                      LoginEvent.onEmailChanged(email: value),
+                    );
+                  },
+                ),
+
+                const SizedBox(height: AppSize.sizeDouble20),
+                BlocBuilder<LoginBloc, LoginState>(
+                  builder: (context, state) {
+                    return TextFormField(
+                      obscureText: !state.isPasswordVisible,
+                      autocorrect: false,
+                      enableSuggestions: false,
+                      textInputAction: TextInputAction.done,
+                      autofillHints: const [AutofillHints.password],
+                      decoration: InputDecoration(
+                        labelText: 'Password',
+                        prefixIcon: const Icon(Icons.lock_outline_rounded),
+                        suffixIcon: IconButton(
+                          tooltip: !state.isPasswordVisible
+                              ? 'Show password'
+                              : 'Hide password',
+                          onPressed: () => context.read<LoginBloc>().add(
+                            LoginEvent.onPasswordToggle(),
+                          ),
+                          icon: Icon(
+                            state.isPasswordVisible
+                                ? Icons.visibility_outlined
+                                : Icons.visibility_off_outlined,
+                          ),
+                        ),
+                      ),
+                      validator: (value) => value == null || value.isEmpty
+                          ? 'Enter your password.'
+                          : null,
+                      onChanged: (value) {
+                        context.read<LoginBloc>().add(
+                          LoginEvent.onPasswordChanged(password: value),
+                        );
+                      },
+                    );
+                  },
+                ),
+                const SizedBox(height: AppSize.sizeDouble28),
+                BlocBuilder<LoginBloc, LoginState>(
+                  builder: (context, state) {
+                    return FilledButton(
+                      onPressed: () {
+                        // Field validators must pass before the bloc checks the demo credentials.
+                        if (formKey.currentState!.validate()) {
+                          context.read<LoginBloc>().add(
+                            LoginEvent.onLoginPressed(),
+                          );
+                        }
+                      },
+                      child: const Text('Sign in'),
+                    );
+                  },
+                ),
+                const SizedBox(height: AppSize.sizeDouble24),
+                TextButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, RouteManager.register),
+                  child: const Text(
+                    'New to Zeptra? Create an account',
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

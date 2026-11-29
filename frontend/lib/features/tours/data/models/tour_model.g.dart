@@ -22,7 +22,9 @@ _TourModel _$TourModelFromJson(Map<String, dynamic> json) => _TourModel(
   startDates: (json['startDates'] as List<dynamic>)
       .map((e) => DateTime.parse(e as String))
       .toList(),
-  guides: (json['guides'] as List<dynamic>).map((e) => e as String).toList(),
+  guides: (json['guides'] as List<dynamic>)
+      .map((e) => e as Map<String, dynamic>)
+      .toList(),
   startLocation: StartLocation.fromJson(
     json['startLocation'] as Map<String, dynamic>,
   ),

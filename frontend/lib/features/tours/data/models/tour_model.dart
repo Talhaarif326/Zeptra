@@ -5,7 +5,7 @@ part 'tour_model.freezed.dart';
 part 'tour_model.g.dart';
 
 @freezed
-// Tour data used by the sample-data loader, home cards, and detail screen.
+// Represent the tour JSON returned inside the backend response data.
 abstract class TourModel with _$TourModel {
   const factory TourModel({
     // Map the backend document key to the Dart-facing id property.
@@ -22,8 +22,8 @@ abstract class TourModel with _$TourModel {
     required String imageCover,
     required List<String> images,
     required List<DateTime> startDates,
-    // Sample data stores guide IDs rather than expanded user objects.
-    required List<String> guides,
+    // The backend currently populates each guide as a JSON object.
+    required List<Map<String, dynamic>> guides,
     required StartLocation startLocation,
     required List<TourLocation> locations,
   }) = _TourModel;

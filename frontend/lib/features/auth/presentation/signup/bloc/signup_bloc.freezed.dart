@@ -526,7 +526,8 @@ String toString() {
 /// @nodoc
 mixin _$SignupState {
 
- String get name; String get email; String get password; String get confirmPassword; bool get isPasswordVisible; bool get isSuccessful; String? get errorMessage;
+ String get name; String get email; String get password; String get confirmPassword; bool get isPasswordVisible;// Demo submission status only; this does not establish a login session.
+ bool get isSuccessful; String? get errorMessage;
 /// Create a copy of SignupState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -726,6 +727,7 @@ class _SignupState implements SignupState {
 @override@JsonKey() final  String password;
 @override@JsonKey() final  String confirmPassword;
 @override@JsonKey() final  bool isPasswordVisible;
+// Demo submission status only; this does not establish a login session.
 @override@JsonKey() final  bool isSuccessful;
 @override final  String? errorMessage;
 

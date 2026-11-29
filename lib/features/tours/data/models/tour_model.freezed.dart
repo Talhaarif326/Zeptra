@@ -1,0 +1,928 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'tour_model.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$TourModel {
+
+// Map the backend document key to the Dart-facing id property.
+@JsonKey(name: '_id') String get id; String get name; int get duration; int get maxGroupSize; String get difficulty; double get ratingsAverage; int get ratingsQuantity; double get price; String get summary; String get description; String get imageCover; List<String> get images; List<DateTime> get startDates;// Sample data stores guide IDs rather than expanded user objects.
+ List<Map<String, dynamic>> get guides; StartLocation get startLocation; List<TourLocation> get locations;
+/// Create a copy of TourModel
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TourModelCopyWith<TourModel> get copyWith => _$TourModelCopyWithImpl<TourModel>(this as TourModel, _$identity);
+
+  /// Serializes this TourModel to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TourModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.maxGroupSize, maxGroupSize) || other.maxGroupSize == maxGroupSize)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.ratingsAverage, ratingsAverage) || other.ratingsAverage == ratingsAverage)&&(identical(other.ratingsQuantity, ratingsQuantity) || other.ratingsQuantity == ratingsQuantity)&&(identical(other.price, price) || other.price == price)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.imageCover, imageCover) || other.imageCover == imageCover)&&const DeepCollectionEquality().equals(other.images, images)&&const DeepCollectionEquality().equals(other.startDates, startDates)&&const DeepCollectionEquality().equals(other.guides, guides)&&(identical(other.startLocation, startLocation) || other.startLocation == startLocation)&&const DeepCollectionEquality().equals(other.locations, locations));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,name,duration,maxGroupSize,difficulty,ratingsAverage,ratingsQuantity,price,summary,description,imageCover,const DeepCollectionEquality().hash(images),const DeepCollectionEquality().hash(startDates),const DeepCollectionEquality().hash(guides),startLocation,const DeepCollectionEquality().hash(locations));
+
+@override
+String toString() {
+  return 'TourModel(id: $id, name: $name, duration: $duration, maxGroupSize: $maxGroupSize, difficulty: $difficulty, ratingsAverage: $ratingsAverage, ratingsQuantity: $ratingsQuantity, price: $price, summary: $summary, description: $description, imageCover: $imageCover, images: $images, startDates: $startDates, guides: $guides, startLocation: $startLocation, locations: $locations)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TourModelCopyWith<$Res>  {
+  factory $TourModelCopyWith(TourModel value, $Res Function(TourModel) _then) = _$TourModelCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: '_id') String id, String name, int duration, int maxGroupSize, String difficulty, double ratingsAverage, int ratingsQuantity, double price, String summary, String description, String imageCover, List<String> images, List<DateTime> startDates, List<Map<String, dynamic>> guides, StartLocation startLocation, List<TourLocation> locations
+});
+
+
+$StartLocationCopyWith<$Res> get startLocation;
+
+}
+/// @nodoc
+class _$TourModelCopyWithImpl<$Res>
+    implements $TourModelCopyWith<$Res> {
+  _$TourModelCopyWithImpl(this._self, this._then);
+
+  final TourModel _self;
+  final $Res Function(TourModel) _then;
+
+/// Create a copy of TourModel
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? duration = null,Object? maxGroupSize = null,Object? difficulty = null,Object? ratingsAverage = null,Object? ratingsQuantity = null,Object? price = null,Object? summary = null,Object? description = null,Object? imageCover = null,Object? images = null,Object? startDates = null,Object? guides = null,Object? startLocation = null,Object? locations = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
+as int,maxGroupSize: null == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
+as int,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
+as String,ratingsAverage: null == ratingsAverage ? _self.ratingsAverage : ratingsAverage // ignore: cast_nullable_to_non_nullable
+as double,ratingsQuantity: null == ratingsQuantity ? _self.ratingsQuantity : ratingsQuantity // ignore: cast_nullable_to_non_nullable
+as int,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as double,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,imageCover: null == imageCover ? _self.imageCover : imageCover // ignore: cast_nullable_to_non_nullable
+as String,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
+as List<String>,startDates: null == startDates ? _self.startDates : startDates // ignore: cast_nullable_to_non_nullable
+as List<DateTime>,guides: null == guides ? _self.guides : guides // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,startLocation: null == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
+as StartLocation,locations: null == locations ? _self.locations : locations // ignore: cast_nullable_to_non_nullable
+as List<TourLocation>,
+  ));
+}
+/// Create a copy of TourModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$StartLocationCopyWith<$Res> get startLocation {
+  
+  return $StartLocationCopyWith<$Res>(_self.startLocation, (value) {
+    return _then(_self.copyWith(startLocation: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [TourModel].
+extension TourModelPatterns on TourModel {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TourModel value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TourModel() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TourModel value)  $default,){
+final _that = this;
+switch (_that) {
+case _TourModel():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TourModel value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TourModel() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocation startLocation,  List<TourLocation> locations)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TourModel() when $default != null:
+return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocation startLocation,  List<TourLocation> locations)  $default,) {final _that = this;
+switch (_that) {
+case _TourModel():
+return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocation startLocation,  List<TourLocation> locations)?  $default,) {final _that = this;
+switch (_that) {
+case _TourModel() when $default != null:
+return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _TourModel implements TourModel {
+  const _TourModel({@JsonKey(name: '_id') required this.id, required this.name, required this.duration, required this.maxGroupSize, required this.difficulty, required this.ratingsAverage, required this.ratingsQuantity, required this.price, required this.summary, required this.description, required this.imageCover, required final  List<String> images, required final  List<DateTime> startDates, required final  List<Map<String, dynamic>> guides, required this.startLocation, required final  List<TourLocation> locations}): _images = images,_startDates = startDates,_guides = guides,_locations = locations;
+  factory _TourModel.fromJson(Map<String, dynamic> json) => _$TourModelFromJson(json);
+
+// Map the backend document key to the Dart-facing id property.
+@override@JsonKey(name: '_id') final  String id;
+@override final  String name;
+@override final  int duration;
+@override final  int maxGroupSize;
+@override final  String difficulty;
+@override final  double ratingsAverage;
+@override final  int ratingsQuantity;
+@override final  double price;
+@override final  String summary;
+@override final  String description;
+@override final  String imageCover;
+ final  List<String> _images;
+@override List<String> get images {
+  if (_images is EqualUnmodifiableListView) return _images;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_images);
+}
+
+ final  List<DateTime> _startDates;
+@override List<DateTime> get startDates {
+  if (_startDates is EqualUnmodifiableListView) return _startDates;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_startDates);
+}
+
+// Sample data stores guide IDs rather than expanded user objects.
+ final  List<Map<String, dynamic>> _guides;
+// Sample data stores guide IDs rather than expanded user objects.
+@override List<Map<String, dynamic>> get guides {
+  if (_guides is EqualUnmodifiableListView) return _guides;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_guides);
+}
+
+@override final  StartLocation startLocation;
+ final  List<TourLocation> _locations;
+@override List<TourLocation> get locations {
+  if (_locations is EqualUnmodifiableListView) return _locations;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_locations);
+}
+
+
+/// Create a copy of TourModel
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TourModelCopyWith<_TourModel> get copyWith => __$TourModelCopyWithImpl<_TourModel>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TourModelToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TourModel&&(identical(other.id, id) || other.id == id)&&(identical(other.name, name) || other.name == name)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.maxGroupSize, maxGroupSize) || other.maxGroupSize == maxGroupSize)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.ratingsAverage, ratingsAverage) || other.ratingsAverage == ratingsAverage)&&(identical(other.ratingsQuantity, ratingsQuantity) || other.ratingsQuantity == ratingsQuantity)&&(identical(other.price, price) || other.price == price)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.imageCover, imageCover) || other.imageCover == imageCover)&&const DeepCollectionEquality().equals(other._images, _images)&&const DeepCollectionEquality().equals(other._startDates, _startDates)&&const DeepCollectionEquality().equals(other._guides, _guides)&&(identical(other.startLocation, startLocation) || other.startLocation == startLocation)&&const DeepCollectionEquality().equals(other._locations, _locations));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,name,duration,maxGroupSize,difficulty,ratingsAverage,ratingsQuantity,price,summary,description,imageCover,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_startDates),const DeepCollectionEquality().hash(_guides),startLocation,const DeepCollectionEquality().hash(_locations));
+
+@override
+String toString() {
+  return 'TourModel(id: $id, name: $name, duration: $duration, maxGroupSize: $maxGroupSize, difficulty: $difficulty, ratingsAverage: $ratingsAverage, ratingsQuantity: $ratingsQuantity, price: $price, summary: $summary, description: $description, imageCover: $imageCover, images: $images, startDates: $startDates, guides: $guides, startLocation: $startLocation, locations: $locations)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$TourModelCopyWith<$Res> implements $TourModelCopyWith<$Res> {
+  factory _$TourModelCopyWith(_TourModel value, $Res Function(_TourModel) _then) = __$TourModelCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: '_id') String id, String name, int duration, int maxGroupSize, String difficulty, double ratingsAverage, int ratingsQuantity, double price, String summary, String description, String imageCover, List<String> images, List<DateTime> startDates, List<Map<String, dynamic>> guides, StartLocation startLocation, List<TourLocation> locations
+});
+
+
+@override $StartLocationCopyWith<$Res> get startLocation;
+
+}
+/// @nodoc
+class __$TourModelCopyWithImpl<$Res>
+    implements _$TourModelCopyWith<$Res> {
+  __$TourModelCopyWithImpl(this._self, this._then);
+
+  final _TourModel _self;
+  final $Res Function(_TourModel) _then;
+
+/// Create a copy of TourModel
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? duration = null,Object? maxGroupSize = null,Object? difficulty = null,Object? ratingsAverage = null,Object? ratingsQuantity = null,Object? price = null,Object? summary = null,Object? description = null,Object? imageCover = null,Object? images = null,Object? startDates = null,Object? guides = null,Object? startLocation = null,Object? locations = null,}) {
+  return _then(_TourModel(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
+as int,maxGroupSize: null == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
+as int,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
+as String,ratingsAverage: null == ratingsAverage ? _self.ratingsAverage : ratingsAverage // ignore: cast_nullable_to_non_nullable
+as double,ratingsQuantity: null == ratingsQuantity ? _self.ratingsQuantity : ratingsQuantity // ignore: cast_nullable_to_non_nullable
+as int,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as double,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,imageCover: null == imageCover ? _self.imageCover : imageCover // ignore: cast_nullable_to_non_nullable
+as String,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
+as List<String>,startDates: null == startDates ? _self._startDates : startDates // ignore: cast_nullable_to_non_nullable
+as List<DateTime>,guides: null == guides ? _self._guides : guides // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,startLocation: null == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
+as StartLocation,locations: null == locations ? _self._locations : locations // ignore: cast_nullable_to_non_nullable
+as List<TourLocation>,
+  ));
+}
+
+/// Create a copy of TourModel
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$StartLocationCopyWith<$Res> get startLocation {
+  
+  return $StartLocationCopyWith<$Res>(_self.startLocation, (value) {
+    return _then(_self.copyWith(startLocation: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$StartLocation {
+
+ String get description; String get type; List<double> get coordinates; String get address;
+/// Create a copy of StartLocation
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$StartLocationCopyWith<StartLocation> get copyWith => _$StartLocationCopyWithImpl<StartLocation>(this as StartLocation, _$identity);
+
+  /// Serializes this StartLocation to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StartLocation&&(identical(other.description, description) || other.description == description)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.coordinates, coordinates)&&(identical(other.address, address) || other.address == address));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,description,type,const DeepCollectionEquality().hash(coordinates),address);
+
+@override
+String toString() {
+  return 'StartLocation(description: $description, type: $type, coordinates: $coordinates, address: $address)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $StartLocationCopyWith<$Res>  {
+  factory $StartLocationCopyWith(StartLocation value, $Res Function(StartLocation) _then) = _$StartLocationCopyWithImpl;
+@useResult
+$Res call({
+ String description, String type, List<double> coordinates, String address
+});
+
+
+
+
+}
+/// @nodoc
+class _$StartLocationCopyWithImpl<$Res>
+    implements $StartLocationCopyWith<$Res> {
+  _$StartLocationCopyWithImpl(this._self, this._then);
+
+  final StartLocation _self;
+  final $Res Function(StartLocation) _then;
+
+/// Create a copy of StartLocation
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? description = null,Object? type = null,Object? coordinates = null,Object? address = null,}) {
+  return _then(_self.copyWith(
+description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,coordinates: null == coordinates ? _self.coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as List<double>,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [StartLocation].
+extension StartLocationPatterns on StartLocation {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _StartLocation value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _StartLocation() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _StartLocation value)  $default,){
+final _that = this;
+switch (_that) {
+case _StartLocation():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _StartLocation value)?  $default,){
+final _that = this;
+switch (_that) {
+case _StartLocation() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String description,  String type,  List<double> coordinates,  String address)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _StartLocation() when $default != null:
+return $default(_that.description,_that.type,_that.coordinates,_that.address);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String description,  String type,  List<double> coordinates,  String address)  $default,) {final _that = this;
+switch (_that) {
+case _StartLocation():
+return $default(_that.description,_that.type,_that.coordinates,_that.address);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String description,  String type,  List<double> coordinates,  String address)?  $default,) {final _that = this;
+switch (_that) {
+case _StartLocation() when $default != null:
+return $default(_that.description,_that.type,_that.coordinates,_that.address);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _StartLocation implements StartLocation {
+  const _StartLocation({required this.description, required this.type, required final  List<double> coordinates, required this.address}): _coordinates = coordinates;
+  factory _StartLocation.fromJson(Map<String, dynamic> json) => _$StartLocationFromJson(json);
+
+@override final  String description;
+@override final  String type;
+ final  List<double> _coordinates;
+@override List<double> get coordinates {
+  if (_coordinates is EqualUnmodifiableListView) return _coordinates;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_coordinates);
+}
+
+@override final  String address;
+
+/// Create a copy of StartLocation
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$StartLocationCopyWith<_StartLocation> get copyWith => __$StartLocationCopyWithImpl<_StartLocation>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$StartLocationToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartLocation&&(identical(other.description, description) || other.description == description)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other._coordinates, _coordinates)&&(identical(other.address, address) || other.address == address));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,description,type,const DeepCollectionEquality().hash(_coordinates),address);
+
+@override
+String toString() {
+  return 'StartLocation(description: $description, type: $type, coordinates: $coordinates, address: $address)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$StartLocationCopyWith<$Res> implements $StartLocationCopyWith<$Res> {
+  factory _$StartLocationCopyWith(_StartLocation value, $Res Function(_StartLocation) _then) = __$StartLocationCopyWithImpl;
+@override @useResult
+$Res call({
+ String description, String type, List<double> coordinates, String address
+});
+
+
+
+
+}
+/// @nodoc
+class __$StartLocationCopyWithImpl<$Res>
+    implements _$StartLocationCopyWith<$Res> {
+  __$StartLocationCopyWithImpl(this._self, this._then);
+
+  final _StartLocation _self;
+  final $Res Function(_StartLocation) _then;
+
+/// Create a copy of StartLocation
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? description = null,Object? type = null,Object? coordinates = null,Object? address = null,}) {
+  return _then(_StartLocation(
+description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,coordinates: null == coordinates ? _self._coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as List<double>,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$TourLocation {
+
+@JsonKey(name: '_id') String get id; String get description; String get type; List<double> get coordinates; int get day;
+/// Create a copy of TourLocation
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TourLocationCopyWith<TourLocation> get copyWith => _$TourLocationCopyWithImpl<TourLocation>(this as TourLocation, _$identity);
+
+  /// Serializes this TourLocation to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TourLocation&&(identical(other.id, id) || other.id == id)&&(identical(other.description, description) || other.description == description)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.coordinates, coordinates)&&(identical(other.day, day) || other.day == day));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,description,type,const DeepCollectionEquality().hash(coordinates),day);
+
+@override
+String toString() {
+  return 'TourLocation(id: $id, description: $description, type: $type, coordinates: $coordinates, day: $day)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TourLocationCopyWith<$Res>  {
+  factory $TourLocationCopyWith(TourLocation value, $Res Function(TourLocation) _then) = _$TourLocationCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(name: '_id') String id, String description, String type, List<double> coordinates, int day
+});
+
+
+
+
+}
+/// @nodoc
+class _$TourLocationCopyWithImpl<$Res>
+    implements $TourLocationCopyWith<$Res> {
+  _$TourLocationCopyWithImpl(this._self, this._then);
+
+  final TourLocation _self;
+  final $Res Function(TourLocation) _then;
+
+/// Create a copy of TourLocation
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? description = null,Object? type = null,Object? coordinates = null,Object? day = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,coordinates: null == coordinates ? _self.coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as List<double>,day: null == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [TourLocation].
+extension TourLocationPatterns on TourLocation {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TourLocation value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TourLocation() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TourLocation value)  $default,){
+final _that = this;
+switch (_that) {
+case _TourLocation():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TourLocation value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TourLocation() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String description,  String type,  List<double> coordinates,  int day)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TourLocation() when $default != null:
+return $default(_that.id,_that.description,_that.type,_that.coordinates,_that.day);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String description,  String type,  List<double> coordinates,  int day)  $default,) {final _that = this;
+switch (_that) {
+case _TourLocation():
+return $default(_that.id,_that.description,_that.type,_that.coordinates,_that.day);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String id,  String description,  String type,  List<double> coordinates,  int day)?  $default,) {final _that = this;
+switch (_that) {
+case _TourLocation() when $default != null:
+return $default(_that.id,_that.description,_that.type,_that.coordinates,_that.day);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _TourLocation implements TourLocation {
+  const _TourLocation({@JsonKey(name: '_id') required this.id, required this.description, required this.type, required final  List<double> coordinates, required this.day}): _coordinates = coordinates;
+  factory _TourLocation.fromJson(Map<String, dynamic> json) => _$TourLocationFromJson(json);
+
+@override@JsonKey(name: '_id') final  String id;
+@override final  String description;
+@override final  String type;
+ final  List<double> _coordinates;
+@override List<double> get coordinates {
+  if (_coordinates is EqualUnmodifiableListView) return _coordinates;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_coordinates);
+}
+
+@override final  int day;
+
+/// Create a copy of TourLocation
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TourLocationCopyWith<_TourLocation> get copyWith => __$TourLocationCopyWithImpl<_TourLocation>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TourLocationToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TourLocation&&(identical(other.id, id) || other.id == id)&&(identical(other.description, description) || other.description == description)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other._coordinates, _coordinates)&&(identical(other.day, day) || other.day == day));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,description,type,const DeepCollectionEquality().hash(_coordinates),day);
+
+@override
+String toString() {
+  return 'TourLocation(id: $id, description: $description, type: $type, coordinates: $coordinates, day: $day)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$TourLocationCopyWith<$Res> implements $TourLocationCopyWith<$Res> {
+  factory _$TourLocationCopyWith(_TourLocation value, $Res Function(_TourLocation) _then) = __$TourLocationCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(name: '_id') String id, String description, String type, List<double> coordinates, int day
+});
+
+
+
+
+}
+/// @nodoc
+class __$TourLocationCopyWithImpl<$Res>
+    implements _$TourLocationCopyWith<$Res> {
+  __$TourLocationCopyWithImpl(this._self, this._then);
+
+  final _TourLocation _self;
+  final $Res Function(_TourLocation) _then;
+
+/// Create a copy of TourLocation
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? description = null,Object? type = null,Object? coordinates = null,Object? day = null,}) {
+  return _then(_TourLocation(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String,coordinates: null == coordinates ? _self._coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as List<double>,day: null == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+// dart format on

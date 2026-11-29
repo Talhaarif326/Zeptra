@@ -15,7 +15,9 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TourModel {
 
-@JsonKey(name: '_id') String get id; String get name; int get duration; int get maxGroupSize; String get difficulty; double get ratingsAverage; int get ratingsQuantity; double get price; String get summary; String get description; String get imageCover; List<String> get images; List<DateTime> get startDates; List<String> get guides; StartLocation get startLocation; List<TourLocation> get locations;
+// Map the backend document key to the Dart-facing id property.
+@JsonKey(name: '_id') String get id; String get name; int get duration; int get maxGroupSize; String get difficulty; double get ratingsAverage; int get ratingsQuantity; double get price; String get summary; String get description; String get imageCover; List<String> get images; List<DateTime> get startDates;// Sample data stores guide IDs rather than expanded user objects.
+ List<Map<String, dynamic>> get guides; StartLocation get startLocation; List<TourLocation> get locations;
 /// Create a copy of TourModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,7 +50,7 @@ abstract mixin class $TourModelCopyWith<$Res>  {
   factory $TourModelCopyWith(TourModel value, $Res Function(TourModel) _then) = _$TourModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: '_id') String id, String name, int duration, int maxGroupSize, String difficulty, double ratingsAverage, int ratingsQuantity, double price, String summary, String description, String imageCover, List<String> images, List<DateTime> startDates, List<String> guides, StartLocation startLocation, List<TourLocation> locations
+@JsonKey(name: '_id') String id, String name, int duration, int maxGroupSize, String difficulty, double ratingsAverage, int ratingsQuantity, double price, String summary, String description, String imageCover, List<String> images, List<DateTime> startDates, List<Map<String, dynamic>> guides, StartLocation startLocation, List<TourLocation> locations
 });
 
 
@@ -81,7 +83,7 @@ as String,imageCover: null == imageCover ? _self.imageCover : imageCover // igno
 as String,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
 as List<String>,startDates: null == startDates ? _self.startDates : startDates // ignore: cast_nullable_to_non_nullable
 as List<DateTime>,guides: null == guides ? _self.guides : guides // ignore: cast_nullable_to_non_nullable
-as List<String>,startLocation: null == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,startLocation: null == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
 as StartLocation,locations: null == locations ? _self.locations : locations // ignore: cast_nullable_to_non_nullable
 as List<TourLocation>,
   ));
@@ -177,7 +179,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<String> guides,  StartLocation startLocation,  List<TourLocation> locations)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocation startLocation,  List<TourLocation> locations)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TourModel() when $default != null:
 return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
@@ -198,7 +200,7 @@ return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.diff
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<String> guides,  StartLocation startLocation,  List<TourLocation> locations)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocation startLocation,  List<TourLocation> locations)  $default,) {final _that = this;
 switch (_that) {
 case _TourModel():
 return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
@@ -218,7 +220,7 @@ return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.diff
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<String> guides,  StartLocation startLocation,  List<TourLocation> locations)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocation startLocation,  List<TourLocation> locations)?  $default,) {final _that = this;
 switch (_that) {
 case _TourModel() when $default != null:
 return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
@@ -233,9 +235,10 @@ return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.diff
 @JsonSerializable()
 
 class _TourModel implements TourModel {
-  const _TourModel({@JsonKey(name: '_id') required this.id, required this.name, required this.duration, required this.maxGroupSize, required this.difficulty, required this.ratingsAverage, required this.ratingsQuantity, required this.price, required this.summary, required this.description, required this.imageCover, required final  List<String> images, required final  List<DateTime> startDates, required final  List<String> guides, required this.startLocation, required final  List<TourLocation> locations}): _images = images,_startDates = startDates,_guides = guides,_locations = locations;
+  const _TourModel({@JsonKey(name: '_id') required this.id, required this.name, required this.duration, required this.maxGroupSize, required this.difficulty, required this.ratingsAverage, required this.ratingsQuantity, required this.price, required this.summary, required this.description, required this.imageCover, required final  List<String> images, required final  List<DateTime> startDates, required final  List<Map<String, dynamic>> guides, required this.startLocation, required final  List<TourLocation> locations}): _images = images,_startDates = startDates,_guides = guides,_locations = locations;
   factory _TourModel.fromJson(Map<String, dynamic> json) => _$TourModelFromJson(json);
 
+// Map the backend document key to the Dart-facing id property.
 @override@JsonKey(name: '_id') final  String id;
 @override final  String name;
 @override final  int duration;
@@ -261,8 +264,10 @@ class _TourModel implements TourModel {
   return EqualUnmodifiableListView(_startDates);
 }
 
- final  List<String> _guides;
-@override List<String> get guides {
+// Sample data stores guide IDs rather than expanded user objects.
+ final  List<Map<String, dynamic>> _guides;
+// Sample data stores guide IDs rather than expanded user objects.
+@override List<Map<String, dynamic>> get guides {
   if (_guides is EqualUnmodifiableListView) return _guides;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_guides);
@@ -310,7 +315,7 @@ abstract mixin class _$TourModelCopyWith<$Res> implements $TourModelCopyWith<$Re
   factory _$TourModelCopyWith(_TourModel value, $Res Function(_TourModel) _then) = __$TourModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: '_id') String id, String name, int duration, int maxGroupSize, String difficulty, double ratingsAverage, int ratingsQuantity, double price, String summary, String description, String imageCover, List<String> images, List<DateTime> startDates, List<String> guides, StartLocation startLocation, List<TourLocation> locations
+@JsonKey(name: '_id') String id, String name, int duration, int maxGroupSize, String difficulty, double ratingsAverage, int ratingsQuantity, double price, String summary, String description, String imageCover, List<String> images, List<DateTime> startDates, List<Map<String, dynamic>> guides, StartLocation startLocation, List<TourLocation> locations
 });
 
 
@@ -343,7 +348,7 @@ as String,imageCover: null == imageCover ? _self.imageCover : imageCover // igno
 as String,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
 as List<String>,startDates: null == startDates ? _self._startDates : startDates // ignore: cast_nullable_to_non_nullable
 as List<DateTime>,guides: null == guides ? _self._guides : guides // ignore: cast_nullable_to_non_nullable
-as List<String>,startLocation: null == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>,startLocation: null == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
 as StartLocation,locations: null == locations ? _self._locations : locations // ignore: cast_nullable_to_non_nullable
 as List<TourLocation>,
   ));

@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/theme/appsize.dart';
-import 'package:frontend/features/tours/data/models/tour_model.dart';
+import 'package:frontend/features/tours/domain/entities/tour_entity.dart';
 
 // Present details from the selected tour model using bundled images.
 class TourFacts extends StatelessWidget {
   const TourFacts({super.key, required this.tour});
-  final TourModel tour;
+  final TourEntity tour;
 
   @override
   Widget build(BuildContext context) {

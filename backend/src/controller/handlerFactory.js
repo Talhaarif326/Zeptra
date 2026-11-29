@@ -1,3 +1,4 @@
+import ApiResponse from '../utils/apiResponse.js';
 import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
 import ApiFeatures from '../utils/apiFeatures.js';
@@ -13,21 +14,19 @@ const deleteOne = (model) =>
       return next(new AppError('No document found with that ID', 404));
     }
 
-    // Express sends no response body for a successful 204 deletion.
-    res.status(204).json({
-      status: 'success',
-      data: null,
-    });
+    // A 200 response can carry the JSON envelope; 204 would discard its body.
+    res
+      .status(200)
+      .json(new ApiResponse('success', 200, 'Deleted successfully.', null));
   });
 
 // Route middleware prepares req.body so creation needs no resource-specific logic.
 const createOne = (model) =>
   catchAsync(async (req, res, next) => {
     const doc = await model.create(req.body);
-    res.status(201).json({
-      status: 'success',
-      data: doc,
-    });
+    res
+      .status(201)
+      .json(new ApiResponse('success', 201, 'Created successfully.', doc));
   });
 
 // Validate the changed fields against the model and return the document after the update.
@@ -42,10 +41,9 @@ const updateOne = (model) =>
       return next(new AppError('No document found with that ID', 404));
     }
 
-    res.status(200).json({
-      status: 'success',
-      data: doc,
-    });
+    res
+      .status(200)
+      .json(new ApiResponse('success', 200, 'Updated successfully.', doc));
   });
 
 // Read handlers: getOne returns one document; getAll builds a collection query.
@@ -64,10 +62,9 @@ const getOne = (model, populateOptions) =>
       return next(new AppError('No document found with that ID', 404));
     }
 
-    res.status(200).json({
-      status: 'success',
-      data: doc,
-    });
+    res
+      .status(200)
+      .json(new ApiResponse('success', 200, 'Fetched successfully.', doc));
   });
 
 // Apply list options before executing the query and reporting the current page size.
@@ -94,11 +91,10 @@ const getAll = (model) =>
     apiFeature.pagination();
 
     const doc = await apiFeature.query;
-    return res.status(200).json({
-      status: 'success',
-      result: doc.length, // Count this page, not all matches in the collection.
-      data: doc,
-    });
+    // The returned page count is available as data.length.
+    return res
+      .status(200)
+      .json(new ApiResponse('success', 200, 'Fetched successfully.', doc));
   });
 
 export default { deleteOne, createOne, updateOne, getOne, getAll };

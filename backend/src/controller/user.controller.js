@@ -1,3 +1,4 @@
+import ApiResponse from '../utils/apiResponse.js';
 import catchAsync from '../utils/catchAsync.js';
 import AppError from '../utils/appError.js';
 import userModel from '../models/userModel.js';
@@ -35,10 +36,16 @@ const updateCurrentUserData = catchAsync(async (req, res, next) => {
     return next(new AppError('User not found.', 404));
   }
 
-  res.status(200).json({
-    status: 'success',
-    data: updatedUser,
-  });
+  res
+    .status(200)
+    .json(
+      new ApiResponse(
+        'success',
+        200,
+        'Profile updated successfully.',
+        updatedUser,
+      ),
+    );
 });
 // Route middleware: adapt /me to getOne's :id contract without trusting a client ID.
 const getMe = (req, res, next) => {

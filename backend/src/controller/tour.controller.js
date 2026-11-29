@@ -1,3 +1,4 @@
+import ApiResponse from '../utils/apiResponse.js';
 import TourModel from '../models/tourModel.js';
 import catchAsync from '../utils/catchAsync.js';
 import factory from './handlerFactory.js';
@@ -39,11 +40,16 @@ const getTourStats = catchAsync(async (req, res, next) => {
     },
     { $sort: { averagePrice: 1 } },
   ]);
-  return res.status(200).json({
-    status: 'success',
-    result: stats.length,
-    data: stats,
-  });
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        'success',
+        200,
+        'Tour statistics fetched successfully.',
+        stats,
+      ),
+    );
 });
 
 const getMonthlyPlan = catchAsync(async (req, res, next) => {
@@ -101,11 +107,16 @@ const getMonthlyPlan = catchAsync(async (req, res, next) => {
       },
     },
   ]);
-  return res.status(200).json({
-    status: 'success',
-    result: plan.length,
-    data: plan,
-  });
+  return res
+    .status(200)
+    .json(
+      new ApiResponse(
+        'success',
+        200,
+        'Monthly plan fetched successfully.',
+        plan,
+      ),
+    );
 });
 
 // Return tours whose start location falls inside a spherical search radius.
@@ -136,11 +147,11 @@ const getToursWithin = catchAsync(async (req, res, next) => {
     },
   });
 
-  res.status(200).json({
-    status: 'success',
-    result: tours.length,
-    data: tours,
-  });
+  res
+    .status(200)
+    .json(
+      new ApiResponse('success', 200, 'Tours fetched successfully.', tours),
+    );
 });
 
 // Measure each tour's start location from the supplied point, nearest first.
@@ -177,11 +188,16 @@ const getToursDistances = catchAsync(async (req, res, next) => {
     },
   ]);
 
-  res.status(200).json({
-    status: 'success',
-    result: tours.length,
-    data: tours,
-  });
+  res
+    .status(200)
+    .json(
+      new ApiResponse(
+        'success',
+        200,
+        'Tour distances fetched successfully.',
+        tours,
+      ),
+    );
 });
 
 // Tour CRUD handlers: bind each shared operation to TourModel.
