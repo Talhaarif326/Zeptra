@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/theme/app_theme.dart';
 import 'package:frontend/core/theme/appsize.dart';
 import 'package:frontend/core/routing/route_manager.dart';
+import 'package:frontend/features/auth/domain/repository/signup_repository.dart';
 import 'package:frontend/features/auth/presentation/signup/bloc/signup_bloc.dart';
 
 // Own the registration bloc and display feedback from demo submissions.
@@ -18,30 +20,33 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget build(BuildContext context) {
     // Create a fresh form state for this route; the provider closes its bloc on disposal.
     return BlocProvider(
-      create: (context) => SignupBloc(),
+      create: (context) =>
+          SignupBloc(signupRepository: getIt<SignupRepository>()),
       child: BlocListener<SignupBloc, SignupState>(
         // Ignore the state emitted solely to clear a previous feedback message.
-        listenWhen: (previous, current) =>
-            current.errorMessage != null ||
-            current.isSuccessful != previous.isSuccessful,
+        listenWhen: (previous, current) => previous.status != current.status,
+
         listener: (context, state) {
-          if (state.isSuccessful) {
+          if (state.status.isSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.errorMessage!),
+                content: Text(state.errorMessage ?? 'Registration successful!'),
                 backgroundColor: Colors.green,
               ),
             );
-          } else {
+            Navigator.of(
+              context,
+            ).pushNamedAndRemoveUntil(RouteManager.overview, (route) => false);
+          } else if (state.status.isFailure) {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: Text(state.errorMessage!),
+                content: Text(state.errorMessage ?? 'Registration failed!'),
                 backgroundColor: Colors.red,
               ),
             );
           }
         },
-        child: SignupView(),
+        child: const SignupView(),
       ),
     );
   }
@@ -155,8 +160,8 @@ class SignupView extends StatelessWidget {
                         if (password.isEmpty) {
                           return 'Password is required';
                         }
-                        if (password.length < 6) {
-                          return 'Password must be at least 6 characters long';
+                        if (password.length < 8) {
+                          return 'Password must be at least 8 characters long';
                         }
                         return null;
                       },

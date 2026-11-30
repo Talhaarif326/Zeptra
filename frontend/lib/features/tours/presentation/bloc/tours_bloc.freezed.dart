@@ -14,30 +14,64 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ToursEvent {
 
-
+ String? get sort; String? get price; String? get difficulty; String? get name;
+/// Create a copy of ToursEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$ToursEventCopyWith<ToursEvent> get copyWith => _$ToursEventCopyWithImpl<ToursEvent>(this as ToursEvent, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToursEvent);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToursEvent&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.price, price) || other.price == price)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.name, name) || other.name == name));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,sort,price,difficulty,name);
 
 @override
 String toString() {
-  return 'ToursEvent()';
+  return 'ToursEvent(sort: $sort, price: $price, difficulty: $difficulty, name: $name)';
 }
 
 
 }
 
 /// @nodoc
-class $ToursEventCopyWith<$Res>  {
-$ToursEventCopyWith(ToursEvent _, $Res Function(ToursEvent) __);
+abstract mixin class $ToursEventCopyWith<$Res>  {
+  factory $ToursEventCopyWith(ToursEvent value, $Res Function(ToursEvent) _then) = _$ToursEventCopyWithImpl;
+@useResult
+$Res call({
+ String? sort, String? price, String? difficulty, String? name
+});
+
+
+
+
+}
+/// @nodoc
+class _$ToursEventCopyWithImpl<$Res>
+    implements $ToursEventCopyWith<$Res> {
+  _$ToursEventCopyWithImpl(this._self, this._then);
+
+  final ToursEvent _self;
+  final $Res Function(ToursEvent) _then;
+
+/// Create a copy of ToursEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? sort = freezed,Object? price = freezed,Object? difficulty = freezed,Object? name = freezed,}) {
+  return _then(_self.copyWith(
+sort: freezed == sort ? _self.sort : sort // ignore: cast_nullable_to_non_nullable
+as String?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as String?,difficulty: freezed == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
+as String?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
 }
 
 
@@ -116,10 +150,10 @@ return getAllTours(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  getAllTours,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String? sort,  String? price,  String? difficulty,  String? name)?  getAllTours,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GetAllTours() when getAllTours != null:
-return getAllTours();case _:
+return getAllTours(_that.sort,_that.price,_that.difficulty,_that.name);case _:
   return orElse();
 
 }
@@ -137,10 +171,10 @@ return getAllTours();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  getAllTours,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String? sort,  String? price,  String? difficulty,  String? name)  getAllTours,}) {final _that = this;
 switch (_that) {
 case _GetAllTours():
-return getAllTours();}
+return getAllTours(_that.sort,_that.price,_that.difficulty,_that.name);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -154,10 +188,10 @@ return getAllTours();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  getAllTours,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String? sort,  String? price,  String? difficulty,  String? name)?  getAllTours,}) {final _that = this;
 switch (_that) {
 case _GetAllTours() when getAllTours != null:
-return getAllTours();case _:
+return getAllTours(_that.sort,_that.price,_that.difficulty,_that.name);case _:
   return null;
 
 }
@@ -169,38 +203,78 @@ return getAllTours();case _:
 
 
 class _GetAllTours implements ToursEvent {
-  const _GetAllTours();
+  const _GetAllTours({this.sort, this.price, this.difficulty, this.name});
   
 
+@override final  String? sort;
+@override final  String? price;
+@override final  String? difficulty;
+@override final  String? name;
 
-
+/// Create a copy of ToursEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GetAllToursCopyWith<_GetAllTours> get copyWith => __$GetAllToursCopyWithImpl<_GetAllTours>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetAllTours);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetAllTours&&(identical(other.sort, sort) || other.sort == sort)&&(identical(other.price, price) || other.price == price)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.name, name) || other.name == name));
 }
 
 
 @override
-int get hashCode => runtimeType.hashCode;
+int get hashCode => Object.hash(runtimeType,sort,price,difficulty,name);
 
 @override
 String toString() {
-  return 'ToursEvent.getAllTours()';
+  return 'ToursEvent.getAllTours(sort: $sort, price: $price, difficulty: $difficulty, name: $name)';
 }
 
 
 }
 
+/// @nodoc
+abstract mixin class _$GetAllToursCopyWith<$Res> implements $ToursEventCopyWith<$Res> {
+  factory _$GetAllToursCopyWith(_GetAllTours value, $Res Function(_GetAllTours) _then) = __$GetAllToursCopyWithImpl;
+@override @useResult
+$Res call({
+ String? sort, String? price, String? difficulty, String? name
+});
 
 
+
+
+}
+/// @nodoc
+class __$GetAllToursCopyWithImpl<$Res>
+    implements _$GetAllToursCopyWith<$Res> {
+  __$GetAllToursCopyWithImpl(this._self, this._then);
+
+  final _GetAllTours _self;
+  final $Res Function(_GetAllTours) _then;
+
+/// Create a copy of ToursEvent
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? sort = freezed,Object? price = freezed,Object? difficulty = freezed,Object? name = freezed,}) {
+  return _then(_GetAllTours(
+sort: freezed == sort ? _self.sort : sort // ignore: cast_nullable_to_non_nullable
+as String?,price: freezed == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as String?,difficulty: freezed == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
+as String?,name: freezed == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
 
 /// @nodoc
 mixin _$ToursState {
 
- List<TourEntity> get tours; bool get isLoading; String? get error;
+ List<TourEntity> get tours; ApiStatus get status; String? get error;
 /// Create a copy of ToursState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -211,16 +285,16 @@ $ToursStateCopyWith<ToursState> get copyWith => _$ToursStateCopyWithImpl<ToursSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToursState&&const DeepCollectionEquality().equals(other.tours, tours)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ToursState&&const DeepCollectionEquality().equals(other.tours, tours)&&(identical(other.status, status) || other.status == status)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(tours),isLoading,error);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(tours),status,error);
 
 @override
 String toString() {
-  return 'ToursState(tours: $tours, isLoading: $isLoading, error: $error)';
+  return 'ToursState(tours: $tours, status: $status, error: $error)';
 }
 
 
@@ -231,7 +305,7 @@ abstract mixin class $ToursStateCopyWith<$Res>  {
   factory $ToursStateCopyWith(ToursState value, $Res Function(ToursState) _then) = _$ToursStateCopyWithImpl;
 @useResult
 $Res call({
- List<TourEntity> tours, bool isLoading, String? error
+ List<TourEntity> tours, ApiStatus status, String? error
 });
 
 
@@ -248,11 +322,11 @@ class _$ToursStateCopyWithImpl<$Res>
 
 /// Create a copy of ToursState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? tours = null,Object? isLoading = null,Object? error = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? tours = null,Object? status = null,Object? error = freezed,}) {
   return _then(_self.copyWith(
 tours: null == tours ? _self.tours : tours // ignore: cast_nullable_to_non_nullable
-as List<TourEntity>,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as List<TourEntity>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ApiStatus,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -335,10 +409,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<TourEntity> tours,  bool isLoading,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( List<TourEntity> tours,  ApiStatus status,  String? error)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ToursState() when $default != null:
-return $default(_that.tours,_that.isLoading,_that.error);case _:
+return $default(_that.tours,_that.status,_that.error);case _:
   return orElse();
 
 }
@@ -356,10 +430,10 @@ return $default(_that.tours,_that.isLoading,_that.error);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<TourEntity> tours,  bool isLoading,  String? error)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( List<TourEntity> tours,  ApiStatus status,  String? error)  $default,) {final _that = this;
 switch (_that) {
 case _ToursState():
-return $default(_that.tours,_that.isLoading,_that.error);}
+return $default(_that.tours,_that.status,_that.error);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -373,10 +447,10 @@ return $default(_that.tours,_that.isLoading,_that.error);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<TourEntity> tours,  bool isLoading,  String? error)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( List<TourEntity> tours,  ApiStatus status,  String? error)?  $default,) {final _that = this;
 switch (_that) {
 case _ToursState() when $default != null:
-return $default(_that.tours,_that.isLoading,_that.error);case _:
+return $default(_that.tours,_that.status,_that.error);case _:
   return null;
 
 }
@@ -388,7 +462,7 @@ return $default(_that.tours,_that.isLoading,_that.error);case _:
 
 
 class _ToursState implements ToursState {
-  const _ToursState({final  List<TourEntity> tours = const [], this.isLoading = true, this.error = null}): _tours = tours;
+  const _ToursState({final  List<TourEntity> tours = const [], this.status = ApiStatus.loading, this.error = null}): _tours = tours;
   
 
  final  List<TourEntity> _tours;
@@ -398,7 +472,7 @@ class _ToursState implements ToursState {
   return EqualUnmodifiableListView(_tours);
 }
 
-@override@JsonKey() final  bool isLoading;
+@override@JsonKey() final  ApiStatus status;
 @override@JsonKey() final  String? error;
 
 /// Create a copy of ToursState
@@ -411,16 +485,16 @@ _$ToursStateCopyWith<_ToursState> get copyWith => __$ToursStateCopyWithImpl<_Tou
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToursState&&const DeepCollectionEquality().equals(other._tours, _tours)&&(identical(other.isLoading, isLoading) || other.isLoading == isLoading)&&(identical(other.error, error) || other.error == error));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ToursState&&const DeepCollectionEquality().equals(other._tours, _tours)&&(identical(other.status, status) || other.status == status)&&(identical(other.error, error) || other.error == error));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_tours),isLoading,error);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_tours),status,error);
 
 @override
 String toString() {
-  return 'ToursState(tours: $tours, isLoading: $isLoading, error: $error)';
+  return 'ToursState(tours: $tours, status: $status, error: $error)';
 }
 
 
@@ -431,7 +505,7 @@ abstract mixin class _$ToursStateCopyWith<$Res> implements $ToursStateCopyWith<$
   factory _$ToursStateCopyWith(_ToursState value, $Res Function(_ToursState) _then) = __$ToursStateCopyWithImpl;
 @override @useResult
 $Res call({
- List<TourEntity> tours, bool isLoading, String? error
+ List<TourEntity> tours, ApiStatus status, String? error
 });
 
 
@@ -448,11 +522,11 @@ class __$ToursStateCopyWithImpl<$Res>
 
 /// Create a copy of ToursState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? tours = null,Object? isLoading = null,Object? error = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? tours = null,Object? status = null,Object? error = freezed,}) {
   return _then(_ToursState(
 tours: null == tours ? _self._tours : tours // ignore: cast_nullable_to_non_nullable
-as List<TourEntity>,isLoading: null == isLoading ? _self.isLoading : isLoading // ignore: cast_nullable_to_non_nullable
-as bool,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
+as List<TourEntity>,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ApiStatus,error: freezed == error ? _self.error : error // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

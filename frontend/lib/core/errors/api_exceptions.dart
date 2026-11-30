@@ -54,8 +54,8 @@ class ServerException extends ApiException {
 
 // 7. Fallback for unexpected errors (parsing issues, etc.)
 class UnknownApiException extends ApiException {
-  const UnknownApiException([String message = 'An unexpected error occurred.'])
-    : super(message: message);
+  const UnknownApiException({required int statusCode, required String message})
+    : super(message: message, statusCode: statusCode);
 }
 
 // 8. 400 Bad Request

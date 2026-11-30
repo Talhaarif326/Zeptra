@@ -14,5 +14,7 @@ Future<ApiResult<T>> apiSafeCall<T>(Future<T> Function() apiCall) async {
   } on ApiException catch (error) {
     // Preserve failures already expressed with the application's exception types.
     return ApiResult.failure(ApiExceptionHandler.handle(error));
+  } catch (error) {
+    return ApiResult.failure(ApiExceptionHandler.handle(error));
   }
 }

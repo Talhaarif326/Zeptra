@@ -1,8 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:frontend/core/apistatus/api_status.dart';
 import 'package:frontend/core/network/api_result.dart';
 import 'package:frontend/features/tours/domain/entities/tour_entity.dart';
-import 'package:frontend/features/tours/domain/repository/repository.dart';
+import 'package:frontend/features/tours/domain/repository/tour_repository.dart';
 
 part 'tours_event.dart';
 part 'tours_state.dart';
@@ -16,13 +17,14 @@ class ToursBloc extends Bloc<ToursEvent, ToursState> {
       await event.map(
         getAllTours: (event) async {
           // The repository hides HTTP models and returns domain entities or a failure.
-          emit(state.copyWith(isLoading: true));
-          final response = await tourRepository.getTours();
+          emit(state.copyWith(status: ApiStatus.loading));
+          final response = await tourRepository.getTours(sort: event.sort);
           response.when(
             success: (tours) =>
-                emit(state.copyWith(tours: tours, isLoading: false)),
-            failure: (error) =>
-                emit(state.copyWith(error: error.message, isLoading: false)),
+                emit(state.copyWith(tours: tours, status: ApiStatus.success)),
+            failure: (error) => emit(
+              state.copyWith(error: error.message, status: ApiStatus.failure),
+            ),
           );
         },
       );

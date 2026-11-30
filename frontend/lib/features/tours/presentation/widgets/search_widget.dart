@@ -32,7 +32,6 @@ class SearchWidget {
             title: Text('Search for $query'),
             onTap: () {
               controller.closeView(query);
-              // Bloc Event will be Triggered here
             },
           ),
           ...matched,

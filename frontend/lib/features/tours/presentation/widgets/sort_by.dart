@@ -1,31 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/features/tours/presentation/bloc/tours_bloc.dart';
 
 class SortBy {
   static Widget sortBy(BuildContext context) {
-    return PopupMenuButton(
+    return PopupMenuButton<String>(
+      onSelected: (sort) {
+        context.read<ToursBloc>().add(ToursEvent.getAllTours(sort: sort));
+      },
       itemBuilder: (BuildContext context) {
-        return [
-          PopupMenuItem(
-            value: 'name',
-            onTap: () {
-              // this will be latter implemented via bloc
-            },
-            child: Text('Name'),
-          ),
-          PopupMenuItem(
-            value: 'price',
-            onTap: () {
-              // this will be latter implemented via bloc
-            },
-            child: Text('Price'),
-          ),
-          PopupMenuItem(
-            value: 'Difficulty',
-            onTap: () {
-              // this will be latter implemented via bloc
-            },
-            child: Text('Difficulty'),
-          ),
+        return const [
+          PopupMenuItem(value: 'name', child: Text('Name')),
+          PopupMenuItem(value: 'price', child: Text('Price')),
+          PopupMenuItem(value: 'difficulty', child: Text('Difficulty')),
         ];
       },
     );

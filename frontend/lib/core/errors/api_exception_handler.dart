@@ -16,15 +16,26 @@ class ApiExceptionHandler {
           return TimeoutException('Receive timeout');
         case DioExceptionType.connectionError:
           return NetworkException('Connection error');
+        case DioExceptionType.badResponse:
+          return ApiExceptionHandler.handleStatusCode(
+            error.response?.statusCode ?? 500,
+          );
         default:
-          return UnknownApiException();
+          return UnknownApiException(
+            message: error.toString(),
+            statusCode: 500,
+          );
       }
     } else if (error is SocketException) {
       return NetworkException('Socket error');
     } else if (error is FormatException || error is TypeError) {
-      return UnknownApiException('Failed to parse response');
+      return UnknownApiException(
+        message: 'Failed to parse response',
+        statusCode: 500,
+      );
     }
-    return UnknownApiException();
+
+    return UnknownApiException(message: error.toString(), statusCode: 500);
   }
 
   static ApiException handleStatusCode(int statusCode) {
@@ -39,7 +50,10 @@ class ApiExceptionHandler {
       case 500:
         return InternalServerErrorException('Internal server error');
       default:
-        return UnknownApiException('Unknown error');
+        return UnknownApiException(
+          message: 'Unknown error',
+          statusCode: statusCode,
+        );
     }
   }
 }

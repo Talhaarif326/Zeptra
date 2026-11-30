@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 mixin _$TourModel {
 
 // Map the backend document key to the Dart-facing id property.
-@JsonKey(name: '_id') String get id; String get name; int get duration; int get maxGroupSize; String get difficulty; double get ratingsAverage; int get ratingsQuantity; double get price; String get summary; String get description; String get imageCover; List<String> get images; List<DateTime> get startDates;// Sample data stores guide IDs rather than expanded user objects.
+@JsonKey(name: '_id') String get id; String get name; int get duration; int get maxGroupSize; String get difficulty; double get ratingsAverage; int get ratingsQuantity; double get price; String get summary; String get description; String get imageCover; List<String> get images; List<DateTime> get startDates;// The backend currently populates each guide as a JSON object.
  List<Map<String, dynamic>> get guides; StartLocation get startLocation; List<TourLocation> get locations;
 /// Create a copy of TourModel
 /// with the given fields replaced by the non-null parameter values.
@@ -264,9 +264,9 @@ class _TourModel implements TourModel {
   return EqualUnmodifiableListView(_startDates);
 }
 
-// Sample data stores guide IDs rather than expanded user objects.
+// The backend currently populates each guide as a JSON object.
  final  List<Map<String, dynamic>> _guides;
-// Sample data stores guide IDs rather than expanded user objects.
+// The backend currently populates each guide as a JSON object.
 @override List<Map<String, dynamic>> get guides {
   if (_guides is EqualUnmodifiableListView) return _guides;
   // ignore: implicit_dynamic_type

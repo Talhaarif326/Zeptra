@@ -5,7 +5,7 @@ part of 'tours_bloc.dart';
 sealed class ToursState with _$ToursState {
   const factory ToursState({
     @Default([]) List<TourEntity> tours,
-    @Default(true) bool isLoading,
+    @Default(ApiStatus.loading) ApiStatus status,
     @Default(null) String? error,
   }) = _ToursState;
 }

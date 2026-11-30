@@ -5,9 +5,9 @@ import 'package:frontend/core/routing/route_manager.dart';
 
 // Choose the guest or logged-in layout from the demo login status.
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key, required this.isSuccessful});
+  const ProfileScreen({super.key, required this.isAuthenticated});
 
-  final bool isSuccessful;
+  final bool isAuthenticated;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(centerTitle: true, title: const Text('Profile')),
       body: SafeArea(
-        child: isSuccessful
+        child: isAuthenticated
             ? const ProfileScreenForLoggedIn()
             : ProfileScreenForNotLoggedIn(theme: theme),
       ),

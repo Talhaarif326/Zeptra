@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:frontend/features/tours/presentation/screens/home_screen.dart';
-import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
 import 'package:frontend/features/overview/presentation/bloc/overview_bloc.dart';
 import 'package:frontend/features/profile/presentation/screens/profile_screen.dart';
 import 'package:frontend/core/di/service_locator.dart';
@@ -25,13 +25,20 @@ class _OverviewScreenState extends State<OverviewScreen> {
           return Scaffold(
             body: state.selectedIndex == 0
                 ? HomeScreen()
-                : BlocBuilder<LoginBloc, LoginState>(
-                    bloc: getIt<LoginBloc>(),
+                : BlocBuilder<SplashBloc, SplashState>(
+                    bloc: getIt<SplashBloc>(),
                     // Refresh the profile variant when shared demo sign-in status changes.
                     buildWhen: (previous, current) =>
-                        current.isSuccessful != previous.isSuccessful,
+                        previous.isLoading != current.isLoading,
                     builder: (context, state) {
-                      return ProfileScreen(isSuccessful: state.isSuccessful);
+                      if (!state.isAuthenticated) {
+                        return ProfileScreen(
+                          isAuthenticated: state.isAuthenticated,
+                        );
+                      }
+                      return ProfileScreen(
+                        isAuthenticated: state.isAuthenticated,
+                      );
                     },
                   ),
             bottomNavigationBar: BottomNavigationBar(

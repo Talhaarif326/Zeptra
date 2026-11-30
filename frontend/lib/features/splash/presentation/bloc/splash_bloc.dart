@@ -1,5 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:frontend/core/network/api_result.dart';
+import 'package:frontend/core/storage/token_storage_sevice.dart';
 
 part 'splash_event.dart';
 part 'splash_state.dart';
@@ -7,13 +9,25 @@ part 'splash_bloc.freezed.dart';
 
 // Delay the initial navigation for the demo splash; no session is checked yet.
 class SplashBloc extends Bloc<SplashEvent, SplashState> {
-  SplashBloc() : super(SplashState()) {
+  final TokenStorageService tokenStorageService;
+  SplashBloc({required this.tokenStorageService}) : super(SplashState()) {
     on<_CheckAuthStatus>((event, emit) async {
-      await Future<void>.delayed(const Duration(seconds: 2));
-      // Avoid emitting after the handler has been cancelled or the bloc closed.
-      if (!emit.isDone) {
-        emit(state.copyWith(isLoading: true));
-      }
+      emit(state.copyWith(isLoading: true));
+      await Future.delayed(const Duration(seconds: 2));
+      final response = await tokenStorageService.getAccessToken();
+
+      response.when(
+        success: (token) {
+          if (token != null && token.isNotEmpty) {
+            emit(state.copyWith(isLoading: false, isAuthenticated: true));
+          } else {
+            emit(state.copyWith(isLoading: false, isAuthenticated: false));
+          }
+        },
+        failure: (error) {
+          emit(state.copyWith(isLoading: false, isAuthenticated: false));
+        },
+      );
     });
   }
 }

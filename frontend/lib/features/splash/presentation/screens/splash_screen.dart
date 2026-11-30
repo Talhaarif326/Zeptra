@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/routing/route_manager.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 
@@ -9,18 +10,22 @@ class SplashScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      // Start the splash event as soon as the route creates its bloc.
-      create: (context) =>
-          SplashBloc()..add(const SplashEvent.checkAuthStatus()),
+    return BlocProvider.value(
+      value: getIt<SplashBloc>()..add(SplashEvent.checkAuthStatus()),
 
+      // Start the splash event as soon as the route creates its bloc.
       child: BlocListener<SplashBloc, SplashState>(
-        listenWhen: (previous, current) {
-          return current.isLoading;
-        },
+        listenWhen: (previous, current) =>
+            previous.isLoading != current.isLoading,
         listener: (context, state) {
-          if (state.isLoading) {
+          if (state.isAuthenticated) {
             // Remove splash from the stack so Back cannot return to it.
+            Navigator.pushNamedAndRemoveUntil(
+              context,
+              RouteManager.overview,
+              (route) => false,
+            );
+          } else if (!state.isAuthenticated) {
             Navigator.pushNamedAndRemoveUntil(
               context,
               RouteManager.overview,

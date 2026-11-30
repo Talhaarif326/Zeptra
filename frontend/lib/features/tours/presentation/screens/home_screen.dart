@@ -4,7 +4,7 @@ import 'package:frontend/core/theme/appsize.dart';
 import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
 import 'package:frontend/core/di/service_locator.dart';
 
-import 'package:frontend/features/tours/domain/repository/repository.dart';
+import 'package:frontend/features/tours/domain/repository/tour_repository.dart';
 import 'package:frontend/features/tours/presentation/bloc/tours_bloc.dart';
 import 'package:frontend/features/tours/presentation/widgets/create_tour_bottom_sheet.dart';
 import 'package:frontend/features/tours/presentation/widgets/search_widget.dart';
@@ -37,10 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         // Rebuild the tour content from state emitted by ToursBloc.
         body: BlocBuilder<ToursBloc, ToursState>(
-          buildWhen: (previous, current) =>
-              current.isLoading != previous.isLoading,
+          buildWhen: (previous, current) => current.status != previous.status,
           builder: (context, state) {
-            return state.isLoading
+            return state.status.isLoading
                 ? Center(child: CircularProgressIndicator())
                 : Column(
                     children: [
