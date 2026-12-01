@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/core/apistatus/api_status.dart';
+import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/theme/app_theme.dart';
 import 'package:frontend/core/theme/appsize.dart';
 import 'package:frontend/core/routing/route_manager.dart';
@@ -22,19 +24,30 @@ class _LoginScreenState extends State<LoginScreen> {
       value: getIt<LoginBloc>(),
       // Handle navigation and feedback separately from rebuilding form widgets.
       child: BlocListener<LoginBloc, LoginState>(
-        listenWhen: (previous, current) =>
-            current.isSuccessful != previous.isSuccessful ||
-            current.errorMessage != previous.errorMessage,
+        listenWhen: (previous, current) => previous.status != current.status,
         listener: (context, state) {
-          if (state.isSuccessful) {
+          if (state.status == ApiStatus.success) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  state.errorMessage!,
+                  selectionColor: AppColors.success,
+                ),
+              ),
+            );
             // Remove previous routes after successful demo sign-in.
             Navigator.of(
               context,
             ).pushNamedAndRemoveUntil(RouteManager.overview, (route) => false);
-          } else {
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(SnackBar(content: Text(state.errorMessage!)));
+          } else if (state.status == ApiStatus.failure) {
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(
+                  state.errorMessage!,
+                  selectionColor: AppColors.failure,
+                ),
+              ),
+            );
           }
         },
         child: LoginView(),

@@ -382,7 +382,7 @@ String toString() {
 /// @nodoc
 mixin _$LoginState {
 
- String get password; String get email; bool get isPasswordVisible; bool get isSuccessful;// Transient submission feedback; the bloc clears it after emitting a result.
+ String get password; String get email; bool get isPasswordVisible; ApiStatus get status; bool get isSuccessful;// Transient submission feedback; the bloc clears it after emitting a result.
  String? get errorMessage;
 /// Create a copy of LoginState
 /// with the given fields replaced by the non-null parameter values.
@@ -394,16 +394,16 @@ $LoginStateCopyWith<LoginState> get copyWith => _$LoginStateCopyWithImpl<LoginSt
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginState&&(identical(other.password, password) || other.password == password)&&(identical(other.email, email) || other.email == email)&&(identical(other.isPasswordVisible, isPasswordVisible) || other.isPasswordVisible == isPasswordVisible)&&(identical(other.isSuccessful, isSuccessful) || other.isSuccessful == isSuccessful)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginState&&(identical(other.password, password) || other.password == password)&&(identical(other.email, email) || other.email == email)&&(identical(other.isPasswordVisible, isPasswordVisible) || other.isPasswordVisible == isPasswordVisible)&&(identical(other.status, status) || other.status == status)&&(identical(other.isSuccessful, isSuccessful) || other.isSuccessful == isSuccessful)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,password,email,isPasswordVisible,isSuccessful,errorMessage);
+int get hashCode => Object.hash(runtimeType,password,email,isPasswordVisible,status,isSuccessful,errorMessage);
 
 @override
 String toString() {
-  return 'LoginState(password: $password, email: $email, isPasswordVisible: $isPasswordVisible, isSuccessful: $isSuccessful, errorMessage: $errorMessage)';
+  return 'LoginState(password: $password, email: $email, isPasswordVisible: $isPasswordVisible, status: $status, isSuccessful: $isSuccessful, errorMessage: $errorMessage)';
 }
 
 
@@ -414,7 +414,7 @@ abstract mixin class $LoginStateCopyWith<$Res>  {
   factory $LoginStateCopyWith(LoginState value, $Res Function(LoginState) _then) = _$LoginStateCopyWithImpl;
 @useResult
 $Res call({
- String password, String email, bool isPasswordVisible, bool isSuccessful, String? errorMessage
+ String password, String email, bool isPasswordVisible, ApiStatus status, bool isSuccessful, String? errorMessage
 });
 
 
@@ -431,12 +431,13 @@ class _$LoginStateCopyWithImpl<$Res>
 
 /// Create a copy of LoginState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? password = null,Object? email = null,Object? isPasswordVisible = null,Object? isSuccessful = null,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? password = null,Object? email = null,Object? isPasswordVisible = null,Object? status = null,Object? isSuccessful = null,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,isPasswordVisible: null == isPasswordVisible ? _self.isPasswordVisible : isPasswordVisible // ignore: cast_nullable_to_non_nullable
-as bool,isSuccessful: null == isSuccessful ? _self.isSuccessful : isSuccessful // ignore: cast_nullable_to_non_nullable
+as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ApiStatus,isSuccessful: null == isSuccessful ? _self.isSuccessful : isSuccessful // ignore: cast_nullable_to_non_nullable
 as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -520,10 +521,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String password,  String email,  bool isPasswordVisible,  bool isSuccessful,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String password,  String email,  bool isPasswordVisible,  ApiStatus status,  bool isSuccessful,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoginState() when $default != null:
-return $default(_that.password,_that.email,_that.isPasswordVisible,_that.isSuccessful,_that.errorMessage);case _:
+return $default(_that.password,_that.email,_that.isPasswordVisible,_that.status,_that.isSuccessful,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -541,10 +542,10 @@ return $default(_that.password,_that.email,_that.isPasswordVisible,_that.isSucce
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String password,  String email,  bool isPasswordVisible,  bool isSuccessful,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String password,  String email,  bool isPasswordVisible,  ApiStatus status,  bool isSuccessful,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _LoginState():
-return $default(_that.password,_that.email,_that.isPasswordVisible,_that.isSuccessful,_that.errorMessage);}
+return $default(_that.password,_that.email,_that.isPasswordVisible,_that.status,_that.isSuccessful,_that.errorMessage);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -558,10 +559,10 @@ return $default(_that.password,_that.email,_that.isPasswordVisible,_that.isSucce
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String password,  String email,  bool isPasswordVisible,  bool isSuccessful,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String password,  String email,  bool isPasswordVisible,  ApiStatus status,  bool isSuccessful,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _LoginState() when $default != null:
-return $default(_that.password,_that.email,_that.isPasswordVisible,_that.isSuccessful,_that.errorMessage);case _:
+return $default(_that.password,_that.email,_that.isPasswordVisible,_that.status,_that.isSuccessful,_that.errorMessage);case _:
   return null;
 
 }
@@ -573,12 +574,13 @@ return $default(_that.password,_that.email,_that.isPasswordVisible,_that.isSucce
 
 
 class _LoginState implements LoginState {
-  const _LoginState({this.password = '', this.email = '', this.isPasswordVisible = false, this.isSuccessful = false, this.errorMessage = null});
+  const _LoginState({this.password = '', this.email = '', this.isPasswordVisible = false, this.status = ApiStatus.loading, this.isSuccessful = false, this.errorMessage = null});
   
 
 @override@JsonKey() final  String password;
 @override@JsonKey() final  String email;
 @override@JsonKey() final  bool isPasswordVisible;
+@override@JsonKey() final  ApiStatus status;
 @override@JsonKey() final  bool isSuccessful;
 // Transient submission feedback; the bloc clears it after emitting a result.
 @override@JsonKey() final  String? errorMessage;
@@ -593,16 +595,16 @@ _$LoginStateCopyWith<_LoginState> get copyWith => __$LoginStateCopyWithImpl<_Log
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginState&&(identical(other.password, password) || other.password == password)&&(identical(other.email, email) || other.email == email)&&(identical(other.isPasswordVisible, isPasswordVisible) || other.isPasswordVisible == isPasswordVisible)&&(identical(other.isSuccessful, isSuccessful) || other.isSuccessful == isSuccessful)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginState&&(identical(other.password, password) || other.password == password)&&(identical(other.email, email) || other.email == email)&&(identical(other.isPasswordVisible, isPasswordVisible) || other.isPasswordVisible == isPasswordVisible)&&(identical(other.status, status) || other.status == status)&&(identical(other.isSuccessful, isSuccessful) || other.isSuccessful == isSuccessful)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,password,email,isPasswordVisible,isSuccessful,errorMessage);
+int get hashCode => Object.hash(runtimeType,password,email,isPasswordVisible,status,isSuccessful,errorMessage);
 
 @override
 String toString() {
-  return 'LoginState(password: $password, email: $email, isPasswordVisible: $isPasswordVisible, isSuccessful: $isSuccessful, errorMessage: $errorMessage)';
+  return 'LoginState(password: $password, email: $email, isPasswordVisible: $isPasswordVisible, status: $status, isSuccessful: $isSuccessful, errorMessage: $errorMessage)';
 }
 
 
@@ -613,7 +615,7 @@ abstract mixin class _$LoginStateCopyWith<$Res> implements $LoginStateCopyWith<$
   factory _$LoginStateCopyWith(_LoginState value, $Res Function(_LoginState) _then) = __$LoginStateCopyWithImpl;
 @override @useResult
 $Res call({
- String password, String email, bool isPasswordVisible, bool isSuccessful, String? errorMessage
+ String password, String email, bool isPasswordVisible, ApiStatus status, bool isSuccessful, String? errorMessage
 });
 
 
@@ -630,12 +632,13 @@ class __$LoginStateCopyWithImpl<$Res>
 
 /// Create a copy of LoginState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? password = null,Object? email = null,Object? isPasswordVisible = null,Object? isSuccessful = null,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? password = null,Object? email = null,Object? isPasswordVisible = null,Object? status = null,Object? isSuccessful = null,Object? errorMessage = freezed,}) {
   return _then(_LoginState(
 password: null == password ? _self.password : password // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,isPasswordVisible: null == isPasswordVisible ? _self.isPasswordVisible : isPasswordVisible // ignore: cast_nullable_to_non_nullable
-as bool,isSuccessful: null == isSuccessful ? _self.isSuccessful : isSuccessful // ignore: cast_nullable_to_non_nullable
+as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as ApiStatus,isSuccessful: null == isSuccessful ? _self.isSuccessful : isSuccessful // ignore: cast_nullable_to_non_nullable
 as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

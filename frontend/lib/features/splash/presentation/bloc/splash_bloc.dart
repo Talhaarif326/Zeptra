@@ -12,20 +12,27 @@ class SplashBloc extends Bloc<SplashEvent, SplashState> {
   final TokenStorageService tokenStorageService;
   SplashBloc({required this.tokenStorageService}) : super(SplashState()) {
     on<_CheckAuthStatus>((event, emit) async {
-      emit(state.copyWith(isLoading: true));
-      await Future.delayed(const Duration(seconds: 2));
-      final response = await tokenStorageService.getAccessToken();
+      await event.map(
+        checkAuthStatus: (event) async {
+          emit(state.copyWith(isLoading: true));
+          await Future.delayed(const Duration(seconds: 2));
+          final response = await tokenStorageService.getAccessToken();
 
-      response.when(
-        success: (token) {
-          if (token != null && token.isNotEmpty) {
-            emit(state.copyWith(isLoading: false, isAuthenticated: true));
-          } else {
-            emit(state.copyWith(isLoading: false, isAuthenticated: false));
-          }
+          response.when(
+            success: (token) {
+              if (token != null && token.isNotEmpty) {
+                emit(state.copyWith(isLoading: false, isAuthenticated: true));
+              } else {
+                emit(state.copyWith(isLoading: false, isAuthenticated: false));
+              }
+            },
+            failure: (error) {
+              emit(state.copyWith(isLoading: false, isAuthenticated: false));
+            },
+          );
         },
-        failure: (error) {
-          emit(state.copyWith(isLoading: false, isAuthenticated: false));
+        isAuthenticated: (event) {
+          emit(state.copyWith(isAuthenticated: true));
         },
       );
     });

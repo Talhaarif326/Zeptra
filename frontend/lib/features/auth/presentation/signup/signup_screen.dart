@@ -4,7 +4,7 @@ import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/theme/app_theme.dart';
 import 'package:frontend/core/theme/appsize.dart';
 import 'package:frontend/core/routing/route_manager.dart';
-import 'package:frontend/features/auth/domain/repository/signup_repository.dart';
+import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 import 'package:frontend/features/auth/presentation/signup/bloc/signup_bloc.dart';
 
 // Own the registration bloc and display feedback from demo submissions.
@@ -21,7 +21,7 @@ class _SignupScreenState extends State<SignupScreen> {
     // Create a fresh form state for this route; the provider closes its bloc on disposal.
     return BlocProvider(
       create: (context) =>
-          SignupBloc(signupRepository: getIt<SignupRepository>()),
+          SignupBloc(signupRepository: getIt<AuthRepository>()),
       child: BlocListener<SignupBloc, SignupState>(
         // Ignore the state emitted solely to clear a previous feedback message.
         listenWhen: (previous, current) => previous.status != current.status,

@@ -1,7 +1,7 @@
 import 'package:frontend/features/auth/data/model/signup_response_model.dart';
 import 'package:frontend/features/auth/domain/entity/signup_entity.dart';
 
-extension ToEntity on SignupResponseModel {
+extension SignupResponseToEntityConverter on SignupResponseModel {
   SignupEntity toEntity() {
     return SignupEntity(
       name: data.user.name,

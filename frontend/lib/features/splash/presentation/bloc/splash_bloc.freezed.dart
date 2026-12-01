@@ -55,11 +55,12 @@ extension SplashEventPatterns on SplashEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _CheckAuthStatus value)?  checkAuthStatus,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _CheckAuthStatus value)?  checkAuthStatus,TResult Function( _IsAuthenticated value)?  isAuthenticated,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _CheckAuthStatus() when checkAuthStatus != null:
-return checkAuthStatus(_that);case _:
+return checkAuthStatus(_that);case _IsAuthenticated() when isAuthenticated != null:
+return isAuthenticated(_that);case _:
   return orElse();
 
 }
@@ -77,11 +78,12 @@ return checkAuthStatus(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _CheckAuthStatus value)  checkAuthStatus,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _CheckAuthStatus value)  checkAuthStatus,required TResult Function( _IsAuthenticated value)  isAuthenticated,}){
 final _that = this;
 switch (_that) {
 case _CheckAuthStatus():
-return checkAuthStatus(_that);}
+return checkAuthStatus(_that);case _IsAuthenticated():
+return isAuthenticated(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -95,11 +97,12 @@ return checkAuthStatus(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _CheckAuthStatus value)?  checkAuthStatus,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _CheckAuthStatus value)?  checkAuthStatus,TResult? Function( _IsAuthenticated value)?  isAuthenticated,}){
 final _that = this;
 switch (_that) {
 case _CheckAuthStatus() when checkAuthStatus != null:
-return checkAuthStatus(_that);case _:
+return checkAuthStatus(_that);case _IsAuthenticated() when isAuthenticated != null:
+return isAuthenticated(_that);case _:
   return null;
 
 }
@@ -116,10 +119,11 @@ return checkAuthStatus(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  checkAuthStatus,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function()?  checkAuthStatus,TResult Function()?  isAuthenticated,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CheckAuthStatus() when checkAuthStatus != null:
-return checkAuthStatus();case _:
+return checkAuthStatus();case _IsAuthenticated() when isAuthenticated != null:
+return isAuthenticated();case _:
   return orElse();
 
 }
@@ -137,10 +141,11 @@ return checkAuthStatus();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  checkAuthStatus,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function()  checkAuthStatus,required TResult Function()  isAuthenticated,}) {final _that = this;
 switch (_that) {
 case _CheckAuthStatus():
-return checkAuthStatus();}
+return checkAuthStatus();case _IsAuthenticated():
+return isAuthenticated();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -154,10 +159,11 @@ return checkAuthStatus();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  checkAuthStatus,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function()?  checkAuthStatus,TResult? Function()?  isAuthenticated,}) {final _that = this;
 switch (_that) {
 case _CheckAuthStatus() when checkAuthStatus != null:
-return checkAuthStatus();case _:
+return checkAuthStatus();case _IsAuthenticated() when isAuthenticated != null:
+return isAuthenticated();case _:
   return null;
 
 }
@@ -189,6 +195,38 @@ int get hashCode => runtimeType.hashCode;
 @override
 String toString() {
   return 'SplashEvent.checkAuthStatus()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _IsAuthenticated implements SplashEvent {
+  const _IsAuthenticated();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _IsAuthenticated);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'SplashEvent.isAuthenticated()';
 }
 
 

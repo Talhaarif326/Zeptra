@@ -7,6 +7,7 @@ sealed class LoginState with _$LoginState {
     @Default('') String password,
     @Default('') String email,
     @Default(false) bool isPasswordVisible,
+    @Default(ApiStatus.loading) ApiStatus status,
     @Default(false) bool isSuccessful,
 
     // Transient submission feedback; the bloc clears it after emitting a result.

@@ -1,8 +1,8 @@
 import 'package:frontend/core/network/dio_client.dart';
 import 'package:frontend/core/storage/token_storage_sevice.dart';
-import 'package:frontend/features/auth/data/datasource/signup_api_services.dart';
-import 'package:frontend/features/auth/data/repository/signup_repository_impl.dart';
-import 'package:frontend/features/auth/domain/repository/signup_repository.dart';
+import 'package:frontend/features/auth/data/datasource/auth_api_services.dart';
+import 'package:frontend/features/auth/data/repository/auth_repository_impl.dart';
+import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
 import 'package:frontend/features/auth/presentation/signup/bloc/signup_bloc.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
@@ -22,8 +22,8 @@ void setUpLocator() {
   getIt.registerLazySingleton<TourApiService>(
     () => TourApiService(getIt<DioClient>().dio),
   );
-  getIt.registerLazySingleton<SignupApiServices>(
-    () => SignupApiServices(getIt<DioClient>().dio),
+  getIt.registerLazySingleton<AuthApiServices>(
+    () => AuthApiServices(getIt<DioClient>().dio),
   );
 
   getIt.registerLazySingleton<TokenStorageService>(() => TokenStorageService());
@@ -31,19 +31,21 @@ void setUpLocator() {
   getIt.registerFactory<TourRepository>(
     () => TourRepositoryImpl(getIt<TourApiService>()),
   );
-  getIt.registerFactory<SignupRepository>(
-    () => SignupRepositoryImpl(
-      apiServices: getIt<SignupApiServices>(),
+  getIt.registerFactory<AuthRepository>(
+    () => AuthRepositoryImpl(
+      apiServices: getIt<AuthApiServices>(),
       tokenStorageService: getIt<TokenStorageService>(),
     ),
   );
 
-  getIt.registerLazySingleton<LoginBloc>(() => LoginBloc());
+  getIt.registerLazySingleton<LoginBloc>(
+    () => LoginBloc(authRepository: getIt<AuthRepository>()),
+  );
   getIt.registerLazySingleton<ToursBloc>(
     () => ToursBloc(tourRepository: getIt<TourRepository>()),
   );
   getIt.registerLazySingleton<SignupBloc>(
-    () => SignupBloc(signupRepository: getIt<SignupRepository>()),
+    () => SignupBloc(signupRepository: getIt<AuthRepository>()),
   );
 
   getIt.registerLazySingleton<SplashBloc>(

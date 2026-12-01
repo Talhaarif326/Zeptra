@@ -12,6 +12,8 @@ class AppColors {
   static const Color textSecondary = Color(0xFF6B6280);
   static const Color border = Color(0xFFE3DDF2);
   static const Color primaryLight = Color(0xFFF0EAFE);
+  static const Color success = Color(0xFF4CAF50);
+  static const Color failure = Color(0xFFF44336);
 
   // Blend the three brand colors for surfaces that need a gradient.
   static const LinearGradient brandGradient = LinearGradient(

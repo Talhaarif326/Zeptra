@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/core/di/service_locator.dart';
+import 'package:frontend/core/storage/token_storage_sevice.dart';
 import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/theme/appsize.dart';
 import 'package:frontend/core/routing/route_manager.dart';
+import 'package:frontend/features/auth/presentation/login/login_screen.dart';
 
 // Choose the guest or logged-in layout from the demo login status.
 class ProfileScreen extends StatelessWidget {
@@ -152,6 +155,20 @@ class ProfileScreenForLoggedIn extends StatelessWidget {
               ),
             ],
           ),
+        ),
+        const SizedBox(height: AppSize.sizeDouble24),
+        OutlinedButton.icon(
+          onPressed: () async {
+            final tokenStorage = getIt<TokenStorageService>();
+            await tokenStorage.deleteAccessToken();
+
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (context) => const LoginScreen()),
+              (route) => false,
+            );
+          },
+          icon: const Icon(Icons.logout_rounded),
+          label: const Text('Log out'),
         ),
       ],
     );

@@ -4,4 +4,5 @@ part of 'splash_bloc.dart';
 @freezed
 sealed class SplashEvent with _$SplashEvent {
   const factory SplashEvent.checkAuthStatus() = _CheckAuthStatus;
+  const factory SplashEvent.isAuthenticated() = _IsAuthenticated;
 }

@@ -20,6 +20,8 @@ class ApiExceptionHandler {
           return ApiExceptionHandler.handleStatusCode(
             error.response?.statusCode ?? 500,
           );
+        case DioExceptionType.unknown:
+          return UnknownApiException(message: 'Unknown error', statusCode: 500);
         default:
           return UnknownApiException(
             message: error.toString(),
@@ -28,11 +30,10 @@ class ApiExceptionHandler {
       }
     } else if (error is SocketException) {
       return NetworkException('Socket error');
-    } else if (error is FormatException || error is TypeError) {
-      return UnknownApiException(
-        message: 'Failed to parse response',
-        statusCode: 500,
-      );
+    } else if (error is FormatException) {
+      return UnknownApiException(message: 'Format Error', statusCode: 500);
+    } else if (error is TypeError) {
+      return UnknownApiException(message: 'Type Error', statusCode: 500);
     }
 
     return UnknownApiException(message: error.toString(), statusCode: 500);
