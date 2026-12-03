@@ -66,6 +66,6 @@ class BadRequestException extends ApiException {
 
 // 9. 500 Internal Server Error
 class InternalServerErrorException extends ApiException {
-  const InternalServerErrorException([String message = 'Internal server error'])
+  const InternalServerErrorException({required String message})
     : super(message: message, statusCode: 500);
 }

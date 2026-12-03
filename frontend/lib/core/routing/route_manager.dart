@@ -4,7 +4,6 @@ import 'package:frontend/features/auth/presentation/login/login_screen.dart';
 import 'package:frontend/features/overview/presentation/screens/overview_screen.dart';
 import 'package:frontend/features/auth/presentation/signup/signup_screen.dart';
 import 'package:frontend/features/splash/presentation/screens/splash_screen.dart';
-import 'package:frontend/features/tours/presentation/screens/create_new_tour_widget.dart';
 
 // Keep named route strings in one place so callers and the route generator agree.
 class RouteManager {
@@ -32,10 +31,6 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (context) => const SignupScreen());
       case RouteManager.overview:
         return MaterialPageRoute(builder: (context) => const OverviewScreen());
-      case RouteManager.newTour:
-        return MaterialPageRoute(
-          builder: (context) => const CreateNewTourWidget(),
-        );
       // Return null for names this generator does not handle.
       default:
         return null;

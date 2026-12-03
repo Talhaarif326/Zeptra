@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/theme/appsize.dart';
-import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
 import 'package:frontend/core/di/service_locator.dart';
+import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 
-import 'package:frontend/features/tours/domain/repository/tour_repository.dart';
-import 'package:frontend/features/tours/presentation/bloc/tours_bloc.dart';
+import 'package:frontend/features/tours/presentation/bloc/tours_bloc/tours_bloc.dart';
 import 'package:frontend/features/tours/presentation/widgets/create_tour_bottom_sheet.dart';
 import 'package:frontend/features/tours/presentation/widgets/search_widget.dart';
 import 'package:frontend/features/tours/presentation/widgets/sort_by.dart';
@@ -25,10 +24,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return BlocProvider(
-      create: (context) =>
-          ToursBloc(tourRepository: getIt<TourRepository>())
-            ..add(const ToursEvent.getAllTours()),
+    return BlocProvider.value(
+      value: getIt<ToursBloc>(),
       child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
@@ -37,7 +34,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         // Rebuild the tour content from state emitted by ToursBloc.
         body: BlocBuilder<ToursBloc, ToursState>(
-          buildWhen: (previous, current) => current.status != previous.status,
           builder: (context, state) {
             return state.status.isLoading
                 ? Center(child: CircularProgressIndicator())
@@ -151,10 +147,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
           },
         ),
-        floatingActionButton: BlocBuilder<LoginBloc, LoginState>(
-          bloc: getIt<LoginBloc>(),
+        floatingActionButton: BlocBuilder<SplashBloc, SplashState>(
+          bloc: getIt<SplashBloc>(),
           builder: (context, state) {
-            return getIt<LoginBloc>().state.isSuccessful
+            return getIt<SplashBloc>().state.isAuthenticated
                 ? FloatingActionButton(
                     onPressed: () {
                       CreateTourBottomSheet.show(context);

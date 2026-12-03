@@ -9,19 +9,31 @@ class ApiExceptionHandler {
     if (error is DioException) {
       switch (error.type) {
         case DioExceptionType.connectionTimeout:
-          return TimeoutException('Connection timeout');
+          return TimeoutException(
+            error.response?.statusMessage ?? 'Connection timeout',
+          );
         case DioExceptionType.sendTimeout:
-          return TimeoutException('Send timeout');
+          return TimeoutException(
+            error.response?.statusMessage ?? 'Send timeout',
+          );
         case DioExceptionType.receiveTimeout:
-          return TimeoutException('Receive timeout');
+          return TimeoutException(
+            error.response?.statusMessage ?? 'Receive timeout',
+          );
         case DioExceptionType.connectionError:
-          return NetworkException('Connection error');
+          return NetworkException(
+            error.response?.statusMessage ?? 'Connection error',
+          );
         case DioExceptionType.badResponse:
           return ApiExceptionHandler.handleStatusCode(
             error.response?.statusCode ?? 500,
+            error.response?.statusMessage ?? 'Unknown error',
           );
         case DioExceptionType.unknown:
-          return UnknownApiException(message: 'Unknown error', statusCode: 500);
+          return UnknownApiException(
+            message: error.toString(),
+            statusCode: 500,
+          );
         default:
           return UnknownApiException(
             message: error.toString(),
@@ -39,22 +51,19 @@ class ApiExceptionHandler {
     return UnknownApiException(message: error.toString(), statusCode: 500);
   }
 
-  static ApiException handleStatusCode(int statusCode) {
+  static ApiException handleStatusCode(int statusCode, String message) {
     // Keep HTTP status knowledge outside presentation code.
     switch (statusCode) {
       case 400:
-        return BadRequestException('Bad request');
+        return BadRequestException(message);
       case 401:
-        return UnauthorizedException('Unauthorized');
+        return UnauthorizedException(message);
       case 404:
-        return NotFoundException('Not found');
+        return NotFoundException(message);
       case 500:
-        return InternalServerErrorException('Internal server error');
+        return InternalServerErrorException(message: message);
       default:
-        return UnknownApiException(
-          message: 'Unknown error',
-          statusCode: statusCode,
-        );
+        return UnknownApiException(message: message, statusCode: statusCode);
     }
   }
 }

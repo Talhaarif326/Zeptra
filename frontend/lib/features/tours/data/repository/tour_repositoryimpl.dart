@@ -1,3 +1,4 @@
+import 'package:frontend/core/errors/api_exceptions.dart';
 import 'package:frontend/core/network/api_result.dart';
 import 'package:frontend/core/network/api_safe_call.dart';
 import 'package:frontend/features/tours/data/datasources/tour_api_services.dart';
@@ -18,7 +19,29 @@ class TourRepositoryImpl implements TourRepository {
     // The callback returns entities, so apiSafeCall wraps ApiResult<List<TourEntity>>.
     return apiSafeCall<List<TourEntity>>(() async {
       final response = await apiServices.getTours(sort: sort);
-      return response.data.map((tour) => tour.toEntity()).toList();
+      if (response.data != null) {
+        return response.data!.map((tour) => tour.toEntity()).toList();
+      }
+      throw UnknownApiException(
+        statusCode: response.statusCode,
+        message: 'The Server Returned No Tours',
+      );
+    });
+  }
+
+  @override
+  Future<ApiResult<TourEntity>> createTour({required TourEntity tour}) async {
+    return apiSafeCall<TourEntity>(() async {
+      final response = await apiServices.createTour(
+        tour: tour.toCreateRequestJson(),
+      );
+      if (response.data == null) {
+        throw UnknownApiException(
+          message: 'The Server return No Tour Created',
+          statusCode: response.statusCode,
+        );
+      }
+      return response.data!.toEntity();
     });
   }
 }

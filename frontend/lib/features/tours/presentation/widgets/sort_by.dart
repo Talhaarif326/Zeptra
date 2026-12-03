@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/features/tours/presentation/bloc/tours_bloc.dart';
+import 'package:frontend/features/tours/presentation/bloc/tours_bloc/tours_bloc.dart';
 
 class SortBy {
   static Widget sortBy(BuildContext context) {

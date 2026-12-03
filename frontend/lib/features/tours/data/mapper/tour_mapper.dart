@@ -38,3 +38,39 @@ extension TourMapper on TourModel {
     );
   }
 }
+
+extension TourCreateRequestMapper on TourEntity {
+  Map<String, dynamic> toCreateRequestJson() {
+    return {
+      'name': name,
+      'duration': duration,
+      'maxGroupSize': maxGroupSize,
+      'difficulty': difficulty,
+      'ratingsAverage': ratingsAverage,
+      'ratingsQuantity': ratingsQuantity,
+      'price': price,
+      'summary': summary,
+      'description': description,
+      'imageCover': imageCover,
+      'images': images,
+      'startDates': startDates.map((date) => date.toIso8601String()).toList(),
+      'guides': guides,
+      'startLocation': {
+        'description': startLocation.description,
+        'type': startLocation.type,
+        'coordinates': startLocation.coordinates,
+        'address': startLocation.address,
+      },
+      'locations': locations
+          .map(
+            (location) => {
+              'description': location.description,
+              'type': location.type,
+              'coordinates': location.coordinates,
+              'day': location.day,
+            },
+          )
+          .toList(),
+    };
+  }
+}

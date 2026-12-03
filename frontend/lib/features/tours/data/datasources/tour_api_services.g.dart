@@ -21,13 +21,13 @@ class _TourApiService implements TourApiService {
   final ParseErrorLogger? errorLogger;
 
   @override
-  Future<TourResponseModel> getTours({String? sort}) async {
+  Future<ApiResponse<List<TourModel>>> getTours({String? sort}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{r'sort': sort};
     queryParameters.removeWhere((k, v) => v == null);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
-    final _options = _setStreamType<TourResponseModel>(
+    final _options = _setStreamType<ApiResponse<List<TourModel>>>(
       Options(method: 'GET', headers: _headers, extra: _extra)
           .compose(
             _dio.options,
@@ -38,9 +38,51 @@ class _TourApiService implements TourApiService {
           .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
     );
     final _result = await _dio.fetch<Map<String, dynamic>>(_options);
-    late TourResponseModel _value;
+    late ApiResponse<List<TourModel>> _value;
     try {
-      _value = TourResponseModel.fromJson(_result.data!);
+      _value = ApiResponse<List<TourModel>>.fromJson(
+        _result.data!,
+        (json) => json is List<dynamic>
+            ? json
+                  .map<TourModel>(
+                    (i) => TourModel.fromJson(i as Map<String, dynamic>),
+                  )
+                  .toList()
+            : List.empty(),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options, response: _result);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<ApiResponse<TourModel>> createTour({
+    required Map<String, dynamic> tour,
+  }) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    final _data = <String, dynamic>{};
+    _data.addAll(tour);
+    final _options = _setStreamType<ApiResponse<TourModel>>(
+      Options(method: 'POST', headers: _headers, extra: _extra)
+          .compose(
+            _dio.options,
+            '/tours',
+            queryParameters: queryParameters,
+            data: _data,
+          )
+          .copyWith(baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl)),
+    );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late ApiResponse<TourModel> _value;
+    try {
+      _value = ApiResponse<TourModel>.fromJson(
+        _result.data!,
+        (json) => TourModel.fromJson(json as Map<String, dynamic>),
+      );
     } on Object catch (e, s) {
       errorLogger?.logError(e, s, _options, response: _result);
       rethrow;
