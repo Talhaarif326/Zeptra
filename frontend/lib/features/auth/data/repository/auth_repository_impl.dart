@@ -11,6 +11,7 @@ import 'package:frontend/features/auth/domain/entity/signup_entity.dart';
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 import 'package:frontend/features/auth/domain/usercases/auth_request_model.dart';
 
+// Translate domain inputs into API requests and persist tokens before reporting success.
 class AuthRepositoryImpl extends AuthRepository {
   final AuthApiServices apiServices;
   final TokenStorageService _tokenStorageService;
@@ -34,6 +35,7 @@ class AuthRepositoryImpl extends AuthRepository {
         final tokenResult = await _tokenStorageService.writeAccessToken(
           response.data.token,
         );
+        // A successful HTTP response is not a completed session if token storage fails.
         if (tokenResult is ApiFailure) {
           throw tokenResult.error;
         }
@@ -55,6 +57,7 @@ class AuthRepositoryImpl extends AuthRepository {
         final tokenResult = await _tokenStorageService.writeAccessToken(
           response.data.token,
         );
+        // A successful HTTP response is not a completed session if token storage fails.
         if (tokenResult is ApiFailure) {
           throw tokenResult.error;
         }

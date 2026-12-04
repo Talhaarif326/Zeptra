@@ -12,7 +12,7 @@ part 'login_event.dart';
 part 'login_state.dart';
 part 'login_bloc.freezed.dart';
 
-// Hold form input and the in-memory demo sign-in result; no API is called yet.
+// Submit current credentials through the repository and update shared session state on success.
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
   final AuthRepository authRepository;
   LoginBloc({required this.authRepository}) : super(const LoginState()) {

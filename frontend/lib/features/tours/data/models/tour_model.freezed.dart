@@ -16,8 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$TourModel {
 
 // Map the backend document key to the Dart-facing id property.
-@JsonKey(name: '_id') String get id; String get name; int get duration; int get maxGroupSize; String get difficulty; double get ratingsAverage; int get ratingsQuantity; double get price; String get summary; String get description; String get imageCover; List<String> get images; List<DateTime> get startDates;// The backend currently populates each guide as a JSON object.
- List<Map<String, dynamic>> get guides; StartLocation get startLocation; List<TourLocation> get locations;
+@JsonKey(name: '_id') String get id; String get name; int? get duration; int? get maxGroupSize; String get difficulty; double? get ratingsAverage; int? get ratingsQuantity; double get price; String get summary; String? get description; String get imageCover; List<String>? get images; List<DateTime>? get startDates;// The backend currently populates each guide as a JSON object.
+ List<Map<String, dynamic>>? get guides; StartLocation? get startLocation; List<TourLocation>? get locations;
 /// Create a copy of TourModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -50,11 +50,11 @@ abstract mixin class $TourModelCopyWith<$Res>  {
   factory $TourModelCopyWith(TourModel value, $Res Function(TourModel) _then) = _$TourModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: '_id') String id, String name, int duration, int maxGroupSize, String difficulty, double ratingsAverage, int ratingsQuantity, double price, String summary, String description, String imageCover, List<String> images, List<DateTime> startDates, List<Map<String, dynamic>> guides, StartLocation startLocation, List<TourLocation> locations
+@JsonKey(name: '_id') String id, String name, int? duration, int? maxGroupSize, String difficulty, double? ratingsAverage, int? ratingsQuantity, double price, String summary, String? description, String imageCover, List<String>? images, List<DateTime>? startDates, List<Map<String, dynamic>>? guides, StartLocation? startLocation, List<TourLocation>? locations
 });
 
 
-$StartLocationCopyWith<$Res> get startLocation;
+$StartLocationCopyWith<$Res>? get startLocation;
 
 }
 /// @nodoc
@@ -67,34 +67,37 @@ class _$TourModelCopyWithImpl<$Res>
 
 /// Create a copy of TourModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? duration = null,Object? maxGroupSize = null,Object? difficulty = null,Object? ratingsAverage = null,Object? ratingsQuantity = null,Object? price = null,Object? summary = null,Object? description = null,Object? imageCover = null,Object? images = null,Object? startDates = null,Object? guides = null,Object? startLocation = null,Object? locations = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? name = null,Object? duration = freezed,Object? maxGroupSize = freezed,Object? difficulty = null,Object? ratingsAverage = freezed,Object? ratingsQuantity = freezed,Object? price = null,Object? summary = null,Object? description = freezed,Object? imageCover = null,Object? images = freezed,Object? startDates = freezed,Object? guides = freezed,Object? startLocation = freezed,Object? locations = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
-as int,maxGroupSize: null == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
-as int,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
-as String,ratingsAverage: null == ratingsAverage ? _self.ratingsAverage : ratingsAverage // ignore: cast_nullable_to_non_nullable
-as double,ratingsQuantity: null == ratingsQuantity ? _self.ratingsQuantity : ratingsQuantity // ignore: cast_nullable_to_non_nullable
-as int,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as String,duration: freezed == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
+as int?,maxGroupSize: freezed == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
+as int?,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
+as String,ratingsAverage: freezed == ratingsAverage ? _self.ratingsAverage : ratingsAverage // ignore: cast_nullable_to_non_nullable
+as double?,ratingsQuantity: freezed == ratingsQuantity ? _self.ratingsQuantity : ratingsQuantity // ignore: cast_nullable_to_non_nullable
+as int?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as double,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
-as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,imageCover: null == imageCover ? _self.imageCover : imageCover // ignore: cast_nullable_to_non_nullable
-as String,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
-as List<String>,startDates: null == startDates ? _self.startDates : startDates // ignore: cast_nullable_to_non_nullable
-as List<DateTime>,guides: null == guides ? _self.guides : guides // ignore: cast_nullable_to_non_nullable
-as List<Map<String, dynamic>>,startLocation: null == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
-as StartLocation,locations: null == locations ? _self.locations : locations // ignore: cast_nullable_to_non_nullable
-as List<TourLocation>,
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,imageCover: null == imageCover ? _self.imageCover : imageCover // ignore: cast_nullable_to_non_nullable
+as String,images: freezed == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
+as List<String>?,startDates: freezed == startDates ? _self.startDates : startDates // ignore: cast_nullable_to_non_nullable
+as List<DateTime>?,guides: freezed == guides ? _self.guides : guides // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>?,startLocation: freezed == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
+as StartLocation?,locations: freezed == locations ? _self.locations : locations // ignore: cast_nullable_to_non_nullable
+as List<TourLocation>?,
   ));
 }
 /// Create a copy of TourModel
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$StartLocationCopyWith<$Res> get startLocation {
-  
-  return $StartLocationCopyWith<$Res>(_self.startLocation, (value) {
+$StartLocationCopyWith<$Res>? get startLocation {
+    if (_self.startLocation == null) {
+    return null;
+  }
+
+  return $StartLocationCopyWith<$Res>(_self.startLocation!, (value) {
     return _then(_self.copyWith(startLocation: value));
   });
 }
@@ -179,7 +182,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocation startLocation,  List<TourLocation> locations)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int? duration,  int? maxGroupSize,  String difficulty,  double? ratingsAverage,  int? ratingsQuantity,  double price,  String summary,  String? description,  String imageCover,  List<String>? images,  List<DateTime>? startDates,  List<Map<String, dynamic>>? guides,  StartLocation? startLocation,  List<TourLocation>? locations)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TourModel() when $default != null:
 return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
@@ -200,7 +203,7 @@ return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.diff
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocation startLocation,  List<TourLocation> locations)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int? duration,  int? maxGroupSize,  String difficulty,  double? ratingsAverage,  int? ratingsQuantity,  double price,  String summary,  String? description,  String imageCover,  List<String>? images,  List<DateTime>? startDates,  List<Map<String, dynamic>>? guides,  StartLocation? startLocation,  List<TourLocation>? locations)  $default,) {final _that = this;
 switch (_that) {
 case _TourModel():
 return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
@@ -220,7 +223,7 @@ return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.diff
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String id,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocation startLocation,  List<TourLocation> locations)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String id,  String name,  int? duration,  int? maxGroupSize,  String difficulty,  double? ratingsAverage,  int? ratingsQuantity,  double price,  String summary,  String? description,  String imageCover,  List<String>? images,  List<DateTime>? startDates,  List<Map<String, dynamic>>? guides,  StartLocation? startLocation,  List<TourLocation>? locations)?  $default,) {final _that = this;
 switch (_that) {
 case _TourModel() when $default != null:
 return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
@@ -235,50 +238,58 @@ return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.diff
 @JsonSerializable()
 
 class _TourModel implements TourModel {
-  const _TourModel({@JsonKey(name: '_id') required this.id, required this.name, required this.duration, required this.maxGroupSize, required this.difficulty, required this.ratingsAverage, required this.ratingsQuantity, required this.price, required this.summary, required this.description, required this.imageCover, required final  List<String> images, required final  List<DateTime> startDates, required final  List<Map<String, dynamic>> guides, required this.startLocation, required final  List<TourLocation> locations}): _images = images,_startDates = startDates,_guides = guides,_locations = locations;
+  const _TourModel({@JsonKey(name: '_id') required this.id, required this.name, this.duration, this.maxGroupSize, required this.difficulty, this.ratingsAverage, this.ratingsQuantity, required this.price, required this.summary, this.description, required this.imageCover, final  List<String>? images, final  List<DateTime>? startDates, final  List<Map<String, dynamic>>? guides, this.startLocation, final  List<TourLocation>? locations}): _images = images,_startDates = startDates,_guides = guides,_locations = locations;
   factory _TourModel.fromJson(Map<String, dynamic> json) => _$TourModelFromJson(json);
 
 // Map the backend document key to the Dart-facing id property.
 @override@JsonKey(name: '_id') final  String id;
 @override final  String name;
-@override final  int duration;
-@override final  int maxGroupSize;
+@override final  int? duration;
+@override final  int? maxGroupSize;
 @override final  String difficulty;
-@override final  double ratingsAverage;
-@override final  int ratingsQuantity;
+@override final  double? ratingsAverage;
+@override final  int? ratingsQuantity;
 @override final  double price;
 @override final  String summary;
-@override final  String description;
+@override final  String? description;
 @override final  String imageCover;
- final  List<String> _images;
-@override List<String> get images {
+ final  List<String>? _images;
+@override List<String>? get images {
+  final value = _images;
+  if (value == null) return null;
   if (_images is EqualUnmodifiableListView) return _images;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_images);
+  return EqualUnmodifiableListView(value);
 }
 
- final  List<DateTime> _startDates;
-@override List<DateTime> get startDates {
+ final  List<DateTime>? _startDates;
+@override List<DateTime>? get startDates {
+  final value = _startDates;
+  if (value == null) return null;
   if (_startDates is EqualUnmodifiableListView) return _startDates;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_startDates);
+  return EqualUnmodifiableListView(value);
 }
 
 // The backend currently populates each guide as a JSON object.
- final  List<Map<String, dynamic>> _guides;
+ final  List<Map<String, dynamic>>? _guides;
 // The backend currently populates each guide as a JSON object.
-@override List<Map<String, dynamic>> get guides {
+@override List<Map<String, dynamic>>? get guides {
+  final value = _guides;
+  if (value == null) return null;
   if (_guides is EqualUnmodifiableListView) return _guides;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_guides);
+  return EqualUnmodifiableListView(value);
 }
 
-@override final  StartLocation startLocation;
- final  List<TourLocation> _locations;
-@override List<TourLocation> get locations {
+@override final  StartLocation? startLocation;
+ final  List<TourLocation>? _locations;
+@override List<TourLocation>? get locations {
+  final value = _locations;
+  if (value == null) return null;
   if (_locations is EqualUnmodifiableListView) return _locations;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_locations);
+  return EqualUnmodifiableListView(value);
 }
 
 
@@ -315,11 +326,11 @@ abstract mixin class _$TourModelCopyWith<$Res> implements $TourModelCopyWith<$Re
   factory _$TourModelCopyWith(_TourModel value, $Res Function(_TourModel) _then) = __$TourModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: '_id') String id, String name, int duration, int maxGroupSize, String difficulty, double ratingsAverage, int ratingsQuantity, double price, String summary, String description, String imageCover, List<String> images, List<DateTime> startDates, List<Map<String, dynamic>> guides, StartLocation startLocation, List<TourLocation> locations
+@JsonKey(name: '_id') String id, String name, int? duration, int? maxGroupSize, String difficulty, double? ratingsAverage, int? ratingsQuantity, double price, String summary, String? description, String imageCover, List<String>? images, List<DateTime>? startDates, List<Map<String, dynamic>>? guides, StartLocation? startLocation, List<TourLocation>? locations
 });
 
 
-@override $StartLocationCopyWith<$Res> get startLocation;
+@override $StartLocationCopyWith<$Res>? get startLocation;
 
 }
 /// @nodoc
@@ -332,25 +343,25 @@ class __$TourModelCopyWithImpl<$Res>
 
 /// Create a copy of TourModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? duration = null,Object? maxGroupSize = null,Object? difficulty = null,Object? ratingsAverage = null,Object? ratingsQuantity = null,Object? price = null,Object? summary = null,Object? description = null,Object? imageCover = null,Object? images = null,Object? startDates = null,Object? guides = null,Object? startLocation = null,Object? locations = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? name = null,Object? duration = freezed,Object? maxGroupSize = freezed,Object? difficulty = null,Object? ratingsAverage = freezed,Object? ratingsQuantity = freezed,Object? price = null,Object? summary = null,Object? description = freezed,Object? imageCover = null,Object? images = freezed,Object? startDates = freezed,Object? guides = freezed,Object? startLocation = freezed,Object? locations = freezed,}) {
   return _then(_TourModel(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
-as String,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
-as int,maxGroupSize: null == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
-as int,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
-as String,ratingsAverage: null == ratingsAverage ? _self.ratingsAverage : ratingsAverage // ignore: cast_nullable_to_non_nullable
-as double,ratingsQuantity: null == ratingsQuantity ? _self.ratingsQuantity : ratingsQuantity // ignore: cast_nullable_to_non_nullable
-as int,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as String,duration: freezed == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
+as int?,maxGroupSize: freezed == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
+as int?,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
+as String,ratingsAverage: freezed == ratingsAverage ? _self.ratingsAverage : ratingsAverage // ignore: cast_nullable_to_non_nullable
+as double?,ratingsQuantity: freezed == ratingsQuantity ? _self.ratingsQuantity : ratingsQuantity // ignore: cast_nullable_to_non_nullable
+as int?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as double,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
-as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,imageCover: null == imageCover ? _self.imageCover : imageCover // ignore: cast_nullable_to_non_nullable
-as String,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
-as List<String>,startDates: null == startDates ? _self._startDates : startDates // ignore: cast_nullable_to_non_nullable
-as List<DateTime>,guides: null == guides ? _self._guides : guides // ignore: cast_nullable_to_non_nullable
-as List<Map<String, dynamic>>,startLocation: null == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
-as StartLocation,locations: null == locations ? _self._locations : locations // ignore: cast_nullable_to_non_nullable
-as List<TourLocation>,
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,imageCover: null == imageCover ? _self.imageCover : imageCover // ignore: cast_nullable_to_non_nullable
+as String,images: freezed == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
+as List<String>?,startDates: freezed == startDates ? _self._startDates : startDates // ignore: cast_nullable_to_non_nullable
+as List<DateTime>?,guides: freezed == guides ? _self._guides : guides // ignore: cast_nullable_to_non_nullable
+as List<Map<String, dynamic>>?,startLocation: freezed == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
+as StartLocation?,locations: freezed == locations ? _self._locations : locations // ignore: cast_nullable_to_non_nullable
+as List<TourLocation>?,
   ));
 }
 
@@ -358,9 +369,12 @@ as List<TourLocation>,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$StartLocationCopyWith<$Res> get startLocation {
-  
-  return $StartLocationCopyWith<$Res>(_self.startLocation, (value) {
+$StartLocationCopyWith<$Res>? get startLocation {
+    if (_self.startLocation == null) {
+    return null;
+  }
+
+  return $StartLocationCopyWith<$Res>(_self.startLocation!, (value) {
     return _then(_self.copyWith(startLocation: value));
   });
 }
@@ -370,7 +384,7 @@ $StartLocationCopyWith<$Res> get startLocation {
 /// @nodoc
 mixin _$StartLocation {
 
- String get description; String get type; List<double> get coordinates; String get address;
+ String? get description; String? get type; List<double>? get coordinates; String? get address;
 /// Create a copy of StartLocation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -403,7 +417,7 @@ abstract mixin class $StartLocationCopyWith<$Res>  {
   factory $StartLocationCopyWith(StartLocation value, $Res Function(StartLocation) _then) = _$StartLocationCopyWithImpl;
 @useResult
 $Res call({
- String description, String type, List<double> coordinates, String address
+ String? description, String? type, List<double>? coordinates, String? address
 });
 
 
@@ -420,13 +434,13 @@ class _$StartLocationCopyWithImpl<$Res>
 
 /// Create a copy of StartLocation
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? description = null,Object? type = null,Object? coordinates = null,Object? address = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? description = freezed,Object? type = freezed,Object? coordinates = freezed,Object? address = freezed,}) {
   return _then(_self.copyWith(
-description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as String,coordinates: null == coordinates ? _self.coordinates : coordinates // ignore: cast_nullable_to_non_nullable
-as List<double>,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
-as String,
+description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String?,coordinates: freezed == coordinates ? _self.coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as List<double>?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -511,7 +525,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String description,  String type,  List<double> coordinates,  String address)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? description,  String? type,  List<double>? coordinates,  String? address)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _StartLocation() when $default != null:
 return $default(_that.description,_that.type,_that.coordinates,_that.address);case _:
@@ -532,7 +546,7 @@ return $default(_that.description,_that.type,_that.coordinates,_that.address);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String description,  String type,  List<double> coordinates,  String address)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? description,  String? type,  List<double>? coordinates,  String? address)  $default,) {final _that = this;
 switch (_that) {
 case _StartLocation():
 return $default(_that.description,_that.type,_that.coordinates,_that.address);case _:
@@ -552,7 +566,7 @@ return $default(_that.description,_that.type,_that.coordinates,_that.address);ca
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String description,  String type,  List<double> coordinates,  String address)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? description,  String? type,  List<double>? coordinates,  String? address)?  $default,) {final _that = this;
 switch (_that) {
 case _StartLocation() when $default != null:
 return $default(_that.description,_that.type,_that.coordinates,_that.address);case _:
@@ -567,19 +581,21 @@ return $default(_that.description,_that.type,_that.coordinates,_that.address);ca
 @JsonSerializable()
 
 class _StartLocation implements StartLocation {
-  const _StartLocation({required this.description, required this.type, required final  List<double> coordinates, required this.address}): _coordinates = coordinates;
+  const _StartLocation({this.description, this.type, final  List<double>? coordinates, this.address}): _coordinates = coordinates;
   factory _StartLocation.fromJson(Map<String, dynamic> json) => _$StartLocationFromJson(json);
 
-@override final  String description;
-@override final  String type;
- final  List<double> _coordinates;
-@override List<double> get coordinates {
+@override final  String? description;
+@override final  String? type;
+ final  List<double>? _coordinates;
+@override List<double>? get coordinates {
+  final value = _coordinates;
+  if (value == null) return null;
   if (_coordinates is EqualUnmodifiableListView) return _coordinates;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_coordinates);
+  return EqualUnmodifiableListView(value);
 }
 
-@override final  String address;
+@override final  String? address;
 
 /// Create a copy of StartLocation
 /// with the given fields replaced by the non-null parameter values.
@@ -614,7 +630,7 @@ abstract mixin class _$StartLocationCopyWith<$Res> implements $StartLocationCopy
   factory _$StartLocationCopyWith(_StartLocation value, $Res Function(_StartLocation) _then) = __$StartLocationCopyWithImpl;
 @override @useResult
 $Res call({
- String description, String type, List<double> coordinates, String address
+ String? description, String? type, List<double>? coordinates, String? address
 });
 
 
@@ -631,13 +647,13 @@ class __$StartLocationCopyWithImpl<$Res>
 
 /// Create a copy of StartLocation
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? description = null,Object? type = null,Object? coordinates = null,Object? address = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? description = freezed,Object? type = freezed,Object? coordinates = freezed,Object? address = freezed,}) {
   return _then(_StartLocation(
-description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as String,coordinates: null == coordinates ? _self._coordinates : coordinates // ignore: cast_nullable_to_non_nullable
-as List<double>,address: null == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
-as String,
+description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String?,coordinates: freezed == coordinates ? _self._coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as List<double>?,address: freezed == address ? _self.address : address // ignore: cast_nullable_to_non_nullable
+as String?,
   ));
 }
 
@@ -648,7 +664,7 @@ as String,
 /// @nodoc
 mixin _$TourLocation {
 
-@JsonKey(name: '_id') String get id; String get description; String get type; List<double> get coordinates; int get day;
+@JsonKey(name: '_id') String get id; String? get description; String? get type; List<double>? get coordinates; int? get day;
 /// Create a copy of TourLocation
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -681,7 +697,7 @@ abstract mixin class $TourLocationCopyWith<$Res>  {
   factory $TourLocationCopyWith(TourLocation value, $Res Function(TourLocation) _then) = _$TourLocationCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: '_id') String id, String description, String type, List<double> coordinates, int day
+@JsonKey(name: '_id') String id, String? description, String? type, List<double>? coordinates, int? day
 });
 
 
@@ -698,14 +714,14 @@ class _$TourLocationCopyWithImpl<$Res>
 
 /// Create a copy of TourLocation
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? description = null,Object? type = null,Object? coordinates = null,Object? day = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? description = freezed,Object? type = freezed,Object? coordinates = freezed,Object? day = freezed,}) {
   return _then(_self.copyWith(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as String,coordinates: null == coordinates ? _self.coordinates : coordinates // ignore: cast_nullable_to_non_nullable
-as List<double>,day: null == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
-as int,
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String?,coordinates: freezed == coordinates ? _self.coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as List<double>?,day: freezed == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -790,7 +806,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String description,  String type,  List<double> coordinates,  int day)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String? description,  String? type,  List<double>? coordinates,  int? day)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TourLocation() when $default != null:
 return $default(_that.id,_that.description,_that.type,_that.coordinates,_that.day);case _:
@@ -811,7 +827,7 @@ return $default(_that.id,_that.description,_that.type,_that.coordinates,_that.da
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String description,  String type,  List<double> coordinates,  int day)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String? description,  String? type,  List<double>? coordinates,  int? day)  $default,) {final _that = this;
 switch (_that) {
 case _TourLocation():
 return $default(_that.id,_that.description,_that.type,_that.coordinates,_that.day);case _:
@@ -831,7 +847,7 @@ return $default(_that.id,_that.description,_that.type,_that.coordinates,_that.da
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String id,  String description,  String type,  List<double> coordinates,  int day)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String id,  String? description,  String? type,  List<double>? coordinates,  int? day)?  $default,) {final _that = this;
 switch (_that) {
 case _TourLocation() when $default != null:
 return $default(_that.id,_that.description,_that.type,_that.coordinates,_that.day);case _:
@@ -846,20 +862,22 @@ return $default(_that.id,_that.description,_that.type,_that.coordinates,_that.da
 @JsonSerializable()
 
 class _TourLocation implements TourLocation {
-  const _TourLocation({@JsonKey(name: '_id') required this.id, required this.description, required this.type, required final  List<double> coordinates, required this.day}): _coordinates = coordinates;
+  const _TourLocation({@JsonKey(name: '_id') required this.id, this.description, this.type, final  List<double>? coordinates, this.day}): _coordinates = coordinates;
   factory _TourLocation.fromJson(Map<String, dynamic> json) => _$TourLocationFromJson(json);
 
 @override@JsonKey(name: '_id') final  String id;
-@override final  String description;
-@override final  String type;
- final  List<double> _coordinates;
-@override List<double> get coordinates {
+@override final  String? description;
+@override final  String? type;
+ final  List<double>? _coordinates;
+@override List<double>? get coordinates {
+  final value = _coordinates;
+  if (value == null) return null;
   if (_coordinates is EqualUnmodifiableListView) return _coordinates;
   // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_coordinates);
+  return EqualUnmodifiableListView(value);
 }
 
-@override final  int day;
+@override final  int? day;
 
 /// Create a copy of TourLocation
 /// with the given fields replaced by the non-null parameter values.
@@ -894,7 +912,7 @@ abstract mixin class _$TourLocationCopyWith<$Res> implements $TourLocationCopyWi
   factory _$TourLocationCopyWith(_TourLocation value, $Res Function(_TourLocation) _then) = __$TourLocationCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: '_id') String id, String description, String type, List<double> coordinates, int day
+@JsonKey(name: '_id') String id, String? description, String? type, List<double>? coordinates, int? day
 });
 
 
@@ -911,14 +929,14 @@ class __$TourLocationCopyWithImpl<$Res>
 
 /// Create a copy of TourLocation
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? description = null,Object? type = null,Object? coordinates = null,Object? day = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? description = freezed,Object? type = freezed,Object? coordinates = freezed,Object? day = freezed,}) {
   return _then(_TourLocation(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
-as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
-as String,type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
-as String,coordinates: null == coordinates ? _self._coordinates : coordinates // ignore: cast_nullable_to_non_nullable
-as List<double>,day: null == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
-as int,
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as String?,coordinates: freezed == coordinates ? _self._coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as List<double>?,day: freezed == day ? _self.day : day // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 

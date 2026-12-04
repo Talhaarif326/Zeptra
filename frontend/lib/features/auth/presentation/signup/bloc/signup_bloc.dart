@@ -10,7 +10,7 @@ part 'signup_event.dart';
 part 'signup_state.dart';
 part 'signup_bloc.freezed.dart';
 
-// Track registration inputs and simulate submission without creating a backend user.
+// Track registration inputs and expose the repository signup outcome to the form.
 class SignupBloc extends Bloc<SignupEvent, SignupState> {
   final AuthRepository _signupRepository;
   SignupBloc({required this._signupRepository}) : super(SignupState()) {
@@ -56,7 +56,7 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
         onPasswordToggle: (event) {
           emit(state.copyWith(isPasswordVisible: !state.isPasswordVisible));
         },
-        // The form checks email and password rules; this handler checks fields are present.
+        // Submit the current state after form validation and surface backend failures.
         onSignupPressed: (event) async {
           emit(state.copyWith(status: ApiStatus.loading));
           final requestModel = SignupParams(

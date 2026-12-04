@@ -9,27 +9,27 @@ part of 'tour_model.dart';
 _TourModel _$TourModelFromJson(Map<String, dynamic> json) => _TourModel(
   id: json['_id'] as String,
   name: json['name'] as String,
-  duration: (json['duration'] as num).toInt(),
-  maxGroupSize: (json['maxGroupSize'] as num).toInt(),
+  duration: (json['duration'] as num?)?.toInt(),
+  maxGroupSize: (json['maxGroupSize'] as num?)?.toInt(),
   difficulty: json['difficulty'] as String,
-  ratingsAverage: (json['ratingsAverage'] as num).toDouble(),
-  ratingsQuantity: (json['ratingsQuantity'] as num).toInt(),
+  ratingsAverage: (json['ratingsAverage'] as num?)?.toDouble(),
+  ratingsQuantity: (json['ratingsQuantity'] as num?)?.toInt(),
   price: (json['price'] as num).toDouble(),
   summary: json['summary'] as String,
-  description: json['description'] as String,
+  description: json['description'] as String?,
   imageCover: json['imageCover'] as String,
-  images: (json['images'] as List<dynamic>).map((e) => e as String).toList(),
-  startDates: (json['startDates'] as List<dynamic>)
-      .map((e) => DateTime.parse(e as String))
+  images: (json['images'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  startDates: (json['startDates'] as List<dynamic>?)
+      ?.map((e) => DateTime.parse(e as String))
       .toList(),
-  guides: (json['guides'] as List<dynamic>)
-      .map((e) => e as Map<String, dynamic>)
+  guides: (json['guides'] as List<dynamic>?)
+      ?.map((e) => e as Map<String, dynamic>)
       .toList(),
-  startLocation: StartLocation.fromJson(
-    json['startLocation'] as Map<String, dynamic>,
-  ),
-  locations: (json['locations'] as List<dynamic>)
-      .map((e) => TourLocation.fromJson(e as Map<String, dynamic>))
+  startLocation: json['startLocation'] == null
+      ? null
+      : StartLocation.fromJson(json['startLocation'] as Map<String, dynamic>),
+  locations: (json['locations'] as List<dynamic>?)
+      ?.map((e) => TourLocation.fromJson(e as Map<String, dynamic>))
       .toList(),
 );
 
@@ -48,7 +48,7 @@ Map<String, dynamic> _$TourModelToJson(
   'description': instance.description,
   'imageCover': instance.imageCover,
   'images': instance.images,
-  'startDates': instance.startDates.map((e) => e.toIso8601String()).toList(),
+  'startDates': instance.startDates?.map((e) => e.toIso8601String()).toList(),
   'guides': instance.guides,
   'startLocation': instance.startLocation,
   'locations': instance.locations,
@@ -56,12 +56,12 @@ Map<String, dynamic> _$TourModelToJson(
 
 _StartLocation _$StartLocationFromJson(Map<String, dynamic> json) =>
     _StartLocation(
-      description: json['description'] as String,
-      type: json['type'] as String,
-      coordinates: (json['coordinates'] as List<dynamic>)
-          .map((e) => (e as num).toDouble())
+      description: json['description'] as String?,
+      type: json['type'] as String?,
+      coordinates: (json['coordinates'] as List<dynamic>?)
+          ?.map((e) => (e as num).toDouble())
           .toList(),
-      address: json['address'] as String,
+      address: json['address'] as String?,
     );
 
 Map<String, dynamic> _$StartLocationToJson(_StartLocation instance) =>
@@ -75,12 +75,12 @@ Map<String, dynamic> _$StartLocationToJson(_StartLocation instance) =>
 _TourLocation _$TourLocationFromJson(Map<String, dynamic> json) =>
     _TourLocation(
       id: json['_id'] as String,
-      description: json['description'] as String,
-      type: json['type'] as String,
-      coordinates: (json['coordinates'] as List<dynamic>)
-          .map((e) => (e as num).toDouble())
+      description: json['description'] as String?,
+      type: json['type'] as String?,
+      coordinates: (json['coordinates'] as List<dynamic>?)
+          ?.map((e) => (e as num).toDouble())
           .toList(),
-      day: (json['day'] as num).toInt(),
+      day: (json['day'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$TourLocationToJson(_TourLocation instance) =>

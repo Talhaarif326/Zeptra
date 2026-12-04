@@ -58,12 +58,12 @@ class TourFacts extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
                               Text(
-                                '★ ${tour.ratingsAverage.toStringAsFixed(1)}',
+                                '★ ${tour.ratingsAverage?.toStringAsFixed(1) ?? '—'}',
                                 style: textTheme.titleMedium,
                               ),
                               const SizedBox(height: AppSize.sizeDouble4),
                               Text(
-                                '${tour.ratingsQuantity} reviews',
+                                '${tour.ratingsQuantity ?? 0} reviews',
                                 style: textTheme.bodySmall,
                               ),
                             ],
@@ -88,7 +88,10 @@ class TourFacts extends StatelessWidget {
                         const SizedBox(width: AppSize.sizeDouble12),
                         Expanded(
                           child: Text(
-                            '${tour.duration} days',
+                            // Optional facts may be absent on newly created tours.
+                            tour.duration == null
+                                ? 'Not specified'
+                                : '${tour.duration} days',
                             style: textTheme.titleMedium,
                             textAlign: TextAlign.end,
                           ),
@@ -108,7 +111,9 @@ class TourFacts extends StatelessWidget {
                         const SizedBox(width: AppSize.sizeDouble12),
                         Expanded(
                           child: Text(
-                            'Up to ${tour.maxGroupSize} people',
+                            tour.maxGroupSize == null
+                                ? 'Not specified'
+                                : 'Up to ${tour.maxGroupSize} people',
                             style: textTheme.titleMedium,
                             textAlign: TextAlign.end,
                           ),
@@ -141,7 +146,10 @@ class TourFacts extends StatelessWidget {
                     ),
                     Text('About the Tour', style: textTheme.titleLarge),
                     const SizedBox(height: AppSize.sizeDouble12),
-                    Text(tour.description, style: textTheme.bodyMedium),
+                    Text(
+                      tour.description ?? 'Not provided',
+                      style: textTheme.bodyMedium,
+                    ),
                     const Divider(
                       height: AppSize.sizeDouble40,
                       color: AppColors.border,
@@ -149,16 +157,16 @@ class TourFacts extends StatelessWidget {
                     Text('Starting Location', style: textTheme.titleLarge),
                     const SizedBox(height: AppSize.sizeDouble12),
                     Text(
-                      tour.startLocation.description,
+                      tour.startLocation?.description ?? 'Not provided',
                       style: textTheme.titleMedium,
                     ),
                     const SizedBox(height: AppSize.sizeDouble4),
                     Text(
-                      tour.startLocation.address,
+                      tour.startLocation?.address ?? '',
                       style: textTheme.bodyMedium,
                     ),
                     // Only show optional sections when the tour supplies their data.
-                    if (tour.startDates.isNotEmpty) ...[
+                    if (tour.startDates?.isNotEmpty ?? false) ...[
                       const SizedBox(height: AppSize.sizeDouble24),
                       Text('Start Dates', style: textTheme.titleLarge),
                       const SizedBox(height: AppSize.sizeDouble12),
@@ -166,7 +174,7 @@ class TourFacts extends StatelessWidget {
                         spacing: AppSize.sizeDouble24,
                         runSpacing: AppSize.sizeDouble12,
                         children: [
-                          for (final date in tour.startDates)
+                          for (final date in tour.startDates!)
                             Text(
                               // Format dates using the locale supplied by MaterialApp.
                               MaterialLocalizations.of(
@@ -178,14 +186,14 @@ class TourFacts extends StatelessWidget {
                       ),
                     ],
                     // Render itinerary stops in the order provided by the tour data.
-                    if (tour.locations.isNotEmpty) ...[
+                    if (tour.locations?.isNotEmpty ?? false) ...[
                       const Divider(
                         height: AppSize.sizeDouble40,
                         color: AppColors.border,
                       ),
                       Text('Tour Stops', style: textTheme.titleLarge),
                       const SizedBox(height: AppSize.sizeDouble16),
-                      for (final location in tour.locations)
+                      for (final location in tour.locations!)
                         Padding(
                           padding: const EdgeInsets.only(
                             bottom: AppPadding.padding16,
@@ -214,14 +222,14 @@ class TourFacts extends StatelessWidget {
                         ),
                     ],
                     // Resolve gallery filenames against the same asset directory as tour covers.
-                    if (tour.images.isNotEmpty) ...[
+                    if (tour.images?.isNotEmpty ?? false) ...[
                       const Divider(
                         height: AppSize.sizeDouble40,
                         color: AppColors.border,
                       ),
                       Text('Photos', style: textTheme.titleLarge),
                       const SizedBox(height: AppSize.sizeDouble16),
-                      for (final image in tour.images)
+                      for (final image in tour.images!)
                         Padding(
                           padding: const EdgeInsets.only(
                             bottom: AppPadding.padding12,

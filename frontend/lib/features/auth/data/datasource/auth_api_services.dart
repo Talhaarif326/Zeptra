@@ -7,6 +7,7 @@ import 'package:retrofit/retrofit.dart';
 
 part 'auth_api_services.g.dart';
 
+// Retrofit generates HTTP calls that serialize request models and decode responses.
 @RestApi()
 abstract class AuthApiServices {
   factory AuthApiServices(Dio dio, {String? baseUrl}) = _AuthApiServices;

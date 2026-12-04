@@ -18,20 +18,23 @@ extension TourMapper on TourModel {
       images: images,
       startDates: startDates,
       guides: guides,
-      startLocation: StartLocationEntity(
-        description: startLocation.description,
-        type: startLocation.type,
-        coordinates: startLocation.coordinates,
-        address: startLocation.address,
-      ),
+      // Nested location metadata can be missing even when the point exists.
+      startLocation: startLocation == null
+          ? null
+          : StartLocationEntity(
+              description: startLocation!.description ?? '',
+              type: startLocation!.type ?? 'Point',
+              coordinates: startLocation!.coordinates ?? const <double>[],
+              address: startLocation!.address ?? '',
+            ),
       locations: locations
-          .map(
+          ?.map(
             (location) => TourLocationEntity(
               id: location.id,
-              description: location.description,
-              type: location.type,
-              coordinates: location.coordinates,
-              day: location.day,
+              description: location.description ?? '',
+              type: location.type ?? 'Point',
+              coordinates: location.coordinates ?? const <double>[],
+              day: location.day ?? 0,
             ),
           )
           .toList(),
@@ -39,38 +42,44 @@ extension TourMapper on TourModel {
   }
 }
 
+// Omit absent optional values so backend defaults and validation still apply.
 extension TourCreateRequestMapper on TourEntity {
   Map<String, dynamic> toCreateRequestJson() {
     return {
       'name': name,
-      'duration': duration,
-      'maxGroupSize': maxGroupSize,
+      if (duration != null) 'duration': duration,
+      if (maxGroupSize != null) 'maxGroupSize': maxGroupSize,
       'difficulty': difficulty,
-      'ratingsAverage': ratingsAverage,
-      'ratingsQuantity': ratingsQuantity,
+      if (ratingsAverage != null) 'ratingsAverage': ratingsAverage,
+      if (ratingsQuantity != null) 'ratingsQuantity': ratingsQuantity,
       'price': price,
       'summary': summary,
-      'description': description,
+      if (description != null) 'description': description,
       'imageCover': imageCover,
-      'images': images,
-      'startDates': startDates.map((date) => date.toIso8601String()).toList(),
-      'guides': guides,
-      'startLocation': {
-        'description': startLocation.description,
-        'type': startLocation.type,
-        'coordinates': startLocation.coordinates,
-        'address': startLocation.address,
-      },
-      'locations': locations
-          .map(
-            (location) => {
-              'description': location.description,
-              'type': location.type,
-              'coordinates': location.coordinates,
-              'day': location.day,
-            },
-          )
-          .toList(),
+      if (images != null) 'images': images,
+      if (startDates != null)
+        'startDates': startDates!
+            .map((date) => date.toIso8601String())
+            .toList(),
+      if (guides != null) 'guides': guides,
+      if (startLocation != null)
+        'startLocation': {
+          'description': startLocation!.description,
+          'type': startLocation!.type,
+          'coordinates': startLocation!.coordinates,
+          'address': startLocation!.address,
+        },
+      if (locations != null)
+        'locations': locations!
+            .map(
+              (location) => {
+                'description': location.description,
+                'type': location.type,
+                'coordinates': location.coordinates,
+                'day': location.day,
+              },
+            )
+            .toList(),
     };
   }
 }

@@ -1,3 +1,4 @@
+// Domain inputs stay independent of JSON serialization and the HTTP client.
 class SignupParams {
   const SignupParams({
     required this.name,

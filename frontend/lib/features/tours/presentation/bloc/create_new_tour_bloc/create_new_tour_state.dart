@@ -1,5 +1,6 @@
 part of 'create_new_tour_bloc.dart';
 
+// Stores the current sheet inputs and submission status independently of widgets.
 @freezed
 sealed class CreateNewTourState with _$CreateNewTourState {
   const factory CreateNewTourState({
@@ -8,26 +9,23 @@ sealed class CreateNewTourState with _$CreateNewTourState {
     @Default(null) String? successMessage,
     @Default('') String name,
     @Default(0) int duration,
-    @Default(0) int maxGroupSize,
+
     @Default('') String difficulty,
-    @Default(0.0) double ratingsAverage,
-    @Default(0) int ratingsQuantity,
+
     @Default(0.0) double price,
     @Default('') String summary,
-    @Default('') String description,
+
     @Default('') String imageCover,
+    @Default(0.0) double latitude,
+    @Default(0.0) double longitude,
+    @Default('') String startLocationDescription,
+    // A stop is included only when both optional coordinates have been supplied.
+    double? locationLatitude,
+    double? locationLongitude,
+    @Default('') String locationDescription,
+    int? locationDay,
+    int? maxGroupSize,
+    // The form currently accepts one image while the API expects a list.
     @Default(<String>[]) List<String> images,
-    @Default(<DateTime>[]) List<DateTime> startDates,
-    @Default(<Map<String, dynamic>>[]) List<Map<String, dynamic>> guides,
-    @Default(
-      StartLocationEntity(
-        description: '',
-        type: 'Point',
-        coordinates: <double>[],
-        address: '',
-      ),
-    )
-    StartLocationEntity startLocation,
-    @Default(<TourLocationEntity>[]) List<TourLocationEntity> locations,
   }) = _CreateNewTourState;
 }

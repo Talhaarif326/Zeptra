@@ -1,5 +1,6 @@
 part of 'create_new_tour_bloc.dart';
 
+// Field events update the shared form state; onAddTour submits its current values.
 @freezed
 sealed class CreateNewTourEvent with _$CreateNewTourEvent {
   const factory CreateNewTourEvent.tourNameChanged(String name) =
@@ -11,13 +12,27 @@ sealed class CreateNewTourEvent with _$CreateNewTourEvent {
       _SummaryChanged;
   const factory CreateNewTourEvent.coverImageChanged(String coverImage) =
       _CoverImageChanged;
-  const factory CreateNewTourEvent.durationChanged(int duration) =
-      _DurationChanged;
-  const factory CreateNewTourEvent.maxGroupSizeChanged(int maxGroupSize) =
+  const factory CreateNewTourEvent.latitude(double latitude) = _LatitudeChanged;
+  const factory CreateNewTourEvent.longitude(double longitude) =
+      _LongitudeChanged;
+  const factory CreateNewTourEvent.startLocationDescriptionChanged(
+    String description,
+  ) = _StartLocationDescriptionChanged;
+
+  // Nullable values represent cleared inputs for the optional itinerary stop.
+  const factory CreateNewTourEvent.locationLatitudeChanged(double? value) =
+      _LocationLatitudeChanged;
+  const factory CreateNewTourEvent.locationLongitudeChanged(double? value) =
+      _LocationLongitudeChanged;
+  const factory CreateNewTourEvent.locationDescriptionChanged(String value) =
+      _LocationDescriptionChanged;
+  const factory CreateNewTourEvent.locationDayChanged(int? value) =
+      _LocationDayChanged;
+
+  const factory CreateNewTourEvent.maxGroupSizeChanged(int? value) =
       _MaxGroupSizeChanged;
-  const factory CreateNewTourEvent.locationChanged(
-    TourLocationEntity location,
-  ) = _LocationChanged;
+  const factory CreateNewTourEvent.imagesChanged(List<String> images) =
+      _ImagesChanged;
 
   const factory CreateNewTourEvent.onAddTour() = _OnAddTour;
 }

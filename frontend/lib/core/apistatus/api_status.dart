@@ -1,3 +1,4 @@
+// Shared submission lifecycle used by form builders and result listeners.
 enum ApiStatus {
   initial,
   loading,

@@ -9,6 +9,7 @@ part 'create_new_tour_event.dart';
 part 'create_new_tour_state.dart';
 part 'create_new_tour_bloc.freezed.dart';
 
+// Builds domain entities from form inputs and exposes repository results to the sheet.
 class CreateNewTourBloc extends Bloc<CreateNewTourEvent, CreateNewTourState> {
   final TourRepository tourRepository;
   CreateNewTourBloc({required this.tourRepository})
@@ -30,35 +31,67 @@ class CreateNewTourBloc extends Bloc<CreateNewTourEvent, CreateNewTourState> {
         coverImageChanged: (event) {
           emit(state.copyWith(imageCover: event.coverImage));
         },
-        durationChanged: (event) {
-          emit(state.copyWith(duration: event.duration));
+        latitude: (event) {
+          emit(state.copyWith(latitude: event.latitude));
+        },
+        longitude: (event) {
+          emit(state.copyWith(longitude: event.longitude));
+        },
+        startLocationDescriptionChanged: (event) {
+          emit(state.copyWith(startLocationDescription: event.description));
+        },
+        locationLatitudeChanged: (event) {
+          emit(state.copyWith(locationLatitude: event.value));
+        },
+        locationLongitudeChanged: (event) {
+          emit(state.copyWith(locationLongitude: event.value));
+        },
+        locationDescriptionChanged: (event) {
+          emit(state.copyWith(locationDescription: event.value));
+        },
+        locationDayChanged: (event) {
+          emit(state.copyWith(locationDay: event.value));
         },
         maxGroupSizeChanged: (event) {
-          emit(state.copyWith(maxGroupSize: event.maxGroupSize));
+          emit(state.copyWith(maxGroupSize: event.value));
         },
-        locationChanged: (event) {
-          emit(state.copyWith(locations: [...state.locations, event.location]));
+        imagesChanged: (event) {
+          emit(state.copyWith(images: event.images));
         },
         onAddTour: (event) async {
           emit(state.copyWith(status: ApiStatus.loading));
+          // Build the optional stop at submission time, using GeoJSON coordinate order.
           final tour = TourEntity(
             name: state.name,
-            duration: state.duration,
             maxGroupSize: state.maxGroupSize,
+            images: state.images.isEmpty ? null : state.images,
             difficulty: state.difficulty,
-            ratingsAverage: state.ratingsAverage,
-            ratingsQuantity: state.ratingsQuantity,
             price: state.price,
             summary: state.summary,
-            description: state.description,
             imageCover: state.imageCover,
-            images: state.images,
-            startDates: state.startDates,
-            guides: state.guides,
-            startLocation: state.startLocation,
-            locations: state.locations,
+            locations:
+                state.locationLatitude == null ||
+                    state.locationLongitude == null
+                ? null
+                : [
+                    TourLocationEntity(
+                      description: state.locationDescription,
+                      type: 'Point',
+                      coordinates: [
+                        state.locationLongitude!,
+                        state.locationLatitude!,
+                      ],
+                      day: state.locationDay,
+                    ),
+                  ],
+            startLocation: StartLocationEntity(
+              description: state.startLocationDescription,
+              type: 'Point',
+              coordinates: [state.longitude, state.latitude],
+              address: '',
+            ),
           );
-          print('this is tour Enitity : $tour');
+          // Preserve the entered values while updating only the submission outcome.
           final response = await tourRepository.createTour(tour: tour);
           response.when(
             success: (value) {

@@ -55,7 +55,7 @@ extension CreateNewTourEventPatterns on CreateNewTourEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _TourNameChanged value)?  tourNameChanged,TResult Function( _PriceChanged value)?  priceChanged,TResult Function( _DifficultyChanged value)?  difficultyChanged,TResult Function( _SummaryChanged value)?  summaryChanged,TResult Function( _CoverImageChanged value)?  coverImageChanged,TResult Function( _DurationChanged value)?  durationChanged,TResult Function( _MaxGroupSizeChanged value)?  maxGroupSizeChanged,TResult Function( _LocationChanged value)?  locationChanged,TResult Function( _OnAddTour value)?  onAddTour,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _TourNameChanged value)?  tourNameChanged,TResult Function( _PriceChanged value)?  priceChanged,TResult Function( _DifficultyChanged value)?  difficultyChanged,TResult Function( _SummaryChanged value)?  summaryChanged,TResult Function( _CoverImageChanged value)?  coverImageChanged,TResult Function( _LatitudeChanged value)?  latitude,TResult Function( _LongitudeChanged value)?  longitude,TResult Function( _StartLocationDescriptionChanged value)?  startLocationDescriptionChanged,TResult Function( _LocationLatitudeChanged value)?  locationLatitudeChanged,TResult Function( _LocationLongitudeChanged value)?  locationLongitudeChanged,TResult Function( _LocationDescriptionChanged value)?  locationDescriptionChanged,TResult Function( _LocationDayChanged value)?  locationDayChanged,TResult Function( _MaxGroupSizeChanged value)?  maxGroupSizeChanged,TResult Function( _ImagesChanged value)?  imagesChanged,TResult Function( _OnAddTour value)?  onAddTour,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _TourNameChanged() when tourNameChanged != null:
@@ -63,10 +63,16 @@ return tourNameChanged(_that);case _PriceChanged() when priceChanged != null:
 return priceChanged(_that);case _DifficultyChanged() when difficultyChanged != null:
 return difficultyChanged(_that);case _SummaryChanged() when summaryChanged != null:
 return summaryChanged(_that);case _CoverImageChanged() when coverImageChanged != null:
-return coverImageChanged(_that);case _DurationChanged() when durationChanged != null:
-return durationChanged(_that);case _MaxGroupSizeChanged() when maxGroupSizeChanged != null:
-return maxGroupSizeChanged(_that);case _LocationChanged() when locationChanged != null:
-return locationChanged(_that);case _OnAddTour() when onAddTour != null:
+return coverImageChanged(_that);case _LatitudeChanged() when latitude != null:
+return latitude(_that);case _LongitudeChanged() when longitude != null:
+return longitude(_that);case _StartLocationDescriptionChanged() when startLocationDescriptionChanged != null:
+return startLocationDescriptionChanged(_that);case _LocationLatitudeChanged() when locationLatitudeChanged != null:
+return locationLatitudeChanged(_that);case _LocationLongitudeChanged() when locationLongitudeChanged != null:
+return locationLongitudeChanged(_that);case _LocationDescriptionChanged() when locationDescriptionChanged != null:
+return locationDescriptionChanged(_that);case _LocationDayChanged() when locationDayChanged != null:
+return locationDayChanged(_that);case _MaxGroupSizeChanged() when maxGroupSizeChanged != null:
+return maxGroupSizeChanged(_that);case _ImagesChanged() when imagesChanged != null:
+return imagesChanged(_that);case _OnAddTour() when onAddTour != null:
 return onAddTour(_that);case _:
   return orElse();
 
@@ -85,7 +91,7 @@ return onAddTour(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _TourNameChanged value)  tourNameChanged,required TResult Function( _PriceChanged value)  priceChanged,required TResult Function( _DifficultyChanged value)  difficultyChanged,required TResult Function( _SummaryChanged value)  summaryChanged,required TResult Function( _CoverImageChanged value)  coverImageChanged,required TResult Function( _DurationChanged value)  durationChanged,required TResult Function( _MaxGroupSizeChanged value)  maxGroupSizeChanged,required TResult Function( _LocationChanged value)  locationChanged,required TResult Function( _OnAddTour value)  onAddTour,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _TourNameChanged value)  tourNameChanged,required TResult Function( _PriceChanged value)  priceChanged,required TResult Function( _DifficultyChanged value)  difficultyChanged,required TResult Function( _SummaryChanged value)  summaryChanged,required TResult Function( _CoverImageChanged value)  coverImageChanged,required TResult Function( _LatitudeChanged value)  latitude,required TResult Function( _LongitudeChanged value)  longitude,required TResult Function( _StartLocationDescriptionChanged value)  startLocationDescriptionChanged,required TResult Function( _LocationLatitudeChanged value)  locationLatitudeChanged,required TResult Function( _LocationLongitudeChanged value)  locationLongitudeChanged,required TResult Function( _LocationDescriptionChanged value)  locationDescriptionChanged,required TResult Function( _LocationDayChanged value)  locationDayChanged,required TResult Function( _MaxGroupSizeChanged value)  maxGroupSizeChanged,required TResult Function( _ImagesChanged value)  imagesChanged,required TResult Function( _OnAddTour value)  onAddTour,}){
 final _that = this;
 switch (_that) {
 case _TourNameChanged():
@@ -93,10 +99,16 @@ return tourNameChanged(_that);case _PriceChanged():
 return priceChanged(_that);case _DifficultyChanged():
 return difficultyChanged(_that);case _SummaryChanged():
 return summaryChanged(_that);case _CoverImageChanged():
-return coverImageChanged(_that);case _DurationChanged():
-return durationChanged(_that);case _MaxGroupSizeChanged():
-return maxGroupSizeChanged(_that);case _LocationChanged():
-return locationChanged(_that);case _OnAddTour():
+return coverImageChanged(_that);case _LatitudeChanged():
+return latitude(_that);case _LongitudeChanged():
+return longitude(_that);case _StartLocationDescriptionChanged():
+return startLocationDescriptionChanged(_that);case _LocationLatitudeChanged():
+return locationLatitudeChanged(_that);case _LocationLongitudeChanged():
+return locationLongitudeChanged(_that);case _LocationDescriptionChanged():
+return locationDescriptionChanged(_that);case _LocationDayChanged():
+return locationDayChanged(_that);case _MaxGroupSizeChanged():
+return maxGroupSizeChanged(_that);case _ImagesChanged():
+return imagesChanged(_that);case _OnAddTour():
 return onAddTour(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -111,7 +123,7 @@ return onAddTour(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _TourNameChanged value)?  tourNameChanged,TResult? Function( _PriceChanged value)?  priceChanged,TResult? Function( _DifficultyChanged value)?  difficultyChanged,TResult? Function( _SummaryChanged value)?  summaryChanged,TResult? Function( _CoverImageChanged value)?  coverImageChanged,TResult? Function( _DurationChanged value)?  durationChanged,TResult? Function( _MaxGroupSizeChanged value)?  maxGroupSizeChanged,TResult? Function( _LocationChanged value)?  locationChanged,TResult? Function( _OnAddTour value)?  onAddTour,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _TourNameChanged value)?  tourNameChanged,TResult? Function( _PriceChanged value)?  priceChanged,TResult? Function( _DifficultyChanged value)?  difficultyChanged,TResult? Function( _SummaryChanged value)?  summaryChanged,TResult? Function( _CoverImageChanged value)?  coverImageChanged,TResult? Function( _LatitudeChanged value)?  latitude,TResult? Function( _LongitudeChanged value)?  longitude,TResult? Function( _StartLocationDescriptionChanged value)?  startLocationDescriptionChanged,TResult? Function( _LocationLatitudeChanged value)?  locationLatitudeChanged,TResult? Function( _LocationLongitudeChanged value)?  locationLongitudeChanged,TResult? Function( _LocationDescriptionChanged value)?  locationDescriptionChanged,TResult? Function( _LocationDayChanged value)?  locationDayChanged,TResult? Function( _MaxGroupSizeChanged value)?  maxGroupSizeChanged,TResult? Function( _ImagesChanged value)?  imagesChanged,TResult? Function( _OnAddTour value)?  onAddTour,}){
 final _that = this;
 switch (_that) {
 case _TourNameChanged() when tourNameChanged != null:
@@ -119,10 +131,16 @@ return tourNameChanged(_that);case _PriceChanged() when priceChanged != null:
 return priceChanged(_that);case _DifficultyChanged() when difficultyChanged != null:
 return difficultyChanged(_that);case _SummaryChanged() when summaryChanged != null:
 return summaryChanged(_that);case _CoverImageChanged() when coverImageChanged != null:
-return coverImageChanged(_that);case _DurationChanged() when durationChanged != null:
-return durationChanged(_that);case _MaxGroupSizeChanged() when maxGroupSizeChanged != null:
-return maxGroupSizeChanged(_that);case _LocationChanged() when locationChanged != null:
-return locationChanged(_that);case _OnAddTour() when onAddTour != null:
+return coverImageChanged(_that);case _LatitudeChanged() when latitude != null:
+return latitude(_that);case _LongitudeChanged() when longitude != null:
+return longitude(_that);case _StartLocationDescriptionChanged() when startLocationDescriptionChanged != null:
+return startLocationDescriptionChanged(_that);case _LocationLatitudeChanged() when locationLatitudeChanged != null:
+return locationLatitudeChanged(_that);case _LocationLongitudeChanged() when locationLongitudeChanged != null:
+return locationLongitudeChanged(_that);case _LocationDescriptionChanged() when locationDescriptionChanged != null:
+return locationDescriptionChanged(_that);case _LocationDayChanged() when locationDayChanged != null:
+return locationDayChanged(_that);case _MaxGroupSizeChanged() when maxGroupSizeChanged != null:
+return maxGroupSizeChanged(_that);case _ImagesChanged() when imagesChanged != null:
+return imagesChanged(_that);case _OnAddTour() when onAddTour != null:
 return onAddTour(_that);case _:
   return null;
 
@@ -140,17 +158,23 @@ return onAddTour(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String name)?  tourNameChanged,TResult Function( double price)?  priceChanged,TResult Function( String difficulty)?  difficultyChanged,TResult Function( String summary)?  summaryChanged,TResult Function( String coverImage)?  coverImageChanged,TResult Function( int duration)?  durationChanged,TResult Function( int maxGroupSize)?  maxGroupSizeChanged,TResult Function( TourLocationEntity location)?  locationChanged,TResult Function()?  onAddTour,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String name)?  tourNameChanged,TResult Function( double price)?  priceChanged,TResult Function( String difficulty)?  difficultyChanged,TResult Function( String summary)?  summaryChanged,TResult Function( String coverImage)?  coverImageChanged,TResult Function( double latitude)?  latitude,TResult Function( double longitude)?  longitude,TResult Function( String description)?  startLocationDescriptionChanged,TResult Function( double? value)?  locationLatitudeChanged,TResult Function( double? value)?  locationLongitudeChanged,TResult Function( String value)?  locationDescriptionChanged,TResult Function( int? value)?  locationDayChanged,TResult Function( int? value)?  maxGroupSizeChanged,TResult Function( List<String> images)?  imagesChanged,TResult Function()?  onAddTour,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TourNameChanged() when tourNameChanged != null:
 return tourNameChanged(_that.name);case _PriceChanged() when priceChanged != null:
 return priceChanged(_that.price);case _DifficultyChanged() when difficultyChanged != null:
 return difficultyChanged(_that.difficulty);case _SummaryChanged() when summaryChanged != null:
 return summaryChanged(_that.summary);case _CoverImageChanged() when coverImageChanged != null:
-return coverImageChanged(_that.coverImage);case _DurationChanged() when durationChanged != null:
-return durationChanged(_that.duration);case _MaxGroupSizeChanged() when maxGroupSizeChanged != null:
-return maxGroupSizeChanged(_that.maxGroupSize);case _LocationChanged() when locationChanged != null:
-return locationChanged(_that.location);case _OnAddTour() when onAddTour != null:
+return coverImageChanged(_that.coverImage);case _LatitudeChanged() when latitude != null:
+return latitude(_that.latitude);case _LongitudeChanged() when longitude != null:
+return longitude(_that.longitude);case _StartLocationDescriptionChanged() when startLocationDescriptionChanged != null:
+return startLocationDescriptionChanged(_that.description);case _LocationLatitudeChanged() when locationLatitudeChanged != null:
+return locationLatitudeChanged(_that.value);case _LocationLongitudeChanged() when locationLongitudeChanged != null:
+return locationLongitudeChanged(_that.value);case _LocationDescriptionChanged() when locationDescriptionChanged != null:
+return locationDescriptionChanged(_that.value);case _LocationDayChanged() when locationDayChanged != null:
+return locationDayChanged(_that.value);case _MaxGroupSizeChanged() when maxGroupSizeChanged != null:
+return maxGroupSizeChanged(_that.value);case _ImagesChanged() when imagesChanged != null:
+return imagesChanged(_that.images);case _OnAddTour() when onAddTour != null:
 return onAddTour();case _:
   return orElse();
 
@@ -169,17 +193,23 @@ return onAddTour();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String name)  tourNameChanged,required TResult Function( double price)  priceChanged,required TResult Function( String difficulty)  difficultyChanged,required TResult Function( String summary)  summaryChanged,required TResult Function( String coverImage)  coverImageChanged,required TResult Function( int duration)  durationChanged,required TResult Function( int maxGroupSize)  maxGroupSizeChanged,required TResult Function( TourLocationEntity location)  locationChanged,required TResult Function()  onAddTour,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String name)  tourNameChanged,required TResult Function( double price)  priceChanged,required TResult Function( String difficulty)  difficultyChanged,required TResult Function( String summary)  summaryChanged,required TResult Function( String coverImage)  coverImageChanged,required TResult Function( double latitude)  latitude,required TResult Function( double longitude)  longitude,required TResult Function( String description)  startLocationDescriptionChanged,required TResult Function( double? value)  locationLatitudeChanged,required TResult Function( double? value)  locationLongitudeChanged,required TResult Function( String value)  locationDescriptionChanged,required TResult Function( int? value)  locationDayChanged,required TResult Function( int? value)  maxGroupSizeChanged,required TResult Function( List<String> images)  imagesChanged,required TResult Function()  onAddTour,}) {final _that = this;
 switch (_that) {
 case _TourNameChanged():
 return tourNameChanged(_that.name);case _PriceChanged():
 return priceChanged(_that.price);case _DifficultyChanged():
 return difficultyChanged(_that.difficulty);case _SummaryChanged():
 return summaryChanged(_that.summary);case _CoverImageChanged():
-return coverImageChanged(_that.coverImage);case _DurationChanged():
-return durationChanged(_that.duration);case _MaxGroupSizeChanged():
-return maxGroupSizeChanged(_that.maxGroupSize);case _LocationChanged():
-return locationChanged(_that.location);case _OnAddTour():
+return coverImageChanged(_that.coverImage);case _LatitudeChanged():
+return latitude(_that.latitude);case _LongitudeChanged():
+return longitude(_that.longitude);case _StartLocationDescriptionChanged():
+return startLocationDescriptionChanged(_that.description);case _LocationLatitudeChanged():
+return locationLatitudeChanged(_that.value);case _LocationLongitudeChanged():
+return locationLongitudeChanged(_that.value);case _LocationDescriptionChanged():
+return locationDescriptionChanged(_that.value);case _LocationDayChanged():
+return locationDayChanged(_that.value);case _MaxGroupSizeChanged():
+return maxGroupSizeChanged(_that.value);case _ImagesChanged():
+return imagesChanged(_that.images);case _OnAddTour():
 return onAddTour();}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -194,17 +224,23 @@ return onAddTour();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String name)?  tourNameChanged,TResult? Function( double price)?  priceChanged,TResult? Function( String difficulty)?  difficultyChanged,TResult? Function( String summary)?  summaryChanged,TResult? Function( String coverImage)?  coverImageChanged,TResult? Function( int duration)?  durationChanged,TResult? Function( int maxGroupSize)?  maxGroupSizeChanged,TResult? Function( TourLocationEntity location)?  locationChanged,TResult? Function()?  onAddTour,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String name)?  tourNameChanged,TResult? Function( double price)?  priceChanged,TResult? Function( String difficulty)?  difficultyChanged,TResult? Function( String summary)?  summaryChanged,TResult? Function( String coverImage)?  coverImageChanged,TResult? Function( double latitude)?  latitude,TResult? Function( double longitude)?  longitude,TResult? Function( String description)?  startLocationDescriptionChanged,TResult? Function( double? value)?  locationLatitudeChanged,TResult? Function( double? value)?  locationLongitudeChanged,TResult? Function( String value)?  locationDescriptionChanged,TResult? Function( int? value)?  locationDayChanged,TResult? Function( int? value)?  maxGroupSizeChanged,TResult? Function( List<String> images)?  imagesChanged,TResult? Function()?  onAddTour,}) {final _that = this;
 switch (_that) {
 case _TourNameChanged() when tourNameChanged != null:
 return tourNameChanged(_that.name);case _PriceChanged() when priceChanged != null:
 return priceChanged(_that.price);case _DifficultyChanged() when difficultyChanged != null:
 return difficultyChanged(_that.difficulty);case _SummaryChanged() when summaryChanged != null:
 return summaryChanged(_that.summary);case _CoverImageChanged() when coverImageChanged != null:
-return coverImageChanged(_that.coverImage);case _DurationChanged() when durationChanged != null:
-return durationChanged(_that.duration);case _MaxGroupSizeChanged() when maxGroupSizeChanged != null:
-return maxGroupSizeChanged(_that.maxGroupSize);case _LocationChanged() when locationChanged != null:
-return locationChanged(_that.location);case _OnAddTour() when onAddTour != null:
+return coverImageChanged(_that.coverImage);case _LatitudeChanged() when latitude != null:
+return latitude(_that.latitude);case _LongitudeChanged() when longitude != null:
+return longitude(_that.longitude);case _StartLocationDescriptionChanged() when startLocationDescriptionChanged != null:
+return startLocationDescriptionChanged(_that.description);case _LocationLatitudeChanged() when locationLatitudeChanged != null:
+return locationLatitudeChanged(_that.value);case _LocationLongitudeChanged() when locationLongitudeChanged != null:
+return locationLongitudeChanged(_that.value);case _LocationDescriptionChanged() when locationDescriptionChanged != null:
+return locationDescriptionChanged(_that.value);case _LocationDayChanged() when locationDayChanged != null:
+return locationDayChanged(_that.value);case _MaxGroupSizeChanged() when maxGroupSizeChanged != null:
+return maxGroupSizeChanged(_that.value);case _ImagesChanged() when imagesChanged != null:
+return imagesChanged(_that.images);case _OnAddTour() when onAddTour != null:
 return onAddTour();case _:
   return null;
 
@@ -546,43 +582,43 @@ as String,
 /// @nodoc
 
 
-class _DurationChanged implements CreateNewTourEvent {
-  const _DurationChanged(this.duration);
+class _LatitudeChanged implements CreateNewTourEvent {
+  const _LatitudeChanged(this.latitude);
   
 
- final  int duration;
+ final  double latitude;
 
 /// Create a copy of CreateNewTourEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$DurationChangedCopyWith<_DurationChanged> get copyWith => __$DurationChangedCopyWithImpl<_DurationChanged>(this, _$identity);
+_$LatitudeChangedCopyWith<_LatitudeChanged> get copyWith => __$LatitudeChangedCopyWithImpl<_LatitudeChanged>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _DurationChanged&&(identical(other.duration, duration) || other.duration == duration));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LatitudeChanged&&(identical(other.latitude, latitude) || other.latitude == latitude));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,duration);
+int get hashCode => Object.hash(runtimeType,latitude);
 
 @override
 String toString() {
-  return 'CreateNewTourEvent.durationChanged(duration: $duration)';
+  return 'CreateNewTourEvent.latitude(latitude: $latitude)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$DurationChangedCopyWith<$Res> implements $CreateNewTourEventCopyWith<$Res> {
-  factory _$DurationChangedCopyWith(_DurationChanged value, $Res Function(_DurationChanged) _then) = __$DurationChangedCopyWithImpl;
+abstract mixin class _$LatitudeChangedCopyWith<$Res> implements $CreateNewTourEventCopyWith<$Res> {
+  factory _$LatitudeChangedCopyWith(_LatitudeChanged value, $Res Function(_LatitudeChanged) _then) = __$LatitudeChangedCopyWithImpl;
 @useResult
 $Res call({
- int duration
+ double latitude
 });
 
 
@@ -590,19 +626,415 @@ $Res call({
 
 }
 /// @nodoc
-class __$DurationChangedCopyWithImpl<$Res>
-    implements _$DurationChangedCopyWith<$Res> {
-  __$DurationChangedCopyWithImpl(this._self, this._then);
+class __$LatitudeChangedCopyWithImpl<$Res>
+    implements _$LatitudeChangedCopyWith<$Res> {
+  __$LatitudeChangedCopyWithImpl(this._self, this._then);
 
-  final _DurationChanged _self;
-  final $Res Function(_DurationChanged) _then;
+  final _LatitudeChanged _self;
+  final $Res Function(_LatitudeChanged) _then;
 
 /// Create a copy of CreateNewTourEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? duration = null,}) {
-  return _then(_DurationChanged(
-null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
-as int,
+@pragma('vm:prefer-inline') $Res call({Object? latitude = null,}) {
+  return _then(_LatitudeChanged(
+null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _LongitudeChanged implements CreateNewTourEvent {
+  const _LongitudeChanged(this.longitude);
+  
+
+ final  double longitude;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LongitudeChangedCopyWith<_LongitudeChanged> get copyWith => __$LongitudeChangedCopyWithImpl<_LongitudeChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LongitudeChanged&&(identical(other.longitude, longitude) || other.longitude == longitude));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,longitude);
+
+@override
+String toString() {
+  return 'CreateNewTourEvent.longitude(longitude: $longitude)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LongitudeChangedCopyWith<$Res> implements $CreateNewTourEventCopyWith<$Res> {
+  factory _$LongitudeChangedCopyWith(_LongitudeChanged value, $Res Function(_LongitudeChanged) _then) = __$LongitudeChangedCopyWithImpl;
+@useResult
+$Res call({
+ double longitude
+});
+
+
+
+
+}
+/// @nodoc
+class __$LongitudeChangedCopyWithImpl<$Res>
+    implements _$LongitudeChangedCopyWith<$Res> {
+  __$LongitudeChangedCopyWithImpl(this._self, this._then);
+
+  final _LongitudeChanged _self;
+  final $Res Function(_LongitudeChanged) _then;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? longitude = null,}) {
+  return _then(_LongitudeChanged(
+null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _StartLocationDescriptionChanged implements CreateNewTourEvent {
+  const _StartLocationDescriptionChanged(this.description);
+  
+
+ final  String description;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$StartLocationDescriptionChangedCopyWith<_StartLocationDescriptionChanged> get copyWith => __$StartLocationDescriptionChangedCopyWithImpl<_StartLocationDescriptionChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartLocationDescriptionChanged&&(identical(other.description, description) || other.description == description));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,description);
+
+@override
+String toString() {
+  return 'CreateNewTourEvent.startLocationDescriptionChanged(description: $description)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$StartLocationDescriptionChangedCopyWith<$Res> implements $CreateNewTourEventCopyWith<$Res> {
+  factory _$StartLocationDescriptionChangedCopyWith(_StartLocationDescriptionChanged value, $Res Function(_StartLocationDescriptionChanged) _then) = __$StartLocationDescriptionChangedCopyWithImpl;
+@useResult
+$Res call({
+ String description
+});
+
+
+
+
+}
+/// @nodoc
+class __$StartLocationDescriptionChangedCopyWithImpl<$Res>
+    implements _$StartLocationDescriptionChangedCopyWith<$Res> {
+  __$StartLocationDescriptionChangedCopyWithImpl(this._self, this._then);
+
+  final _StartLocationDescriptionChanged _self;
+  final $Res Function(_StartLocationDescriptionChanged) _then;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? description = null,}) {
+  return _then(_StartLocationDescriptionChanged(
+null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _LocationLatitudeChanged implements CreateNewTourEvent {
+  const _LocationLatitudeChanged(this.value);
+  
+
+ final  double? value;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LocationLatitudeChangedCopyWith<_LocationLatitudeChanged> get copyWith => __$LocationLatitudeChangedCopyWithImpl<_LocationLatitudeChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocationLatitudeChanged&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+@override
+String toString() {
+  return 'CreateNewTourEvent.locationLatitudeChanged(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LocationLatitudeChangedCopyWith<$Res> implements $CreateNewTourEventCopyWith<$Res> {
+  factory _$LocationLatitudeChangedCopyWith(_LocationLatitudeChanged value, $Res Function(_LocationLatitudeChanged) _then) = __$LocationLatitudeChangedCopyWithImpl;
+@useResult
+$Res call({
+ double? value
+});
+
+
+
+
+}
+/// @nodoc
+class __$LocationLatitudeChangedCopyWithImpl<$Res>
+    implements _$LocationLatitudeChangedCopyWith<$Res> {
+  __$LocationLatitudeChangedCopyWithImpl(this._self, this._then);
+
+  final _LocationLatitudeChanged _self;
+  final $Res Function(_LocationLatitudeChanged) _then;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = freezed,}) {
+  return _then(_LocationLatitudeChanged(
+freezed == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as double?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _LocationLongitudeChanged implements CreateNewTourEvent {
+  const _LocationLongitudeChanged(this.value);
+  
+
+ final  double? value;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LocationLongitudeChangedCopyWith<_LocationLongitudeChanged> get copyWith => __$LocationLongitudeChangedCopyWithImpl<_LocationLongitudeChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocationLongitudeChanged&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+@override
+String toString() {
+  return 'CreateNewTourEvent.locationLongitudeChanged(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LocationLongitudeChangedCopyWith<$Res> implements $CreateNewTourEventCopyWith<$Res> {
+  factory _$LocationLongitudeChangedCopyWith(_LocationLongitudeChanged value, $Res Function(_LocationLongitudeChanged) _then) = __$LocationLongitudeChangedCopyWithImpl;
+@useResult
+$Res call({
+ double? value
+});
+
+
+
+
+}
+/// @nodoc
+class __$LocationLongitudeChangedCopyWithImpl<$Res>
+    implements _$LocationLongitudeChangedCopyWith<$Res> {
+  __$LocationLongitudeChangedCopyWithImpl(this._self, this._then);
+
+  final _LocationLongitudeChanged _self;
+  final $Res Function(_LocationLongitudeChanged) _then;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = freezed,}) {
+  return _then(_LocationLongitudeChanged(
+freezed == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as double?,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _LocationDescriptionChanged implements CreateNewTourEvent {
+  const _LocationDescriptionChanged(this.value);
+  
+
+ final  String value;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LocationDescriptionChangedCopyWith<_LocationDescriptionChanged> get copyWith => __$LocationDescriptionChangedCopyWithImpl<_LocationDescriptionChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocationDescriptionChanged&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+@override
+String toString() {
+  return 'CreateNewTourEvent.locationDescriptionChanged(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LocationDescriptionChangedCopyWith<$Res> implements $CreateNewTourEventCopyWith<$Res> {
+  factory _$LocationDescriptionChangedCopyWith(_LocationDescriptionChanged value, $Res Function(_LocationDescriptionChanged) _then) = __$LocationDescriptionChangedCopyWithImpl;
+@useResult
+$Res call({
+ String value
+});
+
+
+
+
+}
+/// @nodoc
+class __$LocationDescriptionChangedCopyWithImpl<$Res>
+    implements _$LocationDescriptionChangedCopyWith<$Res> {
+  __$LocationDescriptionChangedCopyWithImpl(this._self, this._then);
+
+  final _LocationDescriptionChanged _self;
+  final $Res Function(_LocationDescriptionChanged) _then;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+  return _then(_LocationDescriptionChanged(
+null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _LocationDayChanged implements CreateNewTourEvent {
+  const _LocationDayChanged(this.value);
+  
+
+ final  int? value;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$LocationDayChangedCopyWith<_LocationDayChanged> get copyWith => __$LocationDayChangedCopyWithImpl<_LocationDayChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocationDayChanged&&(identical(other.value, value) || other.value == value));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+@override
+String toString() {
+  return 'CreateNewTourEvent.locationDayChanged(value: $value)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$LocationDayChangedCopyWith<$Res> implements $CreateNewTourEventCopyWith<$Res> {
+  factory _$LocationDayChangedCopyWith(_LocationDayChanged value, $Res Function(_LocationDayChanged) _then) = __$LocationDayChangedCopyWithImpl;
+@useResult
+$Res call({
+ int? value
+});
+
+
+
+
+}
+/// @nodoc
+class __$LocationDayChangedCopyWithImpl<$Res>
+    implements _$LocationDayChangedCopyWith<$Res> {
+  __$LocationDayChangedCopyWithImpl(this._self, this._then);
+
+  final _LocationDayChanged _self;
+  final $Res Function(_LocationDayChanged) _then;
+
+/// Create a copy of CreateNewTourEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? value = freezed,}) {
+  return _then(_LocationDayChanged(
+freezed == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -613,10 +1045,10 @@ as int,
 
 
 class _MaxGroupSizeChanged implements CreateNewTourEvent {
-  const _MaxGroupSizeChanged(this.maxGroupSize);
+  const _MaxGroupSizeChanged(this.value);
   
 
- final  int maxGroupSize;
+ final  int? value;
 
 /// Create a copy of CreateNewTourEvent
 /// with the given fields replaced by the non-null parameter values.
@@ -628,16 +1060,16 @@ _$MaxGroupSizeChangedCopyWith<_MaxGroupSizeChanged> get copyWith => __$MaxGroupS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MaxGroupSizeChanged&&(identical(other.maxGroupSize, maxGroupSize) || other.maxGroupSize == maxGroupSize));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _MaxGroupSizeChanged&&(identical(other.value, value) || other.value == value));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,maxGroupSize);
+int get hashCode => Object.hash(runtimeType,value);
 
 @override
 String toString() {
-  return 'CreateNewTourEvent.maxGroupSizeChanged(maxGroupSize: $maxGroupSize)';
+  return 'CreateNewTourEvent.maxGroupSizeChanged(value: $value)';
 }
 
 
@@ -648,7 +1080,7 @@ abstract mixin class _$MaxGroupSizeChangedCopyWith<$Res> implements $CreateNewTo
   factory _$MaxGroupSizeChangedCopyWith(_MaxGroupSizeChanged value, $Res Function(_MaxGroupSizeChanged) _then) = __$MaxGroupSizeChangedCopyWithImpl;
 @useResult
 $Res call({
- int maxGroupSize
+ int? value
 });
 
 
@@ -665,10 +1097,10 @@ class __$MaxGroupSizeChangedCopyWithImpl<$Res>
 
 /// Create a copy of CreateNewTourEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? maxGroupSize = null,}) {
+@pragma('vm:prefer-inline') $Res call({Object? value = freezed,}) {
   return _then(_MaxGroupSizeChanged(
-null == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
-as int,
+freezed == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -678,43 +1110,49 @@ as int,
 /// @nodoc
 
 
-class _LocationChanged implements CreateNewTourEvent {
-  const _LocationChanged(this.location);
+class _ImagesChanged implements CreateNewTourEvent {
+  const _ImagesChanged(final  List<String> images): _images = images;
   
 
- final  TourLocationEntity location;
+ final  List<String> _images;
+ List<String> get images {
+  if (_images is EqualUnmodifiableListView) return _images;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_images);
+}
+
 
 /// Create a copy of CreateNewTourEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$LocationChangedCopyWith<_LocationChanged> get copyWith => __$LocationChangedCopyWithImpl<_LocationChanged>(this, _$identity);
+_$ImagesChangedCopyWith<_ImagesChanged> get copyWith => __$ImagesChangedCopyWithImpl<_ImagesChanged>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LocationChanged&&(identical(other.location, location) || other.location == location));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ImagesChanged&&const DeepCollectionEquality().equals(other._images, _images));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,location);
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_images));
 
 @override
 String toString() {
-  return 'CreateNewTourEvent.locationChanged(location: $location)';
+  return 'CreateNewTourEvent.imagesChanged(images: $images)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$LocationChangedCopyWith<$Res> implements $CreateNewTourEventCopyWith<$Res> {
-  factory _$LocationChangedCopyWith(_LocationChanged value, $Res Function(_LocationChanged) _then) = __$LocationChangedCopyWithImpl;
+abstract mixin class _$ImagesChangedCopyWith<$Res> implements $CreateNewTourEventCopyWith<$Res> {
+  factory _$ImagesChangedCopyWith(_ImagesChanged value, $Res Function(_ImagesChanged) _then) = __$ImagesChangedCopyWithImpl;
 @useResult
 $Res call({
- TourLocationEntity location
+ List<String> images
 });
 
 
@@ -722,19 +1160,19 @@ $Res call({
 
 }
 /// @nodoc
-class __$LocationChangedCopyWithImpl<$Res>
-    implements _$LocationChangedCopyWith<$Res> {
-  __$LocationChangedCopyWithImpl(this._self, this._then);
+class __$ImagesChangedCopyWithImpl<$Res>
+    implements _$ImagesChangedCopyWith<$Res> {
+  __$ImagesChangedCopyWithImpl(this._self, this._then);
 
-  final _LocationChanged _self;
-  final $Res Function(_LocationChanged) _then;
+  final _ImagesChanged _self;
+  final $Res Function(_ImagesChanged) _then;
 
 /// Create a copy of CreateNewTourEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') $Res call({Object? location = null,}) {
-  return _then(_LocationChanged(
-null == location ? _self.location : location // ignore: cast_nullable_to_non_nullable
-as TourLocationEntity,
+@pragma('vm:prefer-inline') $Res call({Object? images = null,}) {
+  return _then(_ImagesChanged(
+null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -776,7 +1214,7 @@ String toString() {
 /// @nodoc
 mixin _$CreateNewTourState {
 
- ApiStatus get status; String? get errorMessage; String? get successMessage; String get name; int get duration; int get maxGroupSize; String get difficulty; double get ratingsAverage; int get ratingsQuantity; double get price; String get summary; String get description; String get imageCover; List<String> get images; List<DateTime> get startDates; List<Map<String, dynamic>> get guides; StartLocationEntity get startLocation; List<TourLocationEntity> get locations;
+ ApiStatus get status; String? get errorMessage; String? get successMessage; String get name; int get duration; String get difficulty; double get price; String get summary; String get imageCover; double get latitude; double get longitude; String get startLocationDescription; double? get locationLatitude; double? get locationLongitude; String get locationDescription; int? get locationDay; int? get maxGroupSize; List<String> get images;
 /// Create a copy of CreateNewTourState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -787,16 +1225,16 @@ $CreateNewTourStateCopyWith<CreateNewTourState> get copyWith => _$CreateNewTourS
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateNewTourState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.successMessage, successMessage) || other.successMessage == successMessage)&&(identical(other.name, name) || other.name == name)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.maxGroupSize, maxGroupSize) || other.maxGroupSize == maxGroupSize)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.ratingsAverage, ratingsAverage) || other.ratingsAverage == ratingsAverage)&&(identical(other.ratingsQuantity, ratingsQuantity) || other.ratingsQuantity == ratingsQuantity)&&(identical(other.price, price) || other.price == price)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.imageCover, imageCover) || other.imageCover == imageCover)&&const DeepCollectionEquality().equals(other.images, images)&&const DeepCollectionEquality().equals(other.startDates, startDates)&&const DeepCollectionEquality().equals(other.guides, guides)&&(identical(other.startLocation, startLocation) || other.startLocation == startLocation)&&const DeepCollectionEquality().equals(other.locations, locations));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is CreateNewTourState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.successMessage, successMessage) || other.successMessage == successMessage)&&(identical(other.name, name) || other.name == name)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.price, price) || other.price == price)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.imageCover, imageCover) || other.imageCover == imageCover)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.startLocationDescription, startLocationDescription) || other.startLocationDescription == startLocationDescription)&&(identical(other.locationLatitude, locationLatitude) || other.locationLatitude == locationLatitude)&&(identical(other.locationLongitude, locationLongitude) || other.locationLongitude == locationLongitude)&&(identical(other.locationDescription, locationDescription) || other.locationDescription == locationDescription)&&(identical(other.locationDay, locationDay) || other.locationDay == locationDay)&&(identical(other.maxGroupSize, maxGroupSize) || other.maxGroupSize == maxGroupSize)&&const DeepCollectionEquality().equals(other.images, images));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,errorMessage,successMessage,name,duration,maxGroupSize,difficulty,ratingsAverage,ratingsQuantity,price,summary,description,imageCover,const DeepCollectionEquality().hash(images),const DeepCollectionEquality().hash(startDates),const DeepCollectionEquality().hash(guides),startLocation,const DeepCollectionEquality().hash(locations));
+int get hashCode => Object.hash(runtimeType,status,errorMessage,successMessage,name,duration,difficulty,price,summary,imageCover,latitude,longitude,startLocationDescription,locationLatitude,locationLongitude,locationDescription,locationDay,maxGroupSize,const DeepCollectionEquality().hash(images));
 
 @override
 String toString() {
-  return 'CreateNewTourState(status: $status, errorMessage: $errorMessage, successMessage: $successMessage, name: $name, duration: $duration, maxGroupSize: $maxGroupSize, difficulty: $difficulty, ratingsAverage: $ratingsAverage, ratingsQuantity: $ratingsQuantity, price: $price, summary: $summary, description: $description, imageCover: $imageCover, images: $images, startDates: $startDates, guides: $guides, startLocation: $startLocation, locations: $locations)';
+  return 'CreateNewTourState(status: $status, errorMessage: $errorMessage, successMessage: $successMessage, name: $name, duration: $duration, difficulty: $difficulty, price: $price, summary: $summary, imageCover: $imageCover, latitude: $latitude, longitude: $longitude, startLocationDescription: $startLocationDescription, locationLatitude: $locationLatitude, locationLongitude: $locationLongitude, locationDescription: $locationDescription, locationDay: $locationDay, maxGroupSize: $maxGroupSize, images: $images)';
 }
 
 
@@ -807,7 +1245,7 @@ abstract mixin class $CreateNewTourStateCopyWith<$Res>  {
   factory $CreateNewTourStateCopyWith(CreateNewTourState value, $Res Function(CreateNewTourState) _then) = _$CreateNewTourStateCopyWithImpl;
 @useResult
 $Res call({
- ApiStatus status, String? errorMessage, String? successMessage, String name, int duration, int maxGroupSize, String difficulty, double ratingsAverage, int ratingsQuantity, double price, String summary, String description, String imageCover, List<String> images, List<DateTime> startDates, List<Map<String, dynamic>> guides, StartLocationEntity startLocation, List<TourLocationEntity> locations
+ ApiStatus status, String? errorMessage, String? successMessage, String name, int duration, String difficulty, double price, String summary, String imageCover, double latitude, double longitude, String startLocationDescription, double? locationLatitude, double? locationLongitude, String locationDescription, int? locationDay, int? maxGroupSize, List<String> images
 });
 
 
@@ -824,27 +1262,27 @@ class _$CreateNewTourStateCopyWithImpl<$Res>
 
 /// Create a copy of CreateNewTourState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? errorMessage = freezed,Object? successMessage = freezed,Object? name = null,Object? duration = null,Object? maxGroupSize = null,Object? difficulty = null,Object? ratingsAverage = null,Object? ratingsQuantity = null,Object? price = null,Object? summary = null,Object? description = null,Object? imageCover = null,Object? images = null,Object? startDates = null,Object? guides = null,Object? startLocation = null,Object? locations = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? errorMessage = freezed,Object? successMessage = freezed,Object? name = null,Object? duration = null,Object? difficulty = null,Object? price = null,Object? summary = null,Object? imageCover = null,Object? latitude = null,Object? longitude = null,Object? startLocationDescription = null,Object? locationLatitude = freezed,Object? locationLongitude = freezed,Object? locationDescription = null,Object? locationDay = freezed,Object? maxGroupSize = freezed,Object? images = null,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ApiStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,successMessage: freezed == successMessage ? _self.successMessage : successMessage // ignore: cast_nullable_to_non_nullable
 as String?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
-as int,maxGroupSize: null == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
 as int,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
-as String,ratingsAverage: null == ratingsAverage ? _self.ratingsAverage : ratingsAverage // ignore: cast_nullable_to_non_nullable
-as double,ratingsQuantity: null == ratingsQuantity ? _self.ratingsQuantity : ratingsQuantity // ignore: cast_nullable_to_non_nullable
-as int,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as double,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
-as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,imageCover: null == imageCover ? _self.imageCover : imageCover // ignore: cast_nullable_to_non_nullable
-as String,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
-as List<String>,startDates: null == startDates ? _self.startDates : startDates // ignore: cast_nullable_to_non_nullable
-as List<DateTime>,guides: null == guides ? _self.guides : guides // ignore: cast_nullable_to_non_nullable
-as List<Map<String, dynamic>>,startLocation: null == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
-as StartLocationEntity,locations: null == locations ? _self.locations : locations // ignore: cast_nullable_to_non_nullable
-as List<TourLocationEntity>,
+as String,latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,startLocationDescription: null == startLocationDescription ? _self.startLocationDescription : startLocationDescription // ignore: cast_nullable_to_non_nullable
+as String,locationLatitude: freezed == locationLatitude ? _self.locationLatitude : locationLatitude // ignore: cast_nullable_to_non_nullable
+as double?,locationLongitude: freezed == locationLongitude ? _self.locationLongitude : locationLongitude // ignore: cast_nullable_to_non_nullable
+as double?,locationDescription: null == locationDescription ? _self.locationDescription : locationDescription // ignore: cast_nullable_to_non_nullable
+as String,locationDay: freezed == locationDay ? _self.locationDay : locationDay // ignore: cast_nullable_to_non_nullable
+as int?,maxGroupSize: freezed == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
+as int?,images: null == images ? _self.images : images // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 
@@ -926,10 +1364,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ApiStatus status,  String? errorMessage,  String? successMessage,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocationEntity startLocation,  List<TourLocationEntity> locations)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ApiStatus status,  String? errorMessage,  String? successMessage,  String name,  int duration,  String difficulty,  double price,  String summary,  String imageCover,  double latitude,  double longitude,  String startLocationDescription,  double? locationLatitude,  double? locationLongitude,  String locationDescription,  int? locationDay,  int? maxGroupSize,  List<String> images)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _CreateNewTourState() when $default != null:
-return $default(_that.status,_that.errorMessage,_that.successMessage,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
+return $default(_that.status,_that.errorMessage,_that.successMessage,_that.name,_that.duration,_that.difficulty,_that.price,_that.summary,_that.imageCover,_that.latitude,_that.longitude,_that.startLocationDescription,_that.locationLatitude,_that.locationLongitude,_that.locationDescription,_that.locationDay,_that.maxGroupSize,_that.images);case _:
   return orElse();
 
 }
@@ -947,10 +1385,10 @@ return $default(_that.status,_that.errorMessage,_that.successMessage,_that.name,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ApiStatus status,  String? errorMessage,  String? successMessage,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocationEntity startLocation,  List<TourLocationEntity> locations)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ApiStatus status,  String? errorMessage,  String? successMessage,  String name,  int duration,  String difficulty,  double price,  String summary,  String imageCover,  double latitude,  double longitude,  String startLocationDescription,  double? locationLatitude,  double? locationLongitude,  String locationDescription,  int? locationDay,  int? maxGroupSize,  List<String> images)  $default,) {final _that = this;
 switch (_that) {
 case _CreateNewTourState():
-return $default(_that.status,_that.errorMessage,_that.successMessage,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);}
+return $default(_that.status,_that.errorMessage,_that.successMessage,_that.name,_that.duration,_that.difficulty,_that.price,_that.summary,_that.imageCover,_that.latitude,_that.longitude,_that.startLocationDescription,_that.locationLatitude,_that.locationLongitude,_that.locationDescription,_that.locationDay,_that.maxGroupSize,_that.images);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -964,10 +1402,10 @@ return $default(_that.status,_that.errorMessage,_that.successMessage,_that.name,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ApiStatus status,  String? errorMessage,  String? successMessage,  String name,  int duration,  int maxGroupSize,  String difficulty,  double ratingsAverage,  int ratingsQuantity,  double price,  String summary,  String description,  String imageCover,  List<String> images,  List<DateTime> startDates,  List<Map<String, dynamic>> guides,  StartLocationEntity startLocation,  List<TourLocationEntity> locations)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ApiStatus status,  String? errorMessage,  String? successMessage,  String name,  int duration,  String difficulty,  double price,  String summary,  String imageCover,  double latitude,  double longitude,  String startLocationDescription,  double? locationLatitude,  double? locationLongitude,  String locationDescription,  int? locationDay,  int? maxGroupSize,  List<String> images)?  $default,) {final _that = this;
 switch (_that) {
 case _CreateNewTourState() when $default != null:
-return $default(_that.status,_that.errorMessage,_that.successMessage,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
+return $default(_that.status,_that.errorMessage,_that.successMessage,_that.name,_that.duration,_that.difficulty,_that.price,_that.summary,_that.imageCover,_that.latitude,_that.longitude,_that.startLocationDescription,_that.locationLatitude,_that.locationLongitude,_that.locationDescription,_that.locationDay,_that.maxGroupSize,_that.images);case _:
   return null;
 
 }
@@ -979,7 +1417,7 @@ return $default(_that.status,_that.errorMessage,_that.successMessage,_that.name,
 
 
 class _CreateNewTourState implements CreateNewTourState {
-  const _CreateNewTourState({this.status = ApiStatus.initial, this.errorMessage = null, this.successMessage = null, this.name = '', this.duration = 0, this.maxGroupSize = 0, this.difficulty = '', this.ratingsAverage = 0.0, this.ratingsQuantity = 0, this.price = 0.0, this.summary = '', this.description = '', this.imageCover = '', final  List<String> images = const <String>[], final  List<DateTime> startDates = const <DateTime>[], final  List<Map<String, dynamic>> guides = const <Map<String, dynamic>>[], this.startLocation = const StartLocationEntity(description: '', type: 'Point', coordinates: <double>[], address: ''), final  List<TourLocationEntity> locations = const <TourLocationEntity>[]}): _images = images,_startDates = startDates,_guides = guides,_locations = locations;
+  const _CreateNewTourState({this.status = ApiStatus.initial, this.errorMessage = null, this.successMessage = null, this.name = '', this.duration = 0, this.difficulty = '', this.price = 0.0, this.summary = '', this.imageCover = '', this.latitude = 0.0, this.longitude = 0.0, this.startLocationDescription = '', this.locationLatitude, this.locationLongitude, this.locationDescription = '', this.locationDay, this.maxGroupSize, final  List<String> images = const <String>[]}): _images = images;
   
 
 @override@JsonKey() final  ApiStatus status;
@@ -987,41 +1425,23 @@ class _CreateNewTourState implements CreateNewTourState {
 @override@JsonKey() final  String? successMessage;
 @override@JsonKey() final  String name;
 @override@JsonKey() final  int duration;
-@override@JsonKey() final  int maxGroupSize;
 @override@JsonKey() final  String difficulty;
-@override@JsonKey() final  double ratingsAverage;
-@override@JsonKey() final  int ratingsQuantity;
 @override@JsonKey() final  double price;
 @override@JsonKey() final  String summary;
-@override@JsonKey() final  String description;
 @override@JsonKey() final  String imageCover;
+@override@JsonKey() final  double latitude;
+@override@JsonKey() final  double longitude;
+@override@JsonKey() final  String startLocationDescription;
+@override final  double? locationLatitude;
+@override final  double? locationLongitude;
+@override@JsonKey() final  String locationDescription;
+@override final  int? locationDay;
+@override final  int? maxGroupSize;
  final  List<String> _images;
 @override@JsonKey() List<String> get images {
   if (_images is EqualUnmodifiableListView) return _images;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_images);
-}
-
- final  List<DateTime> _startDates;
-@override@JsonKey() List<DateTime> get startDates {
-  if (_startDates is EqualUnmodifiableListView) return _startDates;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_startDates);
-}
-
- final  List<Map<String, dynamic>> _guides;
-@override@JsonKey() List<Map<String, dynamic>> get guides {
-  if (_guides is EqualUnmodifiableListView) return _guides;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_guides);
-}
-
-@override@JsonKey() final  StartLocationEntity startLocation;
- final  List<TourLocationEntity> _locations;
-@override@JsonKey() List<TourLocationEntity> get locations {
-  if (_locations is EqualUnmodifiableListView) return _locations;
-  // ignore: implicit_dynamic_type
-  return EqualUnmodifiableListView(_locations);
 }
 
 
@@ -1035,16 +1455,16 @@ _$CreateNewTourStateCopyWith<_CreateNewTourState> get copyWith => __$CreateNewTo
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateNewTourState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.successMessage, successMessage) || other.successMessage == successMessage)&&(identical(other.name, name) || other.name == name)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.maxGroupSize, maxGroupSize) || other.maxGroupSize == maxGroupSize)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.ratingsAverage, ratingsAverage) || other.ratingsAverage == ratingsAverage)&&(identical(other.ratingsQuantity, ratingsQuantity) || other.ratingsQuantity == ratingsQuantity)&&(identical(other.price, price) || other.price == price)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.imageCover, imageCover) || other.imageCover == imageCover)&&const DeepCollectionEquality().equals(other._images, _images)&&const DeepCollectionEquality().equals(other._startDates, _startDates)&&const DeepCollectionEquality().equals(other._guides, _guides)&&(identical(other.startLocation, startLocation) || other.startLocation == startLocation)&&const DeepCollectionEquality().equals(other._locations, _locations));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreateNewTourState&&(identical(other.status, status) || other.status == status)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage)&&(identical(other.successMessage, successMessage) || other.successMessage == successMessage)&&(identical(other.name, name) || other.name == name)&&(identical(other.duration, duration) || other.duration == duration)&&(identical(other.difficulty, difficulty) || other.difficulty == difficulty)&&(identical(other.price, price) || other.price == price)&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.imageCover, imageCover) || other.imageCover == imageCover)&&(identical(other.latitude, latitude) || other.latitude == latitude)&&(identical(other.longitude, longitude) || other.longitude == longitude)&&(identical(other.startLocationDescription, startLocationDescription) || other.startLocationDescription == startLocationDescription)&&(identical(other.locationLatitude, locationLatitude) || other.locationLatitude == locationLatitude)&&(identical(other.locationLongitude, locationLongitude) || other.locationLongitude == locationLongitude)&&(identical(other.locationDescription, locationDescription) || other.locationDescription == locationDescription)&&(identical(other.locationDay, locationDay) || other.locationDay == locationDay)&&(identical(other.maxGroupSize, maxGroupSize) || other.maxGroupSize == maxGroupSize)&&const DeepCollectionEquality().equals(other._images, _images));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,errorMessage,successMessage,name,duration,maxGroupSize,difficulty,ratingsAverage,ratingsQuantity,price,summary,description,imageCover,const DeepCollectionEquality().hash(_images),const DeepCollectionEquality().hash(_startDates),const DeepCollectionEquality().hash(_guides),startLocation,const DeepCollectionEquality().hash(_locations));
+int get hashCode => Object.hash(runtimeType,status,errorMessage,successMessage,name,duration,difficulty,price,summary,imageCover,latitude,longitude,startLocationDescription,locationLatitude,locationLongitude,locationDescription,locationDay,maxGroupSize,const DeepCollectionEquality().hash(_images));
 
 @override
 String toString() {
-  return 'CreateNewTourState(status: $status, errorMessage: $errorMessage, successMessage: $successMessage, name: $name, duration: $duration, maxGroupSize: $maxGroupSize, difficulty: $difficulty, ratingsAverage: $ratingsAverage, ratingsQuantity: $ratingsQuantity, price: $price, summary: $summary, description: $description, imageCover: $imageCover, images: $images, startDates: $startDates, guides: $guides, startLocation: $startLocation, locations: $locations)';
+  return 'CreateNewTourState(status: $status, errorMessage: $errorMessage, successMessage: $successMessage, name: $name, duration: $duration, difficulty: $difficulty, price: $price, summary: $summary, imageCover: $imageCover, latitude: $latitude, longitude: $longitude, startLocationDescription: $startLocationDescription, locationLatitude: $locationLatitude, locationLongitude: $locationLongitude, locationDescription: $locationDescription, locationDay: $locationDay, maxGroupSize: $maxGroupSize, images: $images)';
 }
 
 
@@ -1055,7 +1475,7 @@ abstract mixin class _$CreateNewTourStateCopyWith<$Res> implements $CreateNewTou
   factory _$CreateNewTourStateCopyWith(_CreateNewTourState value, $Res Function(_CreateNewTourState) _then) = __$CreateNewTourStateCopyWithImpl;
 @override @useResult
 $Res call({
- ApiStatus status, String? errorMessage, String? successMessage, String name, int duration, int maxGroupSize, String difficulty, double ratingsAverage, int ratingsQuantity, double price, String summary, String description, String imageCover, List<String> images, List<DateTime> startDates, List<Map<String, dynamic>> guides, StartLocationEntity startLocation, List<TourLocationEntity> locations
+ ApiStatus status, String? errorMessage, String? successMessage, String name, int duration, String difficulty, double price, String summary, String imageCover, double latitude, double longitude, String startLocationDescription, double? locationLatitude, double? locationLongitude, String locationDescription, int? locationDay, int? maxGroupSize, List<String> images
 });
 
 
@@ -1072,27 +1492,27 @@ class __$CreateNewTourStateCopyWithImpl<$Res>
 
 /// Create a copy of CreateNewTourState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? errorMessage = freezed,Object? successMessage = freezed,Object? name = null,Object? duration = null,Object? maxGroupSize = null,Object? difficulty = null,Object? ratingsAverage = null,Object? ratingsQuantity = null,Object? price = null,Object? summary = null,Object? description = null,Object? imageCover = null,Object? images = null,Object? startDates = null,Object? guides = null,Object? startLocation = null,Object? locations = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? errorMessage = freezed,Object? successMessage = freezed,Object? name = null,Object? duration = null,Object? difficulty = null,Object? price = null,Object? summary = null,Object? imageCover = null,Object? latitude = null,Object? longitude = null,Object? startLocationDescription = null,Object? locationLatitude = freezed,Object? locationLongitude = freezed,Object? locationDescription = null,Object? locationDay = freezed,Object? maxGroupSize = freezed,Object? images = null,}) {
   return _then(_CreateNewTourState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ApiStatus,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,successMessage: freezed == successMessage ? _self.successMessage : successMessage // ignore: cast_nullable_to_non_nullable
 as String?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,duration: null == duration ? _self.duration : duration // ignore: cast_nullable_to_non_nullable
-as int,maxGroupSize: null == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
 as int,difficulty: null == difficulty ? _self.difficulty : difficulty // ignore: cast_nullable_to_non_nullable
-as String,ratingsAverage: null == ratingsAverage ? _self.ratingsAverage : ratingsAverage // ignore: cast_nullable_to_non_nullable
-as double,ratingsQuantity: null == ratingsQuantity ? _self.ratingsQuantity : ratingsQuantity // ignore: cast_nullable_to_non_nullable
-as int,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
 as double,summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
-as String,description: null == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String,imageCover: null == imageCover ? _self.imageCover : imageCover // ignore: cast_nullable_to_non_nullable
-as String,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
-as List<String>,startDates: null == startDates ? _self._startDates : startDates // ignore: cast_nullable_to_non_nullable
-as List<DateTime>,guides: null == guides ? _self._guides : guides // ignore: cast_nullable_to_non_nullable
-as List<Map<String, dynamic>>,startLocation: null == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
-as StartLocationEntity,locations: null == locations ? _self._locations : locations // ignore: cast_nullable_to_non_nullable
-as List<TourLocationEntity>,
+as String,latitude: null == latitude ? _self.latitude : latitude // ignore: cast_nullable_to_non_nullable
+as double,longitude: null == longitude ? _self.longitude : longitude // ignore: cast_nullable_to_non_nullable
+as double,startLocationDescription: null == startLocationDescription ? _self.startLocationDescription : startLocationDescription // ignore: cast_nullable_to_non_nullable
+as String,locationLatitude: freezed == locationLatitude ? _self.locationLatitude : locationLatitude // ignore: cast_nullable_to_non_nullable
+as double?,locationLongitude: freezed == locationLongitude ? _self.locationLongitude : locationLongitude // ignore: cast_nullable_to_non_nullable
+as double?,locationDescription: null == locationDescription ? _self.locationDescription : locationDescription // ignore: cast_nullable_to_non_nullable
+as String,locationDay: freezed == locationDay ? _self.locationDay : locationDay // ignore: cast_nullable_to_non_nullable
+as int?,maxGroupSize: freezed == maxGroupSize ? _self.maxGroupSize : maxGroupSize // ignore: cast_nullable_to_non_nullable
+as int?,images: null == images ? _self._images : images // ignore: cast_nullable_to_non_nullable
+as List<String>,
   ));
 }
 

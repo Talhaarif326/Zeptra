@@ -1,3 +1,4 @@
+// Keep success and error responses in the same envelope expected by API clients.
 class ApiResponse {
   constructor(status, statusCode, message, data) {
     this.status = status;

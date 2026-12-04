@@ -14,6 +14,7 @@ class SearchWidget {
       },
       suggestionsBuilder: (context, controller) {
         final query = controller.text.trim().toLowerCase();
+        // Suggestions are local examples; this widget does not query the tour API.
         final suggestions = ['Swat', 'Hunza', 'Skardu', 'Naran', 'Murree'];
         if (query.isEmpty) {
           const [];

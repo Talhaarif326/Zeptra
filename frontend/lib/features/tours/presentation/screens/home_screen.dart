@@ -126,11 +126,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                             height: AppSize.sizeDouble12,
                                           ),
                                           Text(
-                                            '★ ${state.tours[index].ratingsAverage.toStringAsFixed(1)}',
+                                            // A newly created tour may not include rating metadata.
+                                            '★ ${state.tours[index].ratingsAverage?.toStringAsFixed(1) ?? '—'}',
                                             style: textTheme.titleMedium,
                                           ),
                                           Text(
-                                            '${state.tours[index].ratingsQuantity} reviews',
+                                            '${state.tours[index].ratingsQuantity ?? 0} reviews',
                                             style: textTheme.bodySmall,
                                           ),
                                         ],

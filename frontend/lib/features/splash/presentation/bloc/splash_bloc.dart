@@ -7,7 +7,7 @@ part 'splash_event.dart';
 part 'splash_state.dart';
 part 'splash_bloc.freezed.dart';
 
-// Delay the initial navigation for the demo splash; no session is checked yet.
+// Route from the locally stored token; its presence does not verify server-side validity.
 class SplashBloc extends Bloc<SplashEvent, SplashState> {
   final TokenStorageService tokenStorageService;
   SplashBloc({required this.tokenStorageService}) : super(SplashState()) {

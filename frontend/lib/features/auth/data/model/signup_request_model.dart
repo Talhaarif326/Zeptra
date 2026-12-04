@@ -3,6 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'signup_request_model.freezed.dart';
 part 'signup_request_model.g.dart';
 
+// confirmPassword must keep this JSON key to match backend signup validation.
 @freezed
 abstract class SignupRequestModel with _$SignupRequestModel {
   factory SignupRequestModel({
