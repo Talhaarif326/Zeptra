@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/features/profile/presentation/screens/update_profile_screen.dart';
 import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/storage/token_storage_sevice.dart';
 import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/theme/appsize.dart';
 import 'package:frontend/core/routing/route_manager.dart';
 import 'package:frontend/features/auth/presentation/login/login_screen.dart';
+import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 
 // Choose the guest or logged-in layout from the demo login status.
 class ProfileScreen extends StatelessWidget {
@@ -85,7 +87,7 @@ class ProfileScreenForNotLoggedIn extends StatelessWidget {
   }
 }
 
-// Static account preview; name and email are sample values until backend integration.
+// Account details reflect the shared authenticated user state.
 class ProfileScreenForLoggedIn extends StatelessWidget {
   const ProfileScreenForLoggedIn({super.key});
 
@@ -109,12 +111,12 @@ class ProfileScreenForLoggedIn extends StatelessWidget {
         ),
         const SizedBox(height: AppSize.sizeDouble16),
         Text(
-          'Demo User',
+          getIt<SplashBloc>().state.username,
           style: theme.textTheme.titleLarge,
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: AppSize.sizeDouble4),
-        const Text('user@example.com', textAlign: TextAlign.center),
+        Text(getIt<SplashBloc>().state.useremail, textAlign: TextAlign.center),
         const SizedBox(height: AppSize.sizeDouble24),
         Text('Account details', style: theme.textTheme.titleMedium),
         const SizedBox(height: AppSize.sizeDouble12),
@@ -126,21 +128,13 @@ class ProfileScreenForLoggedIn extends StatelessWidget {
                   Icons.person_outline_rounded,
                   color: AppColors.primary,
                 ),
-                // Placeholder action: keep the callback empty until profile editing is connected.
-                title: const Text('Change name'),
+                title: const Text('Update profile'),
                 trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () {},
-              ),
-              const Divider(height: 1, indent: AppPadding.padding16),
-              ListTile(
-                leading: const Icon(
-                  Icons.mail_outline_rounded,
-                  color: AppColors.primary,
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const UpdateProfileScreen(),
+                  ),
                 ),
-                // Placeholder action for the future email-change flow.
-                title: const Text('Change email'),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () {},
               ),
               const Divider(height: 1, indent: AppPadding.padding16),
               ListTile(
@@ -161,11 +155,12 @@ class ProfileScreenForLoggedIn extends StatelessWidget {
           onPressed: () async {
             final tokenStorage = getIt<TokenStorageService>();
             await tokenStorage.deleteAccessToken();
-
-            Navigator.of(context).pushAndRemoveUntil(
-              MaterialPageRoute(builder: (context) => const LoginScreen()),
-              (route) => false,
-            );
+            if (context.mounted) {
+              Navigator.of(context).pushAndRemoveUntil(
+                MaterialPageRoute(builder: (context) => const LoginScreen()),
+                (route) => false,
+              );
+            }
           },
           icon: const Icon(Icons.logout_rounded),
           label: const Text('Log out'),

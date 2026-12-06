@@ -153,8 +153,15 @@ class _HomeScreenState extends State<HomeScreen> {
           builder: (context, state) {
             return getIt<SplashBloc>().state.isAuthenticated
                 ? FloatingActionButton(
-                    onPressed: () {
-                      CreateTourBottomSheet.show(context);
+                    onPressed: () async {
+                      final tourCreated = await CreateTourBottomSheet.show(
+                        context,
+                      );
+                      if (tourCreated == true && context.mounted) {
+                        context.read<ToursBloc>().add(
+                          const ToursEvent.getAllTours(),
+                        );
+                      }
                     },
                     child: const Icon(Icons.add),
                   )

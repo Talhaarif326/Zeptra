@@ -1,11 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:frontend/core/apistatus/api_status.dart';
-import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/network/api_result.dart';
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 import 'package:frontend/features/auth/domain/usercases/auth_request_model.dart';
-import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 
 // Event and state definitions share this library; Freezed generates their helpers.
 part 'login_event.dart';
@@ -40,18 +38,19 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
 
         onLoginPressed: (event) async {
           emit(state.copyWith(status: ApiStatus.loading));
-          final result = await authRepository.login(
+          final apiResponseResult = await authRepository.login(
             LoginParams(email: state.email, password: state.password),
           );
-          result.when(
+          apiResponseResult.when(
             success: (result) {
               emit(
                 state.copyWith(
                   status: ApiStatus.success,
                   errorMessage: result.message,
+                  username: result.name,
+                  useremail: result.email,
                 ),
               );
-              getIt<SplashBloc>().add(const SplashEvent.isAuthenticated());
             },
             failure: (error) {
               emit(

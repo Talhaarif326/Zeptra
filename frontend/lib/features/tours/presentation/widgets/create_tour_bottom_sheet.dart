@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/theme/appsize.dart';
 import 'package:frontend/features/tours/presentation/bloc/create_new_tour_bloc/create_new_tour_bloc.dart';
+import 'package:frontend/features/tours/presentation/bloc/tours_bloc/tours_bloc.dart';
 
 import 'create_tour/tour_details_fields.dart';
 import 'create_tour/start_location_fields.dart';
@@ -11,10 +12,10 @@ import 'create_tour/optional_tour_fields.dart';
 
 // Collect the fields required to create a tour.
 class CreateTourBottomSheet {
-  static void show(BuildContext context) {
+  static Future<bool?> show(BuildContext context) async {
     final formKey = GlobalKey<FormState>();
 
-    showModalBottomSheet<void>(
+    return await showModalBottomSheet<bool?>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
@@ -39,7 +40,8 @@ class CreateTourBottomSheet {
                   ),
                 ),
               );
-              Navigator.pop(sheetContext);
+              Navigator.pop(sheetContext, true);
+              getIt<ToursBloc>().add(const ToursEvent.getAllTours());
             } else if (state.status.isFailure) {
               ScaffoldMessenger.of(sheetContext).showSnackBar(
                 SnackBar(

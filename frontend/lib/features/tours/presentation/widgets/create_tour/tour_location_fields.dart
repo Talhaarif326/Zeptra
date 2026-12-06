@@ -26,8 +26,9 @@ class TourLocationFields extends StatelessWidget {
           validator: (value) {
             if (value == null || value.trim().isEmpty) return null;
             final parsed = double.tryParse(value.trim());
-            if (parsed == null || !parsed.isFinite || parsed.abs() > 90)
+            if (parsed == null || !parsed.isFinite || parsed.abs() > 90) {
               return 'Enter a valid latitude';
+            }
             return null;
           },
           onChanged: (value) => sheetContext.read<CreateNewTourBloc>().add(
@@ -47,8 +48,9 @@ class TourLocationFields extends StatelessWidget {
           validator: (value) {
             if (value == null || value.trim().isEmpty) return null;
             final parsed = double.tryParse(value.trim());
-            if (parsed == null || !parsed.isFinite || parsed.abs() > 180)
+            if (parsed == null || !parsed.isFinite || parsed.abs() > 180) {
               return 'Enter a valid longitude';
+            }
             return null;
           },
           onChanged: (value) => sheetContext.read<CreateNewTourBloc>().add(

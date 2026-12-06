@@ -6,5 +6,7 @@ sealed class SplashState with _$SplashState {
   const factory SplashState({
     @Default(false) bool isLoading,
     @Default(false) bool isAuthenticated,
+    @Default('') String username,
+    @Default('') String useremail,
   }) = _SplashState;
 }

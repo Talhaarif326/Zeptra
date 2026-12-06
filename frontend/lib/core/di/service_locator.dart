@@ -5,6 +5,13 @@ import 'package:frontend/features/auth/data/repository/auth_repository_impl.dart
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
 import 'package:frontend/features/auth/presentation/signup/bloc/signup_bloc.dart';
+import 'package:frontend/features/profile/data/datasource/profile_api_services.dart';
+import 'package:frontend/features/profile/data/repository/profile_repository_ipml.dart';
+import 'package:frontend/features/profile/domain/repository/profile_repository.dart';
+import 'package:frontend/features/profile/presentation/bloc/profile_bloc.dart';
+import 'package:frontend/features/splash/data/datasource/get_me_api_services.dart';
+import 'package:frontend/features/splash/data/repository/get_me_repository_impl.dart';
+import 'package:frontend/features/splash/domain/repository/get_me_repository.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:frontend/features/tours/data/datasources/tour_api_services.dart';
 import 'package:frontend/features/tours/data/repository/tour_repositoryimpl.dart';
@@ -27,6 +34,20 @@ void setUpLocator() {
   getIt.registerLazySingleton<AuthApiServices>(
     () => AuthApiServices(getIt<DioClient>().dio),
   );
+  getIt.registerLazySingleton<ProfileApiServices>(
+    () => ProfileApiServices(getIt<DioClient>().dio),
+  );
+
+  getIt.registerLazySingleton<GetMeApiServices>(
+    () => GetMeApiServices(getIt<DioClient>().dio),
+  );
+
+  getIt.registerLazySingleton<GetMeRepository>(
+    () => GetMeRepositoryImpl(
+      apiServices: getIt<GetMeApiServices>(),
+      profileApiServices: getIt<ProfileApiServices>(),
+    ),
+  );
 
   getIt.registerLazySingleton<TokenStorageService>(() => TokenStorageService());
 
@@ -38,6 +59,10 @@ void setUpLocator() {
       apiServices: getIt<AuthApiServices>(),
       tokenStorageService: getIt<TokenStorageService>(),
     ),
+  );
+  getIt.registerLazySingleton<ProfileRepository>(
+    () =>
+        ProfileRepositoryImpl(profileApiServices: getIt<ProfileApiServices>()),
   );
 
   getIt.registerFactory<LoginBloc>(
@@ -53,10 +78,16 @@ void setUpLocator() {
   );
 
   getIt.registerLazySingleton<SplashBloc>(
-    () => SplashBloc(tokenStorageService: getIt<TokenStorageService>()),
+    () => SplashBloc(
+      tokenStorageService: getIt<TokenStorageService>(),
+      getMeRepository: getIt<GetMeRepository>(),
+    ),
   );
 
   getIt.registerFactory<CreateNewTourBloc>(
     () => CreateNewTourBloc(tourRepository: getIt<TourRepository>()),
+  );
+  getIt.registerFactory<ProfileBloc>(
+    () => ProfileBloc(profileRepository: getIt<ProfileRepository>()),
   );
 }

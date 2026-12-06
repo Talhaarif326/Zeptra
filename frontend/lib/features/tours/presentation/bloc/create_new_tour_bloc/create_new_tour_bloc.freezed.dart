@@ -1214,7 +1214,9 @@ String toString() {
 /// @nodoc
 mixin _$CreateNewTourState {
 
- ApiStatus get status; String? get errorMessage; String? get successMessage; String get name; int get duration; String get difficulty; double get price; String get summary; String get imageCover; double get latitude; double get longitude; String get startLocationDescription; double? get locationLatitude; double? get locationLongitude; String get locationDescription; int? get locationDay; int? get maxGroupSize; List<String> get images;
+ ApiStatus get status; String? get errorMessage; String? get successMessage; String get name; int get duration; String get difficulty; double get price; String get summary; String get imageCover; double get latitude; double get longitude; String get startLocationDescription;// A stop is included only when both optional coordinates have been supplied.
+ double? get locationLatitude; double? get locationLongitude; String get locationDescription; int? get locationDay; int? get maxGroupSize;// The form currently accepts one image while the API expects a list.
+ List<String> get images;
 /// Create a copy of CreateNewTourState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1432,12 +1434,15 @@ class _CreateNewTourState implements CreateNewTourState {
 @override@JsonKey() final  double latitude;
 @override@JsonKey() final  double longitude;
 @override@JsonKey() final  String startLocationDescription;
+// A stop is included only when both optional coordinates have been supplied.
 @override final  double? locationLatitude;
 @override final  double? locationLongitude;
 @override@JsonKey() final  String locationDescription;
 @override final  int? locationDay;
 @override final  int? maxGroupSize;
+// The form currently accepts one image while the API expects a list.
  final  List<String> _images;
+// The form currently accepts one image while the API expects a list.
 @override@JsonKey() List<String> get images {
   if (_images is EqualUnmodifiableListView) return _images;
   // ignore: implicit_dynamic_type

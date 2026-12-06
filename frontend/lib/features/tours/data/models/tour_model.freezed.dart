@@ -16,7 +16,8 @@ T _$identity<T>(T value) => value;
 mixin _$TourModel {
 
 // Map the backend document key to the Dart-facing id property.
-@JsonKey(name: '_id') String get id; String get name; int? get duration; int? get maxGroupSize; String get difficulty; double? get ratingsAverage; int? get ratingsQuantity; double get price; String get summary; String? get description; String get imageCover; List<String>? get images; List<DateTime>? get startDates;// The backend currently populates each guide as a JSON object.
+@JsonKey(name: '_id') String get id; String get name;// Optional backend fields remain null when absent from a response.
+ int? get duration; int? get maxGroupSize; String get difficulty; double? get ratingsAverage; int? get ratingsQuantity; double get price; String get summary; String? get description; String get imageCover; List<String>? get images; List<DateTime>? get startDates;// The backend currently populates each guide as a JSON object.
  List<Map<String, dynamic>>? get guides; StartLocation? get startLocation; List<TourLocation>? get locations;
 /// Create a copy of TourModel
 /// with the given fields replaced by the non-null parameter values.
@@ -244,6 +245,7 @@ class _TourModel implements TourModel {
 // Map the backend document key to the Dart-facing id property.
 @override@JsonKey(name: '_id') final  String id;
 @override final  String name;
+// Optional backend fields remain null when absent from a response.
 @override final  int? duration;
 @override final  int? maxGroupSize;
 @override final  String difficulty;
