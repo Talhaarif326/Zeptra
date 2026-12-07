@@ -7,6 +7,7 @@ const sendEmail = async (options) => {
   const transport = nodemailer.createTransport({
     host: process.env.EMAIL_HOST,
     port: Number(process.env.EMAIL_PORT),
+    secure: true,
     auth: {
       user: process.env.EMAIL_USERNAME,
       pass: process.env.EMAIL_PASSWORD,
@@ -15,7 +16,7 @@ const sendEmail = async (options) => {
 
   // Map the caller's email details to Nodemailer's message format.
   const mailOption = {
-    from: 'hello@talha.com',
+    from: process.env.EMAIL_USERNAME,
     to: options.email,
     subject: options.subject,
     text: options.message,

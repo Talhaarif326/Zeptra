@@ -1,0 +1,20 @@
+{
+  "Dart Arrange Act Assert test": {
+    "scope": "dart",
+    "prefix": "aaa",
+    "body": [
+      "test('${1:description}', () async {",
+      "  // Arrange",
+      "  ${2:// Set up inputs and repository responses.}",
+      "",
+      "  // Act",
+      "  ${3:// Call the method or dispatch the BLoC event under test.}",
+      "",
+      "  // Assert",
+      "  ${4:expect(result, expected);}",
+      "});",
+      "$0"
+    ],
+    "description": "Create an asynchronous Dart test using Arrange, Act, Assert."
+  }
+}
