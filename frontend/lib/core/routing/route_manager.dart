@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/features/auth/presentation/forgot_password/screens/forgot_password_screen.dart';
+import 'package:frontend/features/auth/presentation/reset_password/reset_password_screen.dart';
 import 'package:frontend/features/tours/presentation/screens/home_screen.dart';
 import 'package:frontend/features/auth/presentation/login/login_screen.dart';
 import 'package:frontend/features/overview/presentation/screens/overview_screen.dart';
@@ -10,6 +12,8 @@ class RouteManager {
   static const String splash = '/';
   static const String login = '/login';
   static const String register = '/register';
+  static const String forgotPassword = '/forgot-password';
+  static const String resetPassword = '/reset-password';
   static const String home = '/home';
   static const String overview = '/overview';
   static const String newTour = '/new-tour';
@@ -29,6 +33,20 @@ class RouteGenerator {
         return MaterialPageRoute(builder: (context) => const HomeScreen());
       case RouteManager.register:
         return MaterialPageRoute(builder: (context) => const SignupScreen());
+      case RouteManager.forgotPassword:
+        return MaterialPageRoute(
+          builder: (context) => const ForgotPasswordScreen(),
+        );
+      case RouteManager.resetPassword:
+        final email = route.arguments;
+        if (email is! String || email.isEmpty) {
+          return MaterialPageRoute(
+            builder: (context) => const ForgotPasswordScreen(),
+          );
+        }
+        return MaterialPageRoute(
+          builder: (context) => ResetPasswordScreen(email: email),
+        );
       case RouteManager.overview:
         return MaterialPageRoute(builder: (context) => const OverviewScreen());
       // Return null for names this generator does not handle.

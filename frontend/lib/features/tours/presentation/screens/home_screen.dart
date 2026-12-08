@@ -13,7 +13,8 @@ import 'package:frontend/features/tours/presentation/screens/tour_facts.dart';
 
 // Display the bundled tour catalog and open details for the selected tour.
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  const HomeScreen({this.isAuthenticated, super.key});
+  final bool? isAuthenticated;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -35,117 +36,134 @@ class _HomeScreenState extends State<HomeScreen> {
         // Rebuild the tour content from state emitted by ToursBloc.
         body: BlocBuilder<ToursBloc, ToursState>(
           builder: (context, state) {
-            return state.status.isLoading
-                ? Center(child: CircularProgressIndicator())
-                : Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.all(AppPadding.padding16),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text('Sort by:'),
-                            SizedBox(width: 8),
-                            SortBy.sortBy(context),
-                          ],
-                        ),
+            if (state.status.isLoading) {
+              return Center(child: CircularProgressIndicator());
+            } else if (state.status.isFailure ||
+                widget.isAuthenticated != true) {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      state.error?.replaceAll('.', '.\n') ??
+                          'Please log in to view tours',
+                    ),
+                    SizedBox(height: AppSize.sizeDouble16),
+                    ElevatedButton(
+                      onPressed: () {
+                        context.read<ToursBloc>().add(ToursEvent.getAllTours());
+                      },
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              );
+            } else {
+              return Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.all(AppPadding.padding16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Sort by:'),
+                        SizedBox(width: 8),
+                        SortBy.sortBy(context),
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: GridView.builder(
+                      padding: const EdgeInsets.all(AppPadding.padding16),
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: AppSize.sizeDouble12,
+                        mainAxisSpacing: AppSize.sizeDouble12,
+                        // Allow extra card height as the system text scale increases.
+                        mainAxisExtent:
+                            AppSize.tourGalleryHeight +
+                            AppPadding.padding12 * 2 +
+                            MediaQuery.textScalerOf(
+                              context,
+                            ).scale(AppSize.sizeDouble200),
                       ),
-                      Expanded(
-                        child: GridView.builder(
-                          padding: const EdgeInsets.all(AppPadding.padding16),
-                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: AppSize.sizeDouble12,
-                            mainAxisSpacing: AppSize.sizeDouble12,
-                            // Allow extra card height as the system text scale increases.
-                            mainAxisExtent:
-                                AppSize.tourGalleryHeight +
-                                AppPadding.padding12 * 2 +
-                                MediaQuery.textScalerOf(
-                                  context,
-                                ).scale(AppSize.sizeDouble200),
-                          ),
-                          // The demo grid currently expects nine tours in the bundled sample data.
-                          itemCount: state.tours.length,
-                          itemBuilder: (context, index) {
-                            return GestureDetector(
-                              // Pass the already-loaded tour directly; the detail page makes no extra request.
-                              onTap: () {
-                                Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                    builder: (context) =>
-                                        TourFacts(tour: state.tours[index]),
-                                  ),
-                                );
-                              },
-                              child: Card(
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    Image.asset(
-                                      'assets/img/tours/${state.tours[index].imageCover}',
-                                      height: AppSize.tourGalleryHeight,
-                                      fit: BoxFit.cover,
-                                      errorBuilder:
-                                          (
-                                            context,
-                                            error,
-                                            stackTrace,
-                                          ) => const SizedBox(
-                                            height: AppSize.tourGalleryHeight,
-                                            child: Center(
-                                              child: Text('Image unavailable'),
-                                            ),
-                                          ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(
-                                        AppPadding.padding12,
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            state.tours[index].name,
-                                            style: textTheme.titleMedium,
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                          const SizedBox(
-                                            height: AppSize.sizeDouble8,
-                                          ),
-                                          Text(
-                                            state.tours[index].summary,
-                                            style: textTheme.bodySmall,
-                                            maxLines: 3,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                          const SizedBox(
-                                            height: AppSize.sizeDouble12,
-                                          ),
-                                          Text(
-                                            // A newly created tour may not include rating metadata.
-                                            '★ ${state.tours[index].ratingsAverage?.toStringAsFixed(1) ?? '—'}',
-                                            style: textTheme.titleMedium,
-                                          ),
-                                          Text(
-                                            '${state.tours[index].ratingsQuantity ?? 0} reviews',
-                                            style: textTheme.bodySmall,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
+                      // The demo grid currently expects nine tours in the bundled sample data.
+                      itemCount: state.tours.length,
+                      itemBuilder: (context, index) {
+                        return GestureDetector(
+                          // Pass the already-loaded tour directly; the detail page makes no extra request.
+                          onTap: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    TourFacts(tour: state.tours[index]),
                               ),
                             );
                           },
-                        ),
-                      ),
-                    ],
-                  );
+                          child: Card(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                Image.asset(
+                                  'assets/img/tours/${state.tours[index].imageCover}',
+                                  height: AppSize.tourGalleryHeight,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      const SizedBox(
+                                        height: AppSize.tourGalleryHeight,
+                                        child: Center(
+                                          child: Text('Image unavailable'),
+                                        ),
+                                      ),
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.all(
+                                    AppPadding.padding12,
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        state.tours[index].name,
+                                        style: textTheme.titleMedium,
+                                        maxLines: 2,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      const SizedBox(
+                                        height: AppSize.sizeDouble8,
+                                      ),
+                                      Text(
+                                        state.tours[index].summary,
+                                        style: textTheme.bodySmall,
+                                        maxLines: 3,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      const SizedBox(
+                                        height: AppSize.sizeDouble12,
+                                      ),
+                                      Text(
+                                        // A newly created tour may not include rating metadata.
+                                        '★ ${state.tours[index].ratingsAverage?.toStringAsFixed(1) ?? '—'}',
+                                        style: textTheme.titleMedium,
+                                      ),
+                                      Text(
+                                        '${state.tours[index].ratingsQuantity ?? 0} reviews',
+                                        style: textTheme.bodySmall,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              );
+            }
           },
         ),
         floatingActionButton: BlocBuilder<SplashBloc, SplashState>(

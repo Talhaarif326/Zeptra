@@ -42,7 +42,7 @@ const userSchema = new mongoose.Schema({
     type: Date,
   },
   // Save only the hashed, expiring reset token on the user record.
-  forgotPasswordToken: {
+  forgotPasswordhashedOtp: {
     type: String,
   },
   forgotPasswordExpires: {
@@ -100,15 +100,16 @@ userSchema.methods.passwordChangedAfter = function (timeStamp) {
 
 // Return the raw token for email; the caller must save the hash and expiry set here.
 userSchema.methods.createForgotPasswordToken = function () {
-  const resetToken = crypto.randomBytes(32).toString('hex');
-  this.forgotPasswordToken = crypto
+  const otp = crypto.randomInt(100000, 1000000).toString();
+
+  this.forgotPasswordhashedOtp = crypto
     .createHash('sha256')
-    .update(resetToken)
+    .update(otp)
     .digest('hex');
   // Limit how long the reset token can be used.
   this.forgotPasswordExpires = Date.now() + 10 * 60 * 1000;
 
-  return resetToken;
+  return otp;
 };
 
 const User = mongoose.model('User', userSchema);

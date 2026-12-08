@@ -1,4 +1,4 @@
-import 'package:frontend/features/auth/data/model/login_response_model.dart';
+import 'package:frontend/features/auth/data/model/login_request_model/login_response_model.dart';
 import 'package:frontend/features/auth/domain/entity/login_entity.dart';
 
 // Expose authentication results without leaking the nested API response into the UI.

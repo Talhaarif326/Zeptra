@@ -22,41 +22,42 @@ class _OverviewScreenState extends State<OverviewScreen> {
       create: (context) => OverviewBloc(),
       child: BlocBuilder<OverviewBloc, OverviewState>(
         builder: (context, state) {
-          return Scaffold(
-            body: state.selectedIndex == 0
-                ? HomeScreen()
-                : BlocBuilder<SplashBloc, SplashState>(
-                    bloc: getIt<SplashBloc>(),
-                    // Refresh the profile variant when shared demo sign-in status changes.
-                    buildWhen: (previous, current) =>
-                        previous.isLoading != current.isLoading,
-                    builder: (context, state) {
-                      if (!state.isAuthenticated) {
-                        return ProfileScreen(
-                          isAuthenticated: state.isAuthenticated,
-                        );
-                      }
-                      return ProfileScreen(
-                        isAuthenticated: state.isAuthenticated,
-                      );
-                    },
-                  ),
-            bottomNavigationBar: BottomNavigationBar(
-              currentIndex: state.selectedIndex,
-              items: const [
-                BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
-                BottomNavigationBarItem(
-                  icon: Icon(Icons.person),
-                  label: 'Profile',
+          return BlocBuilder<SplashBloc, SplashState>(
+            bloc: getIt<SplashBloc>(),
+            buildWhen: (previous, current) =>
+                previous.isLoading != current.isLoading ||
+                previous.isAuthenticated != current.isAuthenticated,
+            builder: (context, state) {
+              return Scaffold(
+                body: context.read<OverviewBloc>().state.selectedIndex == 0
+                    ? HomeScreen(isAuthenticated: state.isAuthenticated)
+                    : !state.isAuthenticated
+                    ? ProfileScreen(isAuthenticated: state.isAuthenticated)
+                    : ProfileScreen(isAuthenticated: state.isAuthenticated),
+                bottomNavigationBar: BottomNavigationBar(
+                  currentIndex: context
+                      .read<OverviewBloc>()
+                      .state
+                      .selectedIndex,
+                  items: const [
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.home),
+                      label: 'Home',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.person),
+                      label: 'Profile',
+                    ),
+                  ],
+                  // Dispatch tab changes through the overview bloc.
+                  onTap: (value) {
+                    context.read<OverviewBloc>().add(
+                      OverviewEvent.onBottomNavigationBarTap(value),
+                    );
+                  },
                 ),
-              ],
-              // Dispatch tab changes through the overview bloc.
-              onTap: (value) {
-                context.read<OverviewBloc>().add(
-                  OverviewEvent.onBottomNavigationBarTap(value),
-                );
-              },
-            ),
+              );
+            },
           );
         },
       ),

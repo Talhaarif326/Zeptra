@@ -123,11 +123,16 @@ const forgotPassword = catchAsync(async (req, res, next) => {
   }
 
   // The model stores a hash; only the raw token is included in the email.
-  const resetToken = user.createForgotPasswordToken();
+  const otp = user.createForgotPasswordToken();
+
   await user.save({ validateBeforeSave: false });
 
-  const resetUrl = `${req.protocol}://${req.get('host')}/reset-password/${resetToken}`;
-  const message = `Forgot your password? Submit a PATCH request with your new password and passwordConfirm to: ${resetUrl}.\nIf you didn't forget your password, please ignore this email!`;
+  // const resetUrl = `${req.protocol}://${req.get('host')}/reset-password/${otp}`;
+  const message =
+    `Forgot your password? Use the verification code below to reset your password:\n\n` +
+    `${otp}\n\n` +
+    `This code is valid for 10 minutes.\n` +
+    `If you didn't forget your password, please ignore this email!`;
 
   try {
     // Send the raw token so the recipient can submit it to the reset endpoint.
@@ -141,7 +146,7 @@ const forgotPassword = catchAsync(async (req, res, next) => {
       .status(200)
       .json(new ApiResponse('success', 200, 'Token sent to email!', null));
   } catch (err) {
-    user.passwordResetToken = undefined;
+    user.forgotPasswordhashedOtp = undefined;
     user.passwordResetExpires = undefined;
     await user.save({ validateBeforeSave: false });
 
@@ -156,19 +161,19 @@ const forgotPassword = catchAsync(async (req, res, next) => {
 
 // Finish recovery only when the submitted token matches an unexpired hash.
 const resetPassword = catchAsync(async (req, res, next) => {
-  const userProvidedtoken = req.params.token;
+  const userProvidedOtp = req.params.token;
 
-  if (!userProvidedtoken) {
+  if (!userProvidedOtp) {
     return next(new AppError('No token provided.', 400));
   }
   // Hash the submitted token to compare it with the value stored in the database.
-  const hashedToken = crypto
+  const hashedOtp = crypto
     .createHash('sha256')
-    .update(userProvidedtoken)
+    .update(userProvidedOtp)
     .digest('hex');
 
   const user = await userModel.findOne({
-    forgotPasswordToken: hashedToken,
+    forgotPasswordhashedOtp: hashedOtp,
     forgotPasswordExpires: { $gt: Date.now() },
   });
 

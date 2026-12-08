@@ -5,6 +5,7 @@ import 'package:frontend/core/theme/app_colors.dart';
 import 'package:frontend/core/theme/app_theme.dart';
 import 'package:frontend/core/theme/appsize.dart';
 import 'package:frontend/core/routing/route_manager.dart';
+import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
 import 'package:frontend/core/di/service_locator.dart';
 
@@ -20,8 +21,8 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     // Reuse the locator-owned bloc without closing it when this route is removed.
-    return BlocProvider.value(
-      value: getIt<LoginBloc>(),
+    return BlocProvider(
+      create: (context) => LoginBloc(authRepository: getIt<AuthRepository>()),
       // Handle navigation and feedback separately from rebuilding form widgets.
       child: BlocListener<LoginBloc, LoginState>(
         listenWhen: (previous, current) => previous.status != current.status,
@@ -149,6 +150,16 @@ class LoginView extends StatelessWidget {
                       },
                     );
                   },
+                ),
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () => Navigator.pushNamed(
+                      context,
+                      RouteManager.forgotPassword,
+                    ),
+                    child: const Text('Forgot password?'),
+                  ),
                 ),
                 const SizedBox(height: AppSize.sizeDouble28),
                 BlocBuilder<LoginBloc, LoginState>(

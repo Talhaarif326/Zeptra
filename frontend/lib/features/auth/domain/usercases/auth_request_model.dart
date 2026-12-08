@@ -17,3 +17,14 @@ class LoginParams {
   final String email;
   final String password;
 }
+
+class ResetPasswordParams {
+  const ResetPasswordParams({
+    required this.token,
+    required this.password,
+    required this.confirmPassword,
+  });
+  final String token;
+  final String password;
+  final String confirmPassword;
+}

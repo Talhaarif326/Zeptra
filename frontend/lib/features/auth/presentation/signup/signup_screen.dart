@@ -247,6 +247,11 @@ class SignupView extends StatelessWidget {
                     textAlign: TextAlign.center,
                   ),
                 ),
+                TextButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, RouteManager.forgotPassword),
+                  child: const Text('Forgot password?'),
+                ),
               ],
             ),
           ),

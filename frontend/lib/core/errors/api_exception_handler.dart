@@ -25,9 +25,14 @@ class ApiExceptionHandler {
             error.response?.statusMessage ?? 'Connection error',
           );
         case DioExceptionType.badResponse:
+          final response = error.response;
+          var message = response?.statusMessage ?? 'Unknown error';
+          if (response?.statusCode == 401) {
+            message = response?.data['message'] ?? 'Unknown error';
+          }
           return ApiExceptionHandler.handleStatusCode(
             error.response?.statusCode ?? 500,
-            error.response?.statusMessage ?? 'Unknown error',
+            message,
           );
         case DioExceptionType.unknown:
           return UnknownApiException(

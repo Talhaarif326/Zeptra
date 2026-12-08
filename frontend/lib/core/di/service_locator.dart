@@ -3,7 +3,9 @@ import 'package:frontend/core/storage/token_storage_sevice.dart';
 import 'package:frontend/features/auth/data/datasource/auth_api_services.dart';
 import 'package:frontend/features/auth/data/repository/auth_repository_impl.dart';
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
+import 'package:frontend/features/auth/presentation/forgot_password/bloc/forgot_password_bloc.dart';
 import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
+import 'package:frontend/features/auth/presentation/reset_password/bloc/reset_password_bloc.dart';
 import 'package:frontend/features/auth/presentation/signup/bloc/signup_bloc.dart';
 import 'package:frontend/features/profile/data/datasource/profile_api_services.dart';
 import 'package:frontend/features/profile/data/repository/profile_repository_ipml.dart';
@@ -89,5 +91,11 @@ void setUpLocator() {
   );
   getIt.registerFactory<ProfileBloc>(
     () => ProfileBloc(profileRepository: getIt<ProfileRepository>()),
+  );
+  getIt.registerFactory<ForgotPasswordBloc>(
+    () => ForgotPasswordBloc(authRepository: getIt<AuthRepository>()),
+  );
+  getIt.registerFactory<ResetPasswordBloc>(
+    () => ResetPasswordBloc(authRepository: getIt<AuthRepository>()),
   );
 }
