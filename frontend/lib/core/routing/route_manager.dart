@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/auth/presentation/forgot_password/screens/forgot_password_screen.dart';
 import 'package:frontend/features/auth/presentation/reset_password/reset_password_screen.dart';
+import 'package:frontend/features/tours/presentation/screens/booking_screen.dart';
 import 'package:frontend/features/tours/presentation/screens/home_screen.dart';
 import 'package:frontend/features/auth/presentation/login/login_screen.dart';
 import 'package:frontend/features/overview/presentation/screens/overview_screen.dart';
@@ -19,6 +20,8 @@ class RouteManager {
   static const String newTour = '/new-tour';
   // Reserved route name; tour cards currently push their detail page directly.
   static const String tourDetails = '/tour-details';
+  // Named route for the placeholder booking page.
+  static const String booking = '/booking';
 }
 
 // Build the page associated with each supported named route.
@@ -49,6 +52,8 @@ class RouteGenerator {
         );
       case RouteManager.overview:
         return MaterialPageRoute(builder: (context) => const OverviewScreen());
+      case RouteManager.booking:
+        return MaterialPageRoute(builder: (context) => const BookingScreen());
       // Return null for names this generator does not handle.
       default:
         return null;

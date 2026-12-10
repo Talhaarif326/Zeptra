@@ -60,7 +60,8 @@ class UnknownApiException extends ApiException {
 
 // 8. 400 Bad Request
 class BadRequestException extends ApiException {
-  const BadRequestException([String message = 'Bad request'])
+  // Preserve the supplied validation message for display by the caller.
+  const BadRequestException(String message)
     : super(message: message, statusCode: 400);
 }
 

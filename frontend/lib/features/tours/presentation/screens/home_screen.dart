@@ -25,8 +25,9 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return BlocProvider.value(
-      value: getIt<ToursBloc>(),
+    // This provider owns the tours bloc and closes it when the page is disposed.
+    return BlocProvider(
+      create: (context) => getIt<ToursBloc>(),
       child: Scaffold(
         appBar: AppBar(
           centerTitle: true,

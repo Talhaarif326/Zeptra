@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/core/network/api_response.dart';
 import 'package:frontend/core/network/api_result.dart';
 import 'package:frontend/features/tours/data/datasources/tour_api_services.dart';
-import 'package:frontend/features/tours/data/models/tour_model.dart';
+import 'package:frontend/features/tours/data/models/tour_model/tour_model.dart';
 import 'package:frontend/features/tours/data/repository/tour_repositoryimpl.dart';
 import 'package:frontend/features/tours/domain/entities/tour_entity.dart';
 

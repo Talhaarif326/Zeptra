@@ -23,7 +23,7 @@ const deleteOne = (model) =>
 // Route middleware prepares req.body so creation needs no resource-specific logic.
 const createOne = (model) =>
   catchAsync(async (req, res, next) => {
-    const doc = await model.create(req.body);
+    const doc = await model.create(req.body).select('-__v');
     res
       .status(201)
       .json(new ApiResponse('success', 201, 'Created successfully.', doc));
@@ -32,10 +32,12 @@ const createOne = (model) =>
 // Validate the changed fields against the model and return the document after the update.
 const updateOne = (model) =>
   catchAsync(async (req, res, next) => {
-    const doc = await model.findByIdAndUpdate(req.params.id, req.body, {
-      returnDocument: 'after',
-      runValidators: true,
-    });
+    const doc = await model
+      .findByIdAndUpdate(req.params.id, req.body, {
+        returnDocument: 'after',
+        runValidators: true,
+      })
+      .select('-__v');
 
     if (!doc) {
       return next(new AppError('No document found with that ID', 404));
@@ -50,7 +52,8 @@ const updateOne = (model) =>
 // Resolve :id and optionally load related records requested by the controller.
 const getOne = (model, populateOptions) =>
   catchAsync(async (req, res, next) => {
-    let query = model.findById(req.params.id);
+    // Omit Mongoose version metadata from the detail response.
+    let query = model.findById(req.params.id).select('-__v');
 
     // Detail routes can request related documents before the query executes.
     if (populateOptions) {
@@ -81,7 +84,7 @@ const getAll = (model) =>
     const queryObj = { ...req.query };
 
     const apiFeature = new ApiFeatures(
-      model.find(filter),
+      model.find(filter).select('-__v'),
       queryObj,
       queryOptions,
     );

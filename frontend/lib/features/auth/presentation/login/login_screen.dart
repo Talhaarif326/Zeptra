@@ -8,6 +8,7 @@ import 'package:frontend/core/routing/route_manager.dart';
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
 import 'package:frontend/core/di/service_locator.dart';
+import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 
 // Connect the login form to the shared bloc and react to submission results.
 class LoginScreen extends StatefulWidget {
@@ -37,6 +38,8 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
             );
             // Remove previous routes after successful demo sign-in.
+            // This comparison reads authentication state; it does not update the bloc.
+            getIt<SplashBloc>().state.isAuthenticated == true;
             Navigator.of(
               context,
             ).pushNamedAndRemoveUntil(RouteManager.overview, (route) => false);

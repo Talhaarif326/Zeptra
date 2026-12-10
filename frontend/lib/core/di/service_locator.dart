@@ -18,6 +18,7 @@ import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 import 'package:frontend/features/tours/data/datasources/tour_api_services.dart';
 import 'package:frontend/features/tours/data/repository/tour_repositoryimpl.dart';
 import 'package:frontend/features/tours/domain/repository/tour_repository.dart';
+import 'package:frontend/features/tours/presentation/bloc/booking_bloc/booking_bloc.dart';
 import 'package:frontend/features/tours/presentation/bloc/create_new_tour_bloc/create_new_tour_bloc.dart';
 import 'package:frontend/features/tours/presentation/bloc/tours_bloc/tours_bloc.dart';
 import 'package:get_it/get_it.dart';
@@ -97,5 +98,9 @@ void setUpLocator() {
   );
   getIt.registerFactory<ResetPasswordBloc>(
     () => ResetPasswordBloc(authRepository: getIt<AuthRepository>()),
+  );
+  // Each tour details page receives an independent checkout state instance.
+  getIt.registerFactory<BookingBloc>(
+    () => BookingBloc(tourRepository: getIt<TourRepository>()),
   );
 }

@@ -42,10 +42,13 @@ const userSchema = new mongoose.Schema({
     type: Date,
   },
   // Save only the hashed, expiring reset token on the user record.
+  // Reset credentials are excluded from normal queries unless explicitly selected.
   forgotPasswordhashedOtp: {
+    select: false,
     type: String,
   },
   forgotPasswordExpires: {
+    select: false,
     type: Date,
   },
   active: {

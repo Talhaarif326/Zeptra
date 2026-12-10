@@ -1,6 +1,7 @@
 // Domain representation consumed by the UI without Retrofit or JSON concerns.
 class TourEntity {
   const TourEntity({
+    this.id,
     required this.name,
     // Creation can omit optional details and let the backend apply defaults.
     this.duration,
@@ -18,7 +19,8 @@ class TourEntity {
     this.startLocation,
     this.locations,
   });
-
+  // Fetched tours have an ID for booking; a new tour may not have one yet.
+  final String? id;
   final String name;
   final int? duration;
   final int? maxGroupSize;

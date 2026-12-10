@@ -85,8 +85,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           autovalidateMode: AutovalidateMode.onUserInteraction,
                           validator: (value) {
                             final email = value?.trim() ?? '';
-                            if (email.isEmpty)
+                            if (email.isEmpty) {
                               return 'Enter your email address.';
+                            }
                             if (!RegExp(
                               r'^[^\s@]+@[^\s@]+\.[^\s@]+$',
                             ).hasMatch(email)) {

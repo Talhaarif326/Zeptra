@@ -1,10 +1,12 @@
-import 'package:frontend/features/tours/data/models/tour_model.dart';
+import 'package:frontend/features/tours/data/models/tour_model/tour_model.dart';
 import 'package:frontend/features/tours/domain/entities/tour_entity.dart';
 
 // Prevent API-specific models from crossing into presentation code.
 extension TourMapper on TourModel {
   TourEntity toEntity() {
     return TourEntity(
+      // Preserve the backend identifier used when starting checkout.
+      id: id,
       name: name,
       duration: duration,
       maxGroupSize: maxGroupSize,
