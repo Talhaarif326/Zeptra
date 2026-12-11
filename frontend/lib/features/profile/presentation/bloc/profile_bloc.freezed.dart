@@ -55,13 +55,17 @@ extension ProfileEventPatterns on ProfileEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _onUsernameChanged value)?  onUsernameChanged,TResult Function( _onUseremailChanged value)?  onUseremailChanged,TResult Function( _onUpdate value)?  onUpdate,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _onUsernameChanged value)?  onUsernameChanged,TResult Function( _onUseremailChanged value)?  onUseremailChanged,TResult Function( _onUpdateProfile value)?  onUpdateProfile,TResult Function( _onCurrentPasswordChanged value)?  onCurrentPasswordChanged,TResult Function( _onNewPasswordChanged value)?  onNewPasswordChanged,TResult Function( _onConfirmPasswordChanged value)?  onConfirmPasswordChanged,TResult Function( _onUpdatePassword value)?  onUpdatePassword,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case _onUsernameChanged() when onUsernameChanged != null:
 return onUsernameChanged(_that);case _onUseremailChanged() when onUseremailChanged != null:
-return onUseremailChanged(_that);case _onUpdate() when onUpdate != null:
-return onUpdate(_that);case _:
+return onUseremailChanged(_that);case _onUpdateProfile() when onUpdateProfile != null:
+return onUpdateProfile(_that);case _onCurrentPasswordChanged() when onCurrentPasswordChanged != null:
+return onCurrentPasswordChanged(_that);case _onNewPasswordChanged() when onNewPasswordChanged != null:
+return onNewPasswordChanged(_that);case _onConfirmPasswordChanged() when onConfirmPasswordChanged != null:
+return onConfirmPasswordChanged(_that);case _onUpdatePassword() when onUpdatePassword != null:
+return onUpdatePassword(_that);case _:
   return orElse();
 
 }
@@ -79,13 +83,17 @@ return onUpdate(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _onUsernameChanged value)  onUsernameChanged,required TResult Function( _onUseremailChanged value)  onUseremailChanged,required TResult Function( _onUpdate value)  onUpdate,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _onUsernameChanged value)  onUsernameChanged,required TResult Function( _onUseremailChanged value)  onUseremailChanged,required TResult Function( _onUpdateProfile value)  onUpdateProfile,required TResult Function( _onCurrentPasswordChanged value)  onCurrentPasswordChanged,required TResult Function( _onNewPasswordChanged value)  onNewPasswordChanged,required TResult Function( _onConfirmPasswordChanged value)  onConfirmPasswordChanged,required TResult Function( _onUpdatePassword value)  onUpdatePassword,}){
 final _that = this;
 switch (_that) {
 case _onUsernameChanged():
 return onUsernameChanged(_that);case _onUseremailChanged():
-return onUseremailChanged(_that);case _onUpdate():
-return onUpdate(_that);}
+return onUseremailChanged(_that);case _onUpdateProfile():
+return onUpdateProfile(_that);case _onCurrentPasswordChanged():
+return onCurrentPasswordChanged(_that);case _onNewPasswordChanged():
+return onNewPasswordChanged(_that);case _onConfirmPasswordChanged():
+return onConfirmPasswordChanged(_that);case _onUpdatePassword():
+return onUpdatePassword(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -99,13 +107,17 @@ return onUpdate(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _onUsernameChanged value)?  onUsernameChanged,TResult? Function( _onUseremailChanged value)?  onUseremailChanged,TResult? Function( _onUpdate value)?  onUpdate,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _onUsernameChanged value)?  onUsernameChanged,TResult? Function( _onUseremailChanged value)?  onUseremailChanged,TResult? Function( _onUpdateProfile value)?  onUpdateProfile,TResult? Function( _onCurrentPasswordChanged value)?  onCurrentPasswordChanged,TResult? Function( _onNewPasswordChanged value)?  onNewPasswordChanged,TResult? Function( _onConfirmPasswordChanged value)?  onConfirmPasswordChanged,TResult? Function( _onUpdatePassword value)?  onUpdatePassword,}){
 final _that = this;
 switch (_that) {
 case _onUsernameChanged() when onUsernameChanged != null:
 return onUsernameChanged(_that);case _onUseremailChanged() when onUseremailChanged != null:
-return onUseremailChanged(_that);case _onUpdate() when onUpdate != null:
-return onUpdate(_that);case _:
+return onUseremailChanged(_that);case _onUpdateProfile() when onUpdateProfile != null:
+return onUpdateProfile(_that);case _onCurrentPasswordChanged() when onCurrentPasswordChanged != null:
+return onCurrentPasswordChanged(_that);case _onNewPasswordChanged() when onNewPasswordChanged != null:
+return onNewPasswordChanged(_that);case _onConfirmPasswordChanged() when onConfirmPasswordChanged != null:
+return onConfirmPasswordChanged(_that);case _onUpdatePassword() when onUpdatePassword != null:
+return onUpdatePassword(_that);case _:
   return null;
 
 }
@@ -122,12 +134,16 @@ return onUpdate(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String username)?  onUsernameChanged,TResult Function( String useremail)?  onUseremailChanged,TResult Function()?  onUpdate,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String username)?  onUsernameChanged,TResult Function( String useremail)?  onUseremailChanged,TResult Function()?  onUpdateProfile,TResult Function( String currentPassword)?  onCurrentPasswordChanged,TResult Function( String newPassword)?  onNewPasswordChanged,TResult Function( String confirmPassword)?  onConfirmPasswordChanged,TResult Function()?  onUpdatePassword,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _onUsernameChanged() when onUsernameChanged != null:
 return onUsernameChanged(_that.username);case _onUseremailChanged() when onUseremailChanged != null:
-return onUseremailChanged(_that.useremail);case _onUpdate() when onUpdate != null:
-return onUpdate();case _:
+return onUseremailChanged(_that.useremail);case _onUpdateProfile() when onUpdateProfile != null:
+return onUpdateProfile();case _onCurrentPasswordChanged() when onCurrentPasswordChanged != null:
+return onCurrentPasswordChanged(_that.currentPassword);case _onNewPasswordChanged() when onNewPasswordChanged != null:
+return onNewPasswordChanged(_that.newPassword);case _onConfirmPasswordChanged() when onConfirmPasswordChanged != null:
+return onConfirmPasswordChanged(_that.confirmPassword);case _onUpdatePassword() when onUpdatePassword != null:
+return onUpdatePassword();case _:
   return orElse();
 
 }
@@ -145,12 +161,16 @@ return onUpdate();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String username)  onUsernameChanged,required TResult Function( String useremail)  onUseremailChanged,required TResult Function()  onUpdate,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String username)  onUsernameChanged,required TResult Function( String useremail)  onUseremailChanged,required TResult Function()  onUpdateProfile,required TResult Function( String currentPassword)  onCurrentPasswordChanged,required TResult Function( String newPassword)  onNewPasswordChanged,required TResult Function( String confirmPassword)  onConfirmPasswordChanged,required TResult Function()  onUpdatePassword,}) {final _that = this;
 switch (_that) {
 case _onUsernameChanged():
 return onUsernameChanged(_that.username);case _onUseremailChanged():
-return onUseremailChanged(_that.useremail);case _onUpdate():
-return onUpdate();}
+return onUseremailChanged(_that.useremail);case _onUpdateProfile():
+return onUpdateProfile();case _onCurrentPasswordChanged():
+return onCurrentPasswordChanged(_that.currentPassword);case _onNewPasswordChanged():
+return onNewPasswordChanged(_that.newPassword);case _onConfirmPasswordChanged():
+return onConfirmPasswordChanged(_that.confirmPassword);case _onUpdatePassword():
+return onUpdatePassword();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -164,12 +184,16 @@ return onUpdate();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String username)?  onUsernameChanged,TResult? Function( String useremail)?  onUseremailChanged,TResult? Function()?  onUpdate,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String username)?  onUsernameChanged,TResult? Function( String useremail)?  onUseremailChanged,TResult? Function()?  onUpdateProfile,TResult? Function( String currentPassword)?  onCurrentPasswordChanged,TResult? Function( String newPassword)?  onNewPasswordChanged,TResult? Function( String confirmPassword)?  onConfirmPasswordChanged,TResult? Function()?  onUpdatePassword,}) {final _that = this;
 switch (_that) {
 case _onUsernameChanged() when onUsernameChanged != null:
 return onUsernameChanged(_that.username);case _onUseremailChanged() when onUseremailChanged != null:
-return onUseremailChanged(_that.useremail);case _onUpdate() when onUpdate != null:
-return onUpdate();case _:
+return onUseremailChanged(_that.useremail);case _onUpdateProfile() when onUpdateProfile != null:
+return onUpdateProfile();case _onCurrentPasswordChanged() when onCurrentPasswordChanged != null:
+return onCurrentPasswordChanged(_that.currentPassword);case _onNewPasswordChanged() when onNewPasswordChanged != null:
+return onNewPasswordChanged(_that.newPassword);case _onConfirmPasswordChanged() when onConfirmPasswordChanged != null:
+return onConfirmPasswordChanged(_that.confirmPassword);case _onUpdatePassword() when onUpdatePassword != null:
+return onUpdatePassword();case _:
   return null;
 
 }
@@ -312,8 +336,8 @@ as String,
 /// @nodoc
 
 
-class _onUpdate implements ProfileEvent {
-  const _onUpdate();
+class _onUpdateProfile implements ProfileEvent {
+  const _onUpdateProfile();
   
 
 
@@ -323,7 +347,7 @@ class _onUpdate implements ProfileEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _onUpdate);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _onUpdateProfile);
 }
 
 
@@ -332,7 +356,237 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'ProfileEvent.onUpdate()';
+  return 'ProfileEvent.onUpdateProfile()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+
+
+class _onCurrentPasswordChanged implements ProfileEvent {
+  const _onCurrentPasswordChanged({this.currentPassword = ''});
+  
+
+@JsonKey() final  String currentPassword;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$onCurrentPasswordChangedCopyWith<_onCurrentPasswordChanged> get copyWith => __$onCurrentPasswordChangedCopyWithImpl<_onCurrentPasswordChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _onCurrentPasswordChanged&&(identical(other.currentPassword, currentPassword) || other.currentPassword == currentPassword));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,currentPassword);
+
+@override
+String toString() {
+  return 'ProfileEvent.onCurrentPasswordChanged(currentPassword: $currentPassword)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$onCurrentPasswordChangedCopyWith<$Res> implements $ProfileEventCopyWith<$Res> {
+  factory _$onCurrentPasswordChangedCopyWith(_onCurrentPasswordChanged value, $Res Function(_onCurrentPasswordChanged) _then) = __$onCurrentPasswordChangedCopyWithImpl;
+@useResult
+$Res call({
+ String currentPassword
+});
+
+
+
+
+}
+/// @nodoc
+class __$onCurrentPasswordChangedCopyWithImpl<$Res>
+    implements _$onCurrentPasswordChangedCopyWith<$Res> {
+  __$onCurrentPasswordChangedCopyWithImpl(this._self, this._then);
+
+  final _onCurrentPasswordChanged _self;
+  final $Res Function(_onCurrentPasswordChanged) _then;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? currentPassword = null,}) {
+  return _then(_onCurrentPasswordChanged(
+currentPassword: null == currentPassword ? _self.currentPassword : currentPassword // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _onNewPasswordChanged implements ProfileEvent {
+  const _onNewPasswordChanged({this.newPassword = ''});
+  
+
+@JsonKey() final  String newPassword;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$onNewPasswordChangedCopyWith<_onNewPasswordChanged> get copyWith => __$onNewPasswordChangedCopyWithImpl<_onNewPasswordChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _onNewPasswordChanged&&(identical(other.newPassword, newPassword) || other.newPassword == newPassword));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,newPassword);
+
+@override
+String toString() {
+  return 'ProfileEvent.onNewPasswordChanged(newPassword: $newPassword)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$onNewPasswordChangedCopyWith<$Res> implements $ProfileEventCopyWith<$Res> {
+  factory _$onNewPasswordChangedCopyWith(_onNewPasswordChanged value, $Res Function(_onNewPasswordChanged) _then) = __$onNewPasswordChangedCopyWithImpl;
+@useResult
+$Res call({
+ String newPassword
+});
+
+
+
+
+}
+/// @nodoc
+class __$onNewPasswordChangedCopyWithImpl<$Res>
+    implements _$onNewPasswordChangedCopyWith<$Res> {
+  __$onNewPasswordChangedCopyWithImpl(this._self, this._then);
+
+  final _onNewPasswordChanged _self;
+  final $Res Function(_onNewPasswordChanged) _then;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? newPassword = null,}) {
+  return _then(_onNewPasswordChanged(
+newPassword: null == newPassword ? _self.newPassword : newPassword // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _onConfirmPasswordChanged implements ProfileEvent {
+  const _onConfirmPasswordChanged({this.confirmPassword = ''});
+  
+
+@JsonKey() final  String confirmPassword;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$onConfirmPasswordChangedCopyWith<_onConfirmPasswordChanged> get copyWith => __$onConfirmPasswordChangedCopyWithImpl<_onConfirmPasswordChanged>(this, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _onConfirmPasswordChanged&&(identical(other.confirmPassword, confirmPassword) || other.confirmPassword == confirmPassword));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,confirmPassword);
+
+@override
+String toString() {
+  return 'ProfileEvent.onConfirmPasswordChanged(confirmPassword: $confirmPassword)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$onConfirmPasswordChangedCopyWith<$Res> implements $ProfileEventCopyWith<$Res> {
+  factory _$onConfirmPasswordChangedCopyWith(_onConfirmPasswordChanged value, $Res Function(_onConfirmPasswordChanged) _then) = __$onConfirmPasswordChangedCopyWithImpl;
+@useResult
+$Res call({
+ String confirmPassword
+});
+
+
+
+
+}
+/// @nodoc
+class __$onConfirmPasswordChangedCopyWithImpl<$Res>
+    implements _$onConfirmPasswordChangedCopyWith<$Res> {
+  __$onConfirmPasswordChangedCopyWithImpl(this._self, this._then);
+
+  final _onConfirmPasswordChanged _self;
+  final $Res Function(_onConfirmPasswordChanged) _then;
+
+/// Create a copy of ProfileEvent
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? confirmPassword = null,}) {
+  return _then(_onConfirmPasswordChanged(
+confirmPassword: null == confirmPassword ? _self.confirmPassword : confirmPassword // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
+}
+
+/// @nodoc
+
+
+class _onUpdatePassword implements ProfileEvent {
+  const _onUpdatePassword();
+  
+
+
+
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _onUpdatePassword);
+}
+
+
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+  return 'ProfileEvent.onUpdatePassword()';
 }
 
 
@@ -344,7 +598,7 @@ String toString() {
 /// @nodoc
 mixin _$ProfileState {
 
- ApiStatus get status; String get username; String get useremail; String get message; String get errorMessage;
+ ApiStatus get status; String get username; String get useremail; String get currentPassword; String get newPassword; String get confirmPassword; String get message; String get errorMessage;
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -355,16 +609,16 @@ $ProfileStateCopyWith<ProfileState> get copyWith => _$ProfileStateCopyWithImpl<P
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileState&&(identical(other.status, status) || other.status == status)&&(identical(other.username, username) || other.username == username)&&(identical(other.useremail, useremail) || other.useremail == useremail)&&(identical(other.message, message) || other.message == message)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ProfileState&&(identical(other.status, status) || other.status == status)&&(identical(other.username, username) || other.username == username)&&(identical(other.useremail, useremail) || other.useremail == useremail)&&(identical(other.currentPassword, currentPassword) || other.currentPassword == currentPassword)&&(identical(other.newPassword, newPassword) || other.newPassword == newPassword)&&(identical(other.confirmPassword, confirmPassword) || other.confirmPassword == confirmPassword)&&(identical(other.message, message) || other.message == message)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,username,useremail,message,errorMessage);
+int get hashCode => Object.hash(runtimeType,status,username,useremail,currentPassword,newPassword,confirmPassword,message,errorMessage);
 
 @override
 String toString() {
-  return 'ProfileState(status: $status, username: $username, useremail: $useremail, message: $message, errorMessage: $errorMessage)';
+  return 'ProfileState(status: $status, username: $username, useremail: $useremail, currentPassword: $currentPassword, newPassword: $newPassword, confirmPassword: $confirmPassword, message: $message, errorMessage: $errorMessage)';
 }
 
 
@@ -375,7 +629,7 @@ abstract mixin class $ProfileStateCopyWith<$Res>  {
   factory $ProfileStateCopyWith(ProfileState value, $Res Function(ProfileState) _then) = _$ProfileStateCopyWithImpl;
 @useResult
 $Res call({
- ApiStatus status, String username, String useremail, String message, String errorMessage
+ ApiStatus status, String username, String useremail, String currentPassword, String newPassword, String confirmPassword, String message, String errorMessage
 });
 
 
@@ -392,11 +646,14 @@ class _$ProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? username = null,Object? useremail = null,Object? message = null,Object? errorMessage = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? username = null,Object? useremail = null,Object? currentPassword = null,Object? newPassword = null,Object? confirmPassword = null,Object? message = null,Object? errorMessage = null,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ApiStatus,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,useremail: null == useremail ? _self.useremail : useremail // ignore: cast_nullable_to_non_nullable
+as String,currentPassword: null == currentPassword ? _self.currentPassword : currentPassword // ignore: cast_nullable_to_non_nullable
+as String,newPassword: null == newPassword ? _self.newPassword : newPassword // ignore: cast_nullable_to_non_nullable
+as String,confirmPassword: null == confirmPassword ? _self.confirmPassword : confirmPassword // ignore: cast_nullable_to_non_nullable
 as String,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,errorMessage: null == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String,
@@ -481,10 +738,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ApiStatus status,  String username,  String useremail,  String message,  String errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ApiStatus status,  String username,  String useremail,  String currentPassword,  String newPassword,  String confirmPassword,  String message,  String errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ProfileState() when $default != null:
-return $default(_that.status,_that.username,_that.useremail,_that.message,_that.errorMessage);case _:
+return $default(_that.status,_that.username,_that.useremail,_that.currentPassword,_that.newPassword,_that.confirmPassword,_that.message,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -502,10 +759,10 @@ return $default(_that.status,_that.username,_that.useremail,_that.message,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ApiStatus status,  String username,  String useremail,  String message,  String errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ApiStatus status,  String username,  String useremail,  String currentPassword,  String newPassword,  String confirmPassword,  String message,  String errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _ProfileState():
-return $default(_that.status,_that.username,_that.useremail,_that.message,_that.errorMessage);}
+return $default(_that.status,_that.username,_that.useremail,_that.currentPassword,_that.newPassword,_that.confirmPassword,_that.message,_that.errorMessage);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -519,10 +776,10 @@ return $default(_that.status,_that.username,_that.useremail,_that.message,_that.
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ApiStatus status,  String username,  String useremail,  String message,  String errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ApiStatus status,  String username,  String useremail,  String currentPassword,  String newPassword,  String confirmPassword,  String message,  String errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _ProfileState() when $default != null:
-return $default(_that.status,_that.username,_that.useremail,_that.message,_that.errorMessage);case _:
+return $default(_that.status,_that.username,_that.useremail,_that.currentPassword,_that.newPassword,_that.confirmPassword,_that.message,_that.errorMessage);case _:
   return null;
 
 }
@@ -534,12 +791,15 @@ return $default(_that.status,_that.username,_that.useremail,_that.message,_that.
 
 
 class _ProfileState implements ProfileState {
-  const _ProfileState({this.status = ApiStatus.initial, this.username = '', this.useremail = '', this.message = '', this.errorMessage = ''});
+  const _ProfileState({this.status = ApiStatus.initial, this.username = '', this.useremail = '', this.currentPassword = '', this.newPassword = '', this.confirmPassword = '', this.message = '', this.errorMessage = ''});
   
 
 @override@JsonKey() final  ApiStatus status;
 @override@JsonKey() final  String username;
 @override@JsonKey() final  String useremail;
+@override@JsonKey() final  String currentPassword;
+@override@JsonKey() final  String newPassword;
+@override@JsonKey() final  String confirmPassword;
 @override@JsonKey() final  String message;
 @override@JsonKey() final  String errorMessage;
 
@@ -553,16 +813,16 @@ _$ProfileStateCopyWith<_ProfileState> get copyWith => __$ProfileStateCopyWithImp
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileState&&(identical(other.status, status) || other.status == status)&&(identical(other.username, username) || other.username == username)&&(identical(other.useremail, useremail) || other.useremail == useremail)&&(identical(other.message, message) || other.message == message)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ProfileState&&(identical(other.status, status) || other.status == status)&&(identical(other.username, username) || other.username == username)&&(identical(other.useremail, useremail) || other.useremail == useremail)&&(identical(other.currentPassword, currentPassword) || other.currentPassword == currentPassword)&&(identical(other.newPassword, newPassword) || other.newPassword == newPassword)&&(identical(other.confirmPassword, confirmPassword) || other.confirmPassword == confirmPassword)&&(identical(other.message, message) || other.message == message)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,username,useremail,message,errorMessage);
+int get hashCode => Object.hash(runtimeType,status,username,useremail,currentPassword,newPassword,confirmPassword,message,errorMessage);
 
 @override
 String toString() {
-  return 'ProfileState(status: $status, username: $username, useremail: $useremail, message: $message, errorMessage: $errorMessage)';
+  return 'ProfileState(status: $status, username: $username, useremail: $useremail, currentPassword: $currentPassword, newPassword: $newPassword, confirmPassword: $confirmPassword, message: $message, errorMessage: $errorMessage)';
 }
 
 
@@ -573,7 +833,7 @@ abstract mixin class _$ProfileStateCopyWith<$Res> implements $ProfileStateCopyWi
   factory _$ProfileStateCopyWith(_ProfileState value, $Res Function(_ProfileState) _then) = __$ProfileStateCopyWithImpl;
 @override @useResult
 $Res call({
- ApiStatus status, String username, String useremail, String message, String errorMessage
+ ApiStatus status, String username, String useremail, String currentPassword, String newPassword, String confirmPassword, String message, String errorMessage
 });
 
 
@@ -590,11 +850,14 @@ class __$ProfileStateCopyWithImpl<$Res>
 
 /// Create a copy of ProfileState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? username = null,Object? useremail = null,Object? message = null,Object? errorMessage = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? username = null,Object? useremail = null,Object? currentPassword = null,Object? newPassword = null,Object? confirmPassword = null,Object? message = null,Object? errorMessage = null,}) {
   return _then(_ProfileState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ApiStatus,username: null == username ? _self.username : username // ignore: cast_nullable_to_non_nullable
 as String,useremail: null == useremail ? _self.useremail : useremail // ignore: cast_nullable_to_non_nullable
+as String,currentPassword: null == currentPassword ? _self.currentPassword : currentPassword // ignore: cast_nullable_to_non_nullable
+as String,newPassword: null == newPassword ? _self.newPassword : newPassword // ignore: cast_nullable_to_non_nullable
+as String,confirmPassword: null == confirmPassword ? _self.confirmPassword : confirmPassword // ignore: cast_nullable_to_non_nullable
 as String,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,errorMessage: null == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String,

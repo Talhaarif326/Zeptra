@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:frontend/core/network/api_response.dart';
 import 'package:frontend/core/network/api_result.dart';
@@ -14,22 +17,25 @@ class FakeApiService extends Fake implements TourApiService {
   });
   final ApiResponse<List<TourModel>>? getTourApiResponse;
   final ApiResponse<TourModel>? createTourApiResponse;
-  Map<String, dynamic>? receivedBody;
+  FormData? receivedBody;
   @override
   Future<ApiResponse<List<TourModel>>> getTours({String? sort}) async {
     return getTourApiResponse!;
   }
 
   @override
-  Future<ApiResponse<TourModel>> createTour({
-    required Map<String, dynamic> tour,
-  }) async {
+  Future<ApiResponse<TourModel>> createTour({required FormData tour}) async {
     receivedBody = tour;
     return createTourApiResponse!;
   }
 }
 
 void main() {
+  setUp(() async {
+    final tempDir = await Directory.systemTemp.createTemp('tour_test_');
+    final tempImageFile = File('${tempDir.path}/image1.jpg');
+    await tempImageFile.writeAsBytes([0, 1, 2, 3]);
+  });
   final tourEntity = TourEntity(
     name: "Tour 2",
     difficulty: 'easy',
@@ -103,12 +109,21 @@ void main() {
       final repository = TourRepositoryImpl(fakeApi);
       final response = await repository.createTour(tour: tourEntity);
       // Assert
-
-      expect(fakeApi.receivedBody?['name'], 'Tour 2');
-      expect(fakeApi.receivedBody?['difficulty'], 'easy');
-      expect(fakeApi.receivedBody?['price'], 150);
-      expect(fakeApi.receivedBody?['summary'], 'A great tour');
-      expect(fakeApi.receivedBody?['imageCover'], 'image1.jpg');
+      final receivedFields = Map.fromEntries(fakeApi.receivedBody!.fields);
+      final receviedFile = fakeApi.receivedBody!.files;
+      print(receivedFields);
+      print(receviedFile);
+      expect(receivedFields['name'], 'Tour 2');
+      expect(receivedFields['difficulty'], 'easy');
+      expect(double.parse(receivedFields['price']!), 150);
+      expect(receivedFields['summary'], 'A great tour');
+      expect(
+        fakeApi.receivedBody!.files.any(
+          (file) =>
+              file.key == 'image1.jpg' && file.value.filename == 'image1.jpg',
+        ),
+        true,
+      );
 
       response.when(
         success: (tour) {

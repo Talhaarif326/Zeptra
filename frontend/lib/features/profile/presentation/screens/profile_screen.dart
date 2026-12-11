@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/profile/presentation/screens/update_profile_screen.dart';
+import 'package:frontend/features/profile/presentation/screens/update_password_screen.dart';
 import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/storage/token_storage_sevice.dart';
 import 'package:frontend/core/theme/app_colors.dart';
@@ -142,10 +143,13 @@ class ProfileScreenForLoggedIn extends StatelessWidget {
                   Icons.lock_outline_rounded,
                   color: AppColors.primary,
                 ),
-                // Placeholder action for the future password-change flow.
                 title: const Text('Change password'),
                 trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () {},
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const UpdatePasswordScreen(),
+                  ),
+                ),
               ),
             ],
           ),

@@ -58,14 +58,11 @@ class _TourApiService implements TourApiService {
   }
 
   @override
-  Future<ApiResponse<TourModel>> createTour({
-    required Map<String, dynamic> tour,
-  }) async {
+  Future<ApiResponse<TourModel>> createTour({required FormData tour}) async {
     final _extra = <String, dynamic>{};
     final queryParameters = <String, dynamic>{};
     final _headers = <String, dynamic>{};
-    final _data = <String, dynamic>{};
-    _data.addAll(tour);
+    final _data = tour;
     final _options = _setStreamType<ApiResponse<TourModel>>(
       Options(method: 'POST', headers: _headers, extra: _extra)
           .compose(

@@ -1,12 +1,34 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/theme/appsize.dart';
+import 'package:frontend/core/utils/image_picker.dart';
 import 'package:frontend/features/tours/presentation/bloc/create_new_tour_bloc/create_new_tour_bloc.dart';
+import 'package:image_picker/image_picker.dart';
 import 'tour_form_field.dart';
 
 // Groups related inputs while the parent sheet owns form submission and bloc lifetime.
-class TourDetailsFields extends StatelessWidget {
+class TourDetailsFields extends StatefulWidget {
   const TourDetailsFields({super.key});
+
+  @override
+  State<TourDetailsFields> createState() => _TourDetailsFieldsState();
+}
+
+class _TourDetailsFieldsState extends State<TourDetailsFields> {
+  final TextEditingController imageController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    final existingImage = context.read<CreateNewTourBloc>().state.imageCover;
+    imageController.text = existingImage.isNotEmpty ? existingImage : '';
+  }
+
+  @override
+  void dispose() {
+    imageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext sheetContext) {
@@ -110,24 +132,62 @@ class TourDetailsFields extends StatelessWidget {
           },
         ),
         const SizedBox(height: AppSize.sizeDouble16),
-        TourFormField(
-          autovalidateMode: AutovalidateMode.onUserInteraction,
-          autocorrect: false,
-          textInputAction: TextInputAction.next,
-          label: 'Cover image *',
-          hint: 'coast.jpg',
-
-          validator: (value) {
-            if (value == null || value.trim().isEmpty) {
-              return 'Please enter a cover image';
+        BlocListener<CreateNewTourBloc, CreateNewTourState>(
+          listenWhen: (previous, current) =>
+              previous.imageCover != current.imageCover,
+          listener: (context, state) {
+            final newValue = state.imageCover.isNotEmpty
+                ? state.imageCover
+                : '';
+            if (newValue != imageController.text) {
+              imageController.text = newValue.split('/').last;
             }
-            return null;
           },
-          onChanged: (value) {
-            sheetContext.read<CreateNewTourBloc>().add(
-              CreateNewTourEvent.coverImageChanged(value.trim()),
-            );
-          },
+          child: SizedBox(
+            width: double.infinity,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: TourFormField(
+                    controller: imageController,
+                    autovalidateMode: AutovalidateMode.onUserInteraction,
+                    autocorrect: false,
+                    textInputAction: TextInputAction.next,
+                    label: 'Cover image *',
+                    hint: 'Click the camera icon to upload an image',
+
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Please enter a cover image';
+                      }
+                      return null;
+                    },
+                    onChanged: (value) {
+                      sheetContext.read<CreateNewTourBloc>().add(
+                        CreateNewTourEvent.coverImageChanged(value.trim()),
+                      );
+                    },
+                  ),
+                ),
+                SizedBox(width: AppSize.sizeDouble16),
+                IconButton(
+                  icon: const Icon(Icons.camera_alt_rounded),
+                  onPressed: () async {
+                    final image = await ImagePickerUtil.pickImage(
+                      ImageSource.camera,
+                    );
+
+                    if (sheetContext.mounted && image != null) {
+                      sheetContext.read<CreateNewTourBloc>().add(
+                        CreateNewTourEvent.coverImageChanged(image.path),
+                      );
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
         ),
         const SizedBox(height: AppSize.sizeDouble24),
       ],

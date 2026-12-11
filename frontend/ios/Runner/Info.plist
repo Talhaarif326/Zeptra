@@ -26,6 +26,12 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Zeptra needs access to your photo library so you can choose photos for tours and your profile.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Zeptra needs access to your camera so you can capture photos for tours and your profile.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Zeptra needs access to your microphone when recording videos with the camera.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

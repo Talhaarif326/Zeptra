@@ -35,10 +35,9 @@ class TourRepositoryImpl implements TourRepository {
 
   @override
   Future<ApiResult<TourEntity>> createTour({required TourEntity tour}) async {
+    final formData = await tour.toFormData();
     return apiSafeCall<TourEntity>(() async {
-      final response = await apiServices.createTour(
-        tour: tour.toCreateRequestJson(),
-      );
+      final response = await apiServices.createTour(tour: formData);
       if (response.data == null) {
         throw UnknownApiException(
           message: 'The Server return No Tour Created',

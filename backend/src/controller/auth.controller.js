@@ -220,6 +220,9 @@ const updatePassword = catchAsync(async (req, res, next) => {
   if (!(await user.correctPassword(currentPassword, user.password))) {
     return next(new AppError('Your current password is wrong.', 401));
   }
+  if (password !== confirmPassword) {
+    return next(new AppError('Passwords do not match.', 400));
+  }
 
   // Saving runs the model hooks that hash the password and record its change time.
   user.password = password;

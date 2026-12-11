@@ -2,6 +2,7 @@ import express from 'express';
 import tourController from '../controller/tour.controller.js';
 import authController from '../controller/auth.controller.js';
 import reviewRouter from './review.routes.js';
+import uploadMiddleware from '../middleware/uploadMiddleware.js';
 
 const router = express.Router();
 
@@ -37,7 +38,11 @@ router.use(authController.protect);
 router
   .route('/')
   .get(tourController.getAllTours)
-  .post(tourController.createTour);
+  .post(
+    uploadMiddleware.uploadTourImages,
+    uploadMiddleware.setTourImagesFileName,
+    tourController.createTour,
+  );
 
 router
   .route('/:id')

@@ -11,8 +11,8 @@ part 'profile_state.dart';
 part 'profile_bloc.freezed.dart';
 
 class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
-  final ProfileRepository _profileRepository;
-  ProfileBloc({required this._profileRepository})
+  final ProfileRepository profileRepository;
+  ProfileBloc({required this.profileRepository})
     : super(
         ProfileState(
           username: getIt<SplashBloc>().state.username,
@@ -27,10 +27,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
         onUseremailChanged: (event) {
           emit(state.copyWith(useremail: event.useremail));
         },
-        onUpdate: (event) async {
+        onUpdateProfile: (event) async {
           emit(state.copyWith(status: ApiStatus.loading));
 
-          final response = await _profileRepository.updateProfile(
+          final response = await profileRepository.updateProfile(
             name: state.username,
             email: state.useremail,
           );
@@ -44,6 +44,43 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
                   status: ApiStatus.success,
                   username: updateUsername,
                   useremail: updatedEmail,
+                  message: result.message,
+                ),
+              );
+            },
+            failure: (error) {
+              emit(
+                state.copyWith(
+                  status: ApiStatus.failure,
+                  errorMessage: error.message,
+                ),
+              );
+            },
+          );
+        },
+        onCurrentPasswordChanged: (event) {
+          emit(state.copyWith(currentPassword: event.currentPassword));
+        },
+        onNewPasswordChanged: (event) {
+          emit(state.copyWith(newPassword: event.newPassword));
+        },
+        onConfirmPasswordChanged: (event) {
+          emit(state.copyWith(confirmPassword: event.confirmPassword));
+        },
+        onUpdatePassword: (event) async {
+          emit(state.copyWith(status: ApiStatus.loading));
+
+          final resposne = await profileRepository.updatePassword(
+            currentPassword: state.currentPassword,
+            password: state.newPassword,
+            confirmPassword: state.confirmPassword,
+          );
+
+          resposne.when(
+            success: (result) {
+              emit(
+                state.copyWith(
+                  status: ApiStatus.success,
                   message: result.message,
                 ),
               );

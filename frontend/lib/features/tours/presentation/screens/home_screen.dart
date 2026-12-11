@@ -39,27 +39,8 @@ class _HomeScreenState extends State<HomeScreen> {
           builder: (context, state) {
             if (state.status.isLoading) {
               return Center(child: CircularProgressIndicator());
-            } else if (state.status.isFailure ||
-                widget.isAuthenticated != true) {
-              return Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      state.error?.replaceAll('.', '.\n') ??
-                          'Please log in to view tours',
-                    ),
-                    SizedBox(height: AppSize.sizeDouble16),
-                    ElevatedButton(
-                      onPressed: () {
-                        context.read<ToursBloc>().add(ToursEvent.getAllTours());
-                      },
-                      child: const Text('Retry'),
-                    ),
-                  ],
-                ),
-              );
-            } else {
+            } else if (state.tours.isNotEmpty ||
+                widget.isAuthenticated == true) {
               return Column(
                 children: [
                   Padding(
@@ -163,6 +144,25 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   ),
                 ],
+              );
+            } else {
+              return Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      state.error?.replaceAll('.', '.\n') ??
+                          'Please log in to view tours',
+                    ),
+                    SizedBox(height: AppSize.sizeDouble16),
+                    ElevatedButton(
+                      onPressed: () {
+                        context.read<ToursBloc>().add(ToursEvent.getAllTours());
+                      },
+                      child: const Text('Retry'),
+                    ),
+                  ],
+                ),
               );
             }
           },

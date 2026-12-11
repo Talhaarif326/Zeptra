@@ -20,6 +20,10 @@ class CreateTourBottomSheet {
       isScrollControlled: true,
       useSafeArea: true,
       showDragHandle: true,
+      constraints: BoxConstraints(
+        maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+        maxWidth: MediaQuery.sizeOf(context).width,
+      ),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(
           top: Radius.circular(AppSize.sizeDouble24),

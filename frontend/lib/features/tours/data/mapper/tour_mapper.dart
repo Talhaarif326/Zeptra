@@ -1,3 +1,7 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:dio/dio.dart';
 import 'package:frontend/features/tours/data/models/tour_model/tour_model.dart';
 import 'package:frontend/features/tours/domain/entities/tour_entity.dart';
 
@@ -83,5 +87,45 @@ extension TourCreateRequestMapper on TourEntity {
             )
             .toList(),
     };
+  }
+}
+
+extension ToFormData on TourEntity {
+  Future<FormData> toFormData() async {
+    final Map<String, dynamic> formData = {};
+    final json = toCreateRequestJson();
+
+    // 1. Add all standard fields from toJson(), excluding the image path fields
+    json.forEach((key, value) {
+      if (value == null || key == 'imageCover' || key == 'images') return;
+
+      // 2. Express multipart/form-data parses nested maps/lists as strings unless encoded or bracketed
+      if (value is List || value is Map) {
+        formData[key] = jsonEncode(value);
+      } else {
+        formData[key] = value;
+      }
+    });
+    final formDataInstance = FormData.fromMap(formData);
+
+    if (imageCover.isNotEmpty) {
+      if (File(imageCover).existsSync()) {
+        formDataInstance.files.add(
+          MapEntry('imageCover', await MultipartFile.fromFile(imageCover)),
+        );
+      }
+    }
+
+    if (images != null && images!.isNotEmpty) {
+      for (final path in images!) {
+        if (File(path).existsSync()) {
+          formDataInstance.files.add(
+            MapEntry('images', await MultipartFile.fromFile(path)),
+          );
+        }
+      }
+    }
+
+    return formDataInstance;
   }
 }

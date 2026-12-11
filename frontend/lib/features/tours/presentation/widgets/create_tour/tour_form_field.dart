@@ -8,6 +8,7 @@ class TourFormField extends StatelessWidget {
     this.hint,
     this.helperText,
     this.suffixText,
+    this.controller,
     this.alignLabelWithHint = false,
     this.keyboardType,
     this.textInputAction,
@@ -29,6 +30,7 @@ class TourFormField extends StatelessWidget {
   final TextInputAction? textInputAction;
   final TextCapitalization textCapitalization;
   final AutovalidateMode? autovalidateMode;
+  final TextEditingController? controller;
   final bool autocorrect;
   final int? minLines;
   final int? maxLines;
@@ -38,6 +40,7 @@ class TourFormField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      controller: controller,
       decoration: InputDecoration(
         labelText: label,
         hintText: hint,

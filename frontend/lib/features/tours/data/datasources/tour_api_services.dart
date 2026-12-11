@@ -17,9 +17,7 @@ abstract class TourApiService {
   Future<ApiResponse<List<TourModel>>> getTours({@Query('sort') String? sort});
 
   @POST('/tours')
-  Future<ApiResponse<TourModel>> createTour({
-    @Body() required Map<String, dynamic> tour,
-  });
+  Future<ApiResponse<TourModel>> createTour({@Body() required FormData tour});
 
   // Request Stripe checkout credentials for the selected tour.
   @POST('/booking/{id}/create-payment-intent')

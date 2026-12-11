@@ -1,5 +1,7 @@
 import 'dotenv/config';
 import express from 'express';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import morgan from 'morgan';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
@@ -30,6 +32,9 @@ if (process.env.NODE_ENV === 'development') {
 app.set('query parser', 'extended');
 // Parse JSON bodies before sanitization and route-level validation.
 app.use(express.json());
+const fileName = fileURLToPath(import.meta.url);
+const currentDir = path.dirname(fileName);
+app.use(express.static(path.join(currentDir, '..', 'public')));
 // Configure duplicate-parameter handling, allowing repeated values for the listed filters.
 app.use(
   hpp({

@@ -66,7 +66,7 @@ class UpdateProfileScreen extends StatelessWidget {
                     // UI placeholder until profile saving is requested.
                     onPressed: () {
                       context.read<ProfileBloc>().add(
-                        const ProfileEvent.onUpdate(),
+                        const ProfileEvent.onUpdateProfile(),
                       );
                     },
                     child: const Text('Update profile'),

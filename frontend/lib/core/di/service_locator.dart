@@ -64,8 +64,10 @@ void setUpLocator() {
     ),
   );
   getIt.registerLazySingleton<ProfileRepository>(
-    () =>
-        ProfileRepositoryImpl(profileApiServices: getIt<ProfileApiServices>()),
+    () => ProfileRepositoryImpl(
+      profileApiServices: getIt<ProfileApiServices>(),
+      tokenStorageService: getIt<TokenStorageService>(),
+    ),
   );
 
   getIt.registerFactory<LoginBloc>(

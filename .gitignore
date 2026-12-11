@@ -18,6 +18,10 @@ build/
 # OS files
 .DS_Store
 
+# Portable starter projects (local only; move out when needed)
+/flutter_starter/
+/node_starter/
+
 # Flutter
 /frontend/**/*.class
 /frontend/**/*.pyc

@@ -19,7 +19,7 @@ const createPaymentIntent = catchAsync(async (req, res) => {
   }
 
   const stripeClient = new Stripe(process.env.STRIPE_SECRET_KEY);
-  const paymentIntent = await stripeClient.paymentIntents.create({
+  const stripePaymentIntentId = await stripeClient.paymentIntents.create({
     // Stripe expects USD amounts in cents.
     amount: tour.price * 100,
     currency: 'usd',
@@ -35,8 +35,8 @@ const createPaymentIntent = catchAsync(async (req, res) => {
   // PaymentSheet uses the client secret; confirmation uses the intent ID.
   res.status(200).json(
     new ApiResponse('success', 200, 'Checkout session created', {
-      clientSecret: paymentIntent.client_secret,
-      paymentIntentId: paymentIntent.id,
+      clientSecret: stripePaymentIntentId.client_secret,
+      paymentIntentId: stripePaymentIntentId.id,
       price: tour.price,
     }),
   );
@@ -83,6 +83,7 @@ const confirmPayment = catchAsync(async (req, res) => {
   }
 
   // Look for an existing booking before attempting another insert.
+  // The controller uses paymentIntentId; the schema currently names it stripePaymentIntentId.
   const exisitingBooking = await BookingModel.findOne({ paymentIntentId });
 
   if (exisitingBooking) {

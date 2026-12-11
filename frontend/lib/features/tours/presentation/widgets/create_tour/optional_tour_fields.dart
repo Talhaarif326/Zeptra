@@ -1,12 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/theme/appsize.dart';
+import 'package:frontend/core/utils/image_picker.dart';
+
 import 'package:frontend/features/tours/presentation/bloc/create_new_tour_bloc/create_new_tour_bloc.dart';
+import 'package:image_picker/image_picker.dart';
+
 import 'tour_form_field.dart';
 
 // Groups related inputs while the parent sheet owns form submission and bloc lifetime.
-class OptionalTourFields extends StatelessWidget {
+class OptionalTourFields extends StatefulWidget {
   const OptionalTourFields({super.key});
+
+  @override
+  State<OptionalTourFields> createState() => _OptionalTourFieldsState();
+}
+
+class _OptionalTourFieldsState extends State<OptionalTourFields> {
+  final TextEditingController imageController = TextEditingController();
+
+  @override
+  void initState() {
+    final exsitingImage = context.read<CreateNewTourBloc>().state.images;
+    imageController.text = exsitingImage.isNotEmpty ? exsitingImage.first : '';
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    imageController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext sheetContext) {
@@ -33,18 +57,55 @@ class OptionalTourFields extends StatelessWidget {
           },
         ),
         const SizedBox(height: AppSize.sizeDouble16),
-        TourFormField(
-          label: 'Image (optional)',
-          hint: 'Enter an image filename',
-          onChanged: (value) {
-            // Keep the single input compatible with the API image list.
-            final image = value.trim();
-            final images = image.isEmpty ? <String>[] : <String>[image];
-            sheetContext.read<CreateNewTourBloc>().add(
-              CreateNewTourEvent.imagesChanged(images),
-            );
+        BlocListener<CreateNewTourBloc, CreateNewTourState>(
+          listenWhen: (previous, current) => previous.images != current.images,
+          listener: (context, state) {
+            final newValue = state.images.isNotEmpty ? state.images.first : '';
+            if (imageController.text != newValue) {
+              imageController.text = newValue;
+            }
           },
+          child: SizedBox(
+            width: double.infinity,
+            child: Row(
+              children: [
+                Expanded(
+                  child: TourFormField(
+                    controller: imageController,
+                    label: 'Image (optional)',
+                    hint: 'Click the camera icon to upload an image',
+                    onChanged: (value) {
+                      // Keep the single input compatible with the API image list.
+                      final image = value.trim();
+                      final images = image.isEmpty
+                          ? <String>[]
+                          : <String>[image];
+                      sheetContext.read<CreateNewTourBloc>().add(
+                        CreateNewTourEvent.imagesChanged(images),
+                      );
+                    },
+                  ),
+                ),
+                SizedBox(width: AppSize.sizeDouble16),
+                IconButton(
+                  icon: const Icon(Icons.camera_alt_rounded),
+                  onPressed: () async {
+                    final image = await ImagePickerUtil.pickImage(
+                      ImageSource.camera,
+                    );
+
+                    if (sheetContext.mounted && image != null) {
+                      sheetContext.read<CreateNewTourBloc>().add(
+                        CreateNewTourEvent.imagesChanged([image.path]),
+                      );
+                    }
+                  },
+                ),
+              ],
+            ),
+          ),
         ),
+
         const SizedBox(height: AppSize.sizeDouble24),
       ],
     );

@@ -10,29 +10,25 @@ class ApiExceptionHandler {
       switch (error.type) {
         case DioExceptionType.connectionTimeout:
           return TimeoutException(
-            error.response?.statusMessage ?? 'Connection timeout',
+            error.response?.data['message'] ?? 'Connection timeout',
           );
         case DioExceptionType.sendTimeout:
           return TimeoutException(
-            error.response?.statusMessage ?? 'Send timeout',
+            error.response?.data['message'] ?? 'Send timeout',
           );
         case DioExceptionType.receiveTimeout:
           return TimeoutException(
-            error.response?.statusMessage ?? 'Receive timeout',
+            error.response?.data['message'] ?? 'Receive timeout',
           );
         case DioExceptionType.connectionError:
+          print('error: ${error.toString()}');
           return NetworkException(
-            error.response?.statusMessage ?? 'Connection error',
+            error.response?.data['message'] ?? 'Connection error',
           );
         case DioExceptionType.badResponse:
-          final response = error.response;
-          var message = response?.statusMessage ?? 'Unknown error';
-          if (response?.statusCode == 401) {
-            message = response?.data['message'] ?? 'Unknown error';
-          }
           return ApiExceptionHandler.handleStatusCode(
             error.response?.statusCode ?? 500,
-            message,
+            error.response?.data['message'] ?? 'Bad response',
           );
         case DioExceptionType.unknown:
           return UnknownApiException(
