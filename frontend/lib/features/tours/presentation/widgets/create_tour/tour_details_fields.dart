@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/theme/appsize.dart';
-import 'package:frontend/core/utils/image_picker.dart';
-import 'package:frontend/features/tours/presentation/bloc/create_new_tour_bloc/create_new_tour_bloc.dart';
+import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/core/utils/image_picker_util.dart';
+import 'package:frontend/features/tours/presentation/bloc/create_tour_bloc/create_tour_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'tour_form_field.dart';
 
@@ -20,7 +20,7 @@ class _TourDetailsFieldsState extends State<TourDetailsFields> {
   @override
   void initState() {
     super.initState();
-    final existingImage = context.read<CreateNewTourBloc>().state.imageCover;
+    final existingImage = context.read<CreateTourBloc>().state.imageCover;
     imageController.text = existingImage.isNotEmpty ? existingImage : '';
   }
 
@@ -52,8 +52,8 @@ class _TourDetailsFieldsState extends State<TourDetailsFields> {
             return null;
           },
           onChanged: (value) {
-            sheetContext.read<CreateNewTourBloc>().add(
-              CreateNewTourEvent.tourNameChanged(value.trim()),
+            sheetContext.read<CreateTourBloc>().add(
+              CreateTourEvent.tourNameChanged(value.trim()),
             );
           },
         ),
@@ -77,8 +77,8 @@ class _TourDetailsFieldsState extends State<TourDetailsFields> {
             return null;
           },
           onChanged: (value) {
-            sheetContext.read<CreateNewTourBloc>().add(
-              CreateNewTourEvent.priceChanged(double.tryParse(value) ?? 0),
+            sheetContext.read<CreateTourBloc>().add(
+              CreateTourEvent.priceChanged(double.tryParse(value) ?? 0),
             );
           },
         ),
@@ -104,8 +104,8 @@ class _TourDetailsFieldsState extends State<TourDetailsFields> {
             return null;
           },
           onChanged: (value) {
-            sheetContext.read<CreateNewTourBloc>().add(
-              CreateNewTourEvent.difficultyChanged(value.trim().toLowerCase()),
+            sheetContext.read<CreateTourBloc>().add(
+              CreateTourEvent.difficultyChanged(value.trim().toLowerCase()),
             );
           },
         ),
@@ -126,13 +126,13 @@ class _TourDetailsFieldsState extends State<TourDetailsFields> {
             return null;
           },
           onChanged: (value) {
-            sheetContext.read<CreateNewTourBloc>().add(
-              CreateNewTourEvent.summaryChanged(value.trim()),
+            sheetContext.read<CreateTourBloc>().add(
+              CreateTourEvent.summaryChanged(value.trim()),
             );
           },
         ),
         const SizedBox(height: AppSize.sizeDouble16),
-        BlocListener<CreateNewTourBloc, CreateNewTourState>(
+        BlocListener<CreateTourBloc, CreateTourState>(
           listenWhen: (previous, current) =>
               previous.imageCover != current.imageCover,
           listener: (context, state) {
@@ -140,6 +140,7 @@ class _TourDetailsFieldsState extends State<TourDetailsFields> {
                 ? state.imageCover
                 : '';
             if (newValue != imageController.text) {
+              // Show the filename while the bloc keeps the full path for upload.
               imageController.text = newValue.split('/').last;
             }
           },
@@ -164,8 +165,8 @@ class _TourDetailsFieldsState extends State<TourDetailsFields> {
                       return null;
                     },
                     onChanged: (value) {
-                      sheetContext.read<CreateNewTourBloc>().add(
-                        CreateNewTourEvent.coverImageChanged(value.trim()),
+                      sheetContext.read<CreateTourBloc>().add(
+                        CreateTourEvent.coverImageChanged(value.trim()),
                       );
                     },
                   ),
@@ -179,8 +180,8 @@ class _TourDetailsFieldsState extends State<TourDetailsFields> {
                     );
 
                     if (sheetContext.mounted && image != null) {
-                      sheetContext.read<CreateNewTourBloc>().add(
-                        CreateNewTourEvent.coverImageChanged(image.path),
+                      sheetContext.read<CreateTourBloc>().add(
+                        CreateTourEvent.coverImageChanged(image.path),
                       );
                     }
                   },

@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:frontend/features/profile/presentation/screens/update_profile_screen.dart';
 import 'package:frontend/features/profile/presentation/screens/update_password_screen.dart';
 import 'package:frontend/core/di/service_locator.dart';
-import 'package:frontend/core/storage/token_storage_sevice.dart';
+import 'package:frontend/core/storage/token_storage_service.dart';
 import 'package:frontend/core/theme/app_colors.dart';
-import 'package:frontend/core/theme/appsize.dart';
+import 'package:frontend/core/theme/app_size.dart';
 import 'package:frontend/core/routing/route_manager.dart';
 import 'package:frontend/features/auth/presentation/login/login_screen.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
@@ -23,16 +23,16 @@ class ProfileScreen extends StatelessWidget {
       appBar: AppBar(centerTitle: true, title: const Text('Profile')),
       body: SafeArea(
         child: isAuthenticated
-            ? const ProfileScreenForLoggedIn()
-            : ProfileScreenForNotLoggedIn(theme: theme),
+            ? const AuthenticatedProfileView()
+            : GuestProfileView(theme: theme),
       ),
     );
   }
 }
 
 // Guest profile offers navigation to sign-in and registration.
-class ProfileScreenForNotLoggedIn extends StatelessWidget {
-  const ProfileScreenForNotLoggedIn({super.key, required this.theme});
+class GuestProfileView extends StatelessWidget {
+  const GuestProfileView({super.key, required this.theme});
 
   final ThemeData theme;
 
@@ -89,8 +89,8 @@ class ProfileScreenForNotLoggedIn extends StatelessWidget {
 }
 
 // Account details reflect the shared authenticated user state.
-class ProfileScreenForLoggedIn extends StatelessWidget {
-  const ProfileScreenForLoggedIn({super.key});
+class AuthenticatedProfileView extends StatelessWidget {
+  const AuthenticatedProfileView({super.key});
 
   @override
   Widget build(BuildContext context) {

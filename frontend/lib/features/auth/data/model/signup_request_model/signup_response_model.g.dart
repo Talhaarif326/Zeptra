@@ -11,7 +11,7 @@ _SignupResponseModel _$SignupResponseModelFromJson(Map<String, dynamic> json) =>
       status: json['status'] as String,
       statusCode: (json['statusCode'] as num).toInt(),
       message: json['message'] as String,
-      data: Data.fromJson(json['data'] as Map<String, dynamic>),
+      data: SignupDataModel.fromJson(json['data'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$SignupResponseModelToJson(
@@ -23,20 +23,20 @@ Map<String, dynamic> _$SignupResponseModelToJson(
   'data': instance.data,
 };
 
-_Data _$DataFromJson(Map<String, dynamic> json) => _Data(
-  token: json['token'] as String,
-  user: User.fromJson(json['user'] as Map<String, dynamic>),
-);
+_SignupDataModel _$SignupDataModelFromJson(Map<String, dynamic> json) =>
+    _SignupDataModel(
+      token: json['token'] as String,
+      user: SignupUserModel.fromJson(json['user'] as Map<String, dynamic>),
+    );
 
-Map<String, dynamic> _$DataToJson(_Data instance) => <String, dynamic>{
-  'token': instance.token,
-  'user': instance.user,
-};
+Map<String, dynamic> _$SignupDataModelToJson(_SignupDataModel instance) =>
+    <String, dynamic>{'token': instance.token, 'user': instance.user};
 
-_User _$UserFromJson(Map<String, dynamic> json) =>
-    _User(name: json['name'] as String, email: json['email'] as String);
+_SignupUserModel _$SignupUserModelFromJson(Map<String, dynamic> json) =>
+    _SignupUserModel(
+      name: json['name'] as String,
+      email: json['email'] as String,
+    );
 
-Map<String, dynamic> _$UserToJson(_User instance) => <String, dynamic>{
-  'name': instance.name,
-  'email': instance.email,
-};
+Map<String, dynamic> _$SignupUserModelToJson(_SignupUserModel instance) =>
+    <String, dynamic>{'name': instance.name, 'email': instance.email};

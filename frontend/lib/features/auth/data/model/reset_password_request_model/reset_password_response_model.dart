@@ -7,7 +7,7 @@ part 'reset_password_response_model.g.dart';
 sealed class ResetPasswordResponseModel with _$ResetPasswordResponseModel {
   const factory ResetPasswordResponseModel({
     required String token,
-    required User user,
+    required ResetPasswordUserModel user,
   }) = _ResetPasswordResponseModel;
 
   factory ResetPasswordResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -15,8 +15,12 @@ sealed class ResetPasswordResponseModel with _$ResetPasswordResponseModel {
 }
 
 @freezed
-sealed class User with _$User {
-  factory User({required String name, required String email}) = _User;
+sealed class ResetPasswordUserModel with _$ResetPasswordUserModel {
+  factory ResetPasswordUserModel({
+    required String name,
+    required String email,
+  }) = _ResetPasswordUserModel;
 
-  factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+  factory ResetPasswordUserModel.fromJson(Map<String, dynamic> json) =>
+      _$ResetPasswordUserModelFromJson(json);
 }

@@ -1,7 +1,7 @@
 import 'package:frontend/core/network/api_result.dart';
 import 'package:frontend/core/network/api_safe_call.dart';
-import 'package:frontend/core/storage/token_storage_sevice.dart';
-import 'package:frontend/features/auth/data/datasource/auth_api_services.dart';
+import 'package:frontend/core/storage/token_storage_service.dart';
+import 'package:frontend/features/auth/data/datasource/auth_api_service.dart';
 import 'package:frontend/features/auth/data/mapper/login_mapper.dart';
 import 'package:frontend/features/auth/data/mapper/reset_password_mapper.dart';
 import 'package:frontend/features/auth/data/mapper/signup_mapper.dart';
@@ -13,15 +13,15 @@ import 'package:frontend/features/auth/domain/entity/login_entity.dart';
 import 'package:frontend/features/auth/domain/entity/reset_password_entity.dart';
 import 'package:frontend/features/auth/domain/entity/signup_entity.dart';
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
-import 'package:frontend/features/auth/domain/usercases/auth_request_model.dart';
+import 'package:frontend/features/auth/domain/params/auth_params.dart';
 
 // Translate domain inputs into API requests and persist tokens before reporting success.
 class AuthRepositoryImpl extends AuthRepository {
-  final AuthApiServices apiServices;
+  final AuthApiService apiService;
   final TokenStorageService _tokenStorageService;
 
   AuthRepositoryImpl({
-    required this.apiServices,
+    required this.apiService,
     required this._tokenStorageService,
   });
 
@@ -34,7 +34,7 @@ class AuthRepositoryImpl extends AuthRepository {
       confirmPassword: params.confirmPassword,
     );
     return apiSafeCall(() async {
-      final response = await apiServices.signup(requestModel);
+      final response = await apiService.signup(requestModel);
       if (response.data.token.isNotEmpty) {
         final tokenResult = await _tokenStorageService.writeAccessToken(
           response.data.token,
@@ -56,7 +56,7 @@ class AuthRepositoryImpl extends AuthRepository {
     );
 
     return apiSafeCall(() async {
-      final response = await apiServices.login(requestModel);
+      final response = await apiService.login(requestModel);
       if (response.data.token.isNotEmpty) {
         final tokenResult = await _tokenStorageService.writeAccessToken(
           response.data.token,
@@ -74,7 +74,7 @@ class AuthRepositoryImpl extends AuthRepository {
   Future<ApiResult<String>> forgotPassword(String email) {
     final requestModel = ForgotPasswordRequestModel(email: email);
     return apiSafeCall(() async {
-      final response = await apiServices.forgotPassword(requestModel);
+      final response = await apiService.forgotPassword(requestModel);
       if (response.status == 'success' || response.statusCode == 200) {
         return response.message;
       }
@@ -92,7 +92,7 @@ class AuthRepositoryImpl extends AuthRepository {
         password: params.password,
         confirmPassword: params.confirmPassword,
       );
-      final response = await apiServices.resetPassword(token, requestModel);
+      final response = await apiService.resetPassword(token, requestModel);
 
       if (response.data?.token != null && response.data!.token.isNotEmpty) {
         final tokenResult = await _tokenStorageService.writeAccessToken(

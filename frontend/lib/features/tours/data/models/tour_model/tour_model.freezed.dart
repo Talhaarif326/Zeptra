@@ -18,7 +18,7 @@ mixin _$TourModel {
 // Map the backend document key to the Dart-facing id property.
 @JsonKey(name: '_id') String get id; String get name;// Optional backend fields remain null when absent from a response.
  int? get duration; int? get maxGroupSize; String get difficulty; double? get ratingsAverage; int? get ratingsQuantity; double get price; String get summary; String? get description; String get imageCover; List<String>? get images; List<DateTime>? get startDates;// The backend currently populates each guide as a JSON object.
- List<Map<String, dynamic>>? get guides; StartLocation? get startLocation; List<TourLocation>? get locations;
+ List<Map<String, dynamic>>? get guides; StartLocationModel? get startLocation; List<TourLocation>? get locations;
 /// Create a copy of TourModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -51,11 +51,11 @@ abstract mixin class $TourModelCopyWith<$Res>  {
   factory $TourModelCopyWith(TourModel value, $Res Function(TourModel) _then) = _$TourModelCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(name: '_id') String id, String name, int? duration, int? maxGroupSize, String difficulty, double? ratingsAverage, int? ratingsQuantity, double price, String summary, String? description, String imageCover, List<String>? images, List<DateTime>? startDates, List<Map<String, dynamic>>? guides, StartLocation? startLocation, List<TourLocation>? locations
+@JsonKey(name: '_id') String id, String name, int? duration, int? maxGroupSize, String difficulty, double? ratingsAverage, int? ratingsQuantity, double price, String summary, String? description, String imageCover, List<String>? images, List<DateTime>? startDates, List<Map<String, dynamic>>? guides, StartLocationModel? startLocation, List<TourLocation>? locations
 });
 
 
-$StartLocationCopyWith<$Res>? get startLocation;
+$StartLocationModelCopyWith<$Res>? get startLocation;
 
 }
 /// @nodoc
@@ -85,7 +85,7 @@ as String,images: freezed == images ? _self.images : images // ignore: cast_null
 as List<String>?,startDates: freezed == startDates ? _self.startDates : startDates // ignore: cast_nullable_to_non_nullable
 as List<DateTime>?,guides: freezed == guides ? _self.guides : guides // ignore: cast_nullable_to_non_nullable
 as List<Map<String, dynamic>>?,startLocation: freezed == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
-as StartLocation?,locations: freezed == locations ? _self.locations : locations // ignore: cast_nullable_to_non_nullable
+as StartLocationModel?,locations: freezed == locations ? _self.locations : locations // ignore: cast_nullable_to_non_nullable
 as List<TourLocation>?,
   ));
 }
@@ -93,12 +93,12 @@ as List<TourLocation>?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$StartLocationCopyWith<$Res>? get startLocation {
+$StartLocationModelCopyWith<$Res>? get startLocation {
     if (_self.startLocation == null) {
     return null;
   }
 
-  return $StartLocationCopyWith<$Res>(_self.startLocation!, (value) {
+  return $StartLocationModelCopyWith<$Res>(_self.startLocation!, (value) {
     return _then(_self.copyWith(startLocation: value));
   });
 }
@@ -183,7 +183,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int? duration,  int? maxGroupSize,  String difficulty,  double? ratingsAverage,  int? ratingsQuantity,  double price,  String summary,  String? description,  String imageCover,  List<String>? images,  List<DateTime>? startDates,  List<Map<String, dynamic>>? guides,  StartLocation? startLocation,  List<TourLocation>? locations)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int? duration,  int? maxGroupSize,  String difficulty,  double? ratingsAverage,  int? ratingsQuantity,  double price,  String summary,  String? description,  String imageCover,  List<String>? images,  List<DateTime>? startDates,  List<Map<String, dynamic>>? guides,  StartLocationModel? startLocation,  List<TourLocation>? locations)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TourModel() when $default != null:
 return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
@@ -204,7 +204,7 @@ return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.diff
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int? duration,  int? maxGroupSize,  String difficulty,  double? ratingsAverage,  int? ratingsQuantity,  double price,  String summary,  String? description,  String imageCover,  List<String>? images,  List<DateTime>? startDates,  List<Map<String, dynamic>>? guides,  StartLocation? startLocation,  List<TourLocation>? locations)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(name: '_id')  String id,  String name,  int? duration,  int? maxGroupSize,  String difficulty,  double? ratingsAverage,  int? ratingsQuantity,  double price,  String summary,  String? description,  String imageCover,  List<String>? images,  List<DateTime>? startDates,  List<Map<String, dynamic>>? guides,  StartLocationModel? startLocation,  List<TourLocation>? locations)  $default,) {final _that = this;
 switch (_that) {
 case _TourModel():
 return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
@@ -224,7 +224,7 @@ return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.diff
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String id,  String name,  int? duration,  int? maxGroupSize,  String difficulty,  double? ratingsAverage,  int? ratingsQuantity,  double price,  String summary,  String? description,  String imageCover,  List<String>? images,  List<DateTime>? startDates,  List<Map<String, dynamic>>? guides,  StartLocation? startLocation,  List<TourLocation>? locations)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(name: '_id')  String id,  String name,  int? duration,  int? maxGroupSize,  String difficulty,  double? ratingsAverage,  int? ratingsQuantity,  double price,  String summary,  String? description,  String imageCover,  List<String>? images,  List<DateTime>? startDates,  List<Map<String, dynamic>>? guides,  StartLocationModel? startLocation,  List<TourLocation>? locations)?  $default,) {final _that = this;
 switch (_that) {
 case _TourModel() when $default != null:
 return $default(_that.id,_that.name,_that.duration,_that.maxGroupSize,_that.difficulty,_that.ratingsAverage,_that.ratingsQuantity,_that.price,_that.summary,_that.description,_that.imageCover,_that.images,_that.startDates,_that.guides,_that.startLocation,_that.locations);case _:
@@ -284,7 +284,7 @@ class _TourModel implements TourModel {
   return EqualUnmodifiableListView(value);
 }
 
-@override final  StartLocation? startLocation;
+@override final  StartLocationModel? startLocation;
  final  List<TourLocation>? _locations;
 @override List<TourLocation>? get locations {
   final value = _locations;
@@ -328,11 +328,11 @@ abstract mixin class _$TourModelCopyWith<$Res> implements $TourModelCopyWith<$Re
   factory _$TourModelCopyWith(_TourModel value, $Res Function(_TourModel) _then) = __$TourModelCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(name: '_id') String id, String name, int? duration, int? maxGroupSize, String difficulty, double? ratingsAverage, int? ratingsQuantity, double price, String summary, String? description, String imageCover, List<String>? images, List<DateTime>? startDates, List<Map<String, dynamic>>? guides, StartLocation? startLocation, List<TourLocation>? locations
+@JsonKey(name: '_id') String id, String name, int? duration, int? maxGroupSize, String difficulty, double? ratingsAverage, int? ratingsQuantity, double price, String summary, String? description, String imageCover, List<String>? images, List<DateTime>? startDates, List<Map<String, dynamic>>? guides, StartLocationModel? startLocation, List<TourLocation>? locations
 });
 
 
-@override $StartLocationCopyWith<$Res>? get startLocation;
+@override $StartLocationModelCopyWith<$Res>? get startLocation;
 
 }
 /// @nodoc
@@ -362,7 +362,7 @@ as String,images: freezed == images ? _self._images : images // ignore: cast_nul
 as List<String>?,startDates: freezed == startDates ? _self._startDates : startDates // ignore: cast_nullable_to_non_nullable
 as List<DateTime>?,guides: freezed == guides ? _self._guides : guides // ignore: cast_nullable_to_non_nullable
 as List<Map<String, dynamic>>?,startLocation: freezed == startLocation ? _self.startLocation : startLocation // ignore: cast_nullable_to_non_nullable
-as StartLocation?,locations: freezed == locations ? _self._locations : locations // ignore: cast_nullable_to_non_nullable
+as StartLocationModel?,locations: freezed == locations ? _self._locations : locations // ignore: cast_nullable_to_non_nullable
 as List<TourLocation>?,
   ));
 }
@@ -371,12 +371,12 @@ as List<TourLocation>?,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$StartLocationCopyWith<$Res>? get startLocation {
+$StartLocationModelCopyWith<$Res>? get startLocation {
     if (_self.startLocation == null) {
     return null;
   }
 
-  return $StartLocationCopyWith<$Res>(_self.startLocation!, (value) {
+  return $StartLocationModelCopyWith<$Res>(_self.startLocation!, (value) {
     return _then(_self.copyWith(startLocation: value));
   });
 }
@@ -384,22 +384,22 @@ $StartLocationCopyWith<$Res>? get startLocation {
 
 
 /// @nodoc
-mixin _$StartLocation {
+mixin _$StartLocationModel {
 
  String? get description; String? get type; List<double>? get coordinates; String? get address;
-/// Create a copy of StartLocation
+/// Create a copy of StartLocationModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$StartLocationCopyWith<StartLocation> get copyWith => _$StartLocationCopyWithImpl<StartLocation>(this as StartLocation, _$identity);
+$StartLocationModelCopyWith<StartLocationModel> get copyWith => _$StartLocationModelCopyWithImpl<StartLocationModel>(this as StartLocationModel, _$identity);
 
-  /// Serializes this StartLocation to a JSON map.
+  /// Serializes this StartLocationModel to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is StartLocation&&(identical(other.description, description) || other.description == description)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.coordinates, coordinates)&&(identical(other.address, address) || other.address == address));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StartLocationModel&&(identical(other.description, description) || other.description == description)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other.coordinates, coordinates)&&(identical(other.address, address) || other.address == address));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -408,15 +408,15 @@ int get hashCode => Object.hash(runtimeType,description,type,const DeepCollectio
 
 @override
 String toString() {
-  return 'StartLocation(description: $description, type: $type, coordinates: $coordinates, address: $address)';
+  return 'StartLocationModel(description: $description, type: $type, coordinates: $coordinates, address: $address)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $StartLocationCopyWith<$Res>  {
-  factory $StartLocationCopyWith(StartLocation value, $Res Function(StartLocation) _then) = _$StartLocationCopyWithImpl;
+abstract mixin class $StartLocationModelCopyWith<$Res>  {
+  factory $StartLocationModelCopyWith(StartLocationModel value, $Res Function(StartLocationModel) _then) = _$StartLocationModelCopyWithImpl;
 @useResult
 $Res call({
  String? description, String? type, List<double>? coordinates, String? address
@@ -427,14 +427,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$StartLocationCopyWithImpl<$Res>
-    implements $StartLocationCopyWith<$Res> {
-  _$StartLocationCopyWithImpl(this._self, this._then);
+class _$StartLocationModelCopyWithImpl<$Res>
+    implements $StartLocationModelCopyWith<$Res> {
+  _$StartLocationModelCopyWithImpl(this._self, this._then);
 
-  final StartLocation _self;
-  final $Res Function(StartLocation) _then;
+  final StartLocationModel _self;
+  final $Res Function(StartLocationModel) _then;
 
-/// Create a copy of StartLocation
+/// Create a copy of StartLocationModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? description = freezed,Object? type = freezed,Object? coordinates = freezed,Object? address = freezed,}) {
   return _then(_self.copyWith(
@@ -449,8 +449,8 @@ as String?,
 }
 
 
-/// Adds pattern-matching-related methods to [StartLocation].
-extension StartLocationPatterns on StartLocation {
+/// Adds pattern-matching-related methods to [StartLocationModel].
+extension StartLocationModelPatterns on StartLocationModel {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -463,10 +463,10 @@ extension StartLocationPatterns on StartLocation {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _StartLocation value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _StartLocationModel value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _StartLocation() when $default != null:
+case _StartLocationModel() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -485,10 +485,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _StartLocation value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _StartLocationModel value)  $default,){
 final _that = this;
 switch (_that) {
-case _StartLocation():
+case _StartLocationModel():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -506,10 +506,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _StartLocation value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _StartLocationModel value)?  $default,){
 final _that = this;
 switch (_that) {
-case _StartLocation() when $default != null:
+case _StartLocationModel() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -529,7 +529,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String? description,  String? type,  List<double>? coordinates,  String? address)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _StartLocation() when $default != null:
+case _StartLocationModel() when $default != null:
 return $default(_that.description,_that.type,_that.coordinates,_that.address);case _:
   return orElse();
 
@@ -550,7 +550,7 @@ return $default(_that.description,_that.type,_that.coordinates,_that.address);ca
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String? description,  String? type,  List<double>? coordinates,  String? address)  $default,) {final _that = this;
 switch (_that) {
-case _StartLocation():
+case _StartLocationModel():
 return $default(_that.description,_that.type,_that.coordinates,_that.address);case _:
   throw StateError('Unexpected subclass');
 
@@ -570,7 +570,7 @@ return $default(_that.description,_that.type,_that.coordinates,_that.address);ca
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String? description,  String? type,  List<double>? coordinates,  String? address)?  $default,) {final _that = this;
 switch (_that) {
-case _StartLocation() when $default != null:
+case _StartLocationModel() when $default != null:
 return $default(_that.description,_that.type,_that.coordinates,_that.address);case _:
   return null;
 
@@ -582,9 +582,9 @@ return $default(_that.description,_that.type,_that.coordinates,_that.address);ca
 /// @nodoc
 @JsonSerializable()
 
-class _StartLocation implements StartLocation {
-  const _StartLocation({this.description, this.type, final  List<double>? coordinates, this.address}): _coordinates = coordinates;
-  factory _StartLocation.fromJson(Map<String, dynamic> json) => _$StartLocationFromJson(json);
+class _StartLocationModel implements StartLocationModel {
+  const _StartLocationModel({this.description, this.type, final  List<double>? coordinates, this.address}): _coordinates = coordinates;
+  factory _StartLocationModel.fromJson(Map<String, dynamic> json) => _$StartLocationModelFromJson(json);
 
 @override final  String? description;
 @override final  String? type;
@@ -599,20 +599,20 @@ class _StartLocation implements StartLocation {
 
 @override final  String? address;
 
-/// Create a copy of StartLocation
+/// Create a copy of StartLocationModel
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$StartLocationCopyWith<_StartLocation> get copyWith => __$StartLocationCopyWithImpl<_StartLocation>(this, _$identity);
+_$StartLocationModelCopyWith<_StartLocationModel> get copyWith => __$StartLocationModelCopyWithImpl<_StartLocationModel>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$StartLocationToJson(this, );
+  return _$StartLocationModelToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartLocation&&(identical(other.description, description) || other.description == description)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other._coordinates, _coordinates)&&(identical(other.address, address) || other.address == address));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StartLocationModel&&(identical(other.description, description) || other.description == description)&&(identical(other.type, type) || other.type == type)&&const DeepCollectionEquality().equals(other._coordinates, _coordinates)&&(identical(other.address, address) || other.address == address));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -621,15 +621,15 @@ int get hashCode => Object.hash(runtimeType,description,type,const DeepCollectio
 
 @override
 String toString() {
-  return 'StartLocation(description: $description, type: $type, coordinates: $coordinates, address: $address)';
+  return 'StartLocationModel(description: $description, type: $type, coordinates: $coordinates, address: $address)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$StartLocationCopyWith<$Res> implements $StartLocationCopyWith<$Res> {
-  factory _$StartLocationCopyWith(_StartLocation value, $Res Function(_StartLocation) _then) = __$StartLocationCopyWithImpl;
+abstract mixin class _$StartLocationModelCopyWith<$Res> implements $StartLocationModelCopyWith<$Res> {
+  factory _$StartLocationModelCopyWith(_StartLocationModel value, $Res Function(_StartLocationModel) _then) = __$StartLocationModelCopyWithImpl;
 @override @useResult
 $Res call({
  String? description, String? type, List<double>? coordinates, String? address
@@ -640,17 +640,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$StartLocationCopyWithImpl<$Res>
-    implements _$StartLocationCopyWith<$Res> {
-  __$StartLocationCopyWithImpl(this._self, this._then);
+class __$StartLocationModelCopyWithImpl<$Res>
+    implements _$StartLocationModelCopyWith<$Res> {
+  __$StartLocationModelCopyWithImpl(this._self, this._then);
 
-  final _StartLocation _self;
-  final $Res Function(_StartLocation) _then;
+  final _StartLocationModel _self;
+  final $Res Function(_StartLocationModel) _then;
 
-/// Create a copy of StartLocation
+/// Create a copy of StartLocationModel
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? description = freezed,Object? type = freezed,Object? coordinates = freezed,Object? address = freezed,}) {
-  return _then(_StartLocation(
+  return _then(_StartLocationModel(
 description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
 as String?,type: freezed == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as String?,coordinates: freezed == coordinates ? _self._coordinates : coordinates // ignore: cast_nullable_to_non_nullable

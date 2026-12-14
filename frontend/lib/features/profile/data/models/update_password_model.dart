@@ -7,7 +7,7 @@ part 'update_password_model.g.dart';
 sealed class UpdatePasswordModel with _$UpdatePasswordModel {
   const factory UpdatePasswordModel({
     required String token,
-    required User user,
+    required UpdatePasswordUserModel user,
   }) = _UpdatePasswordModel;
 
   factory UpdatePasswordModel.fromJson(Map<String, dynamic> json) =>
@@ -15,8 +15,12 @@ sealed class UpdatePasswordModel with _$UpdatePasswordModel {
 }
 
 @freezed
-sealed class User with _$User {
-  const factory User({required String name, required String email}) = _User;
+sealed class UpdatePasswordUserModel with _$UpdatePasswordUserModel {
+  const factory UpdatePasswordUserModel({
+    required String name,
+    required String email,
+  }) = _UpdatePasswordUserModel;
 
-  factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+  factory UpdatePasswordUserModel.fromJson(Map<String, dynamic> json) =>
+      _$UpdatePasswordUserModelFromJson(json);
 }

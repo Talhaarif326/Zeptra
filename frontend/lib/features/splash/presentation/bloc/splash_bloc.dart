@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:frontend/core/network/api_result.dart';
-import 'package:frontend/core/storage/token_storage_sevice.dart';
+import 'package:frontend/core/storage/token_storage_service.dart';
 import 'package:frontend/features/splash/domain/repository/get_me_repository.dart';
 
 part 'splash_event.dart';

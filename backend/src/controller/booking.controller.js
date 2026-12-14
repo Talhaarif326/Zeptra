@@ -34,7 +34,7 @@ const createPaymentIntent = catchAsync(async (req, res) => {
   });
   // PaymentSheet uses the client secret; confirmation uses the intent ID.
   res.status(200).json(
-    new ApiResponse('success', 200, 'Checkout session created', {
+    new ApiResponse('success', 200, 'Payment intent created', {
       clientSecret: stripePaymentIntentId.client_secret,
       paymentIntentId: stripePaymentIntentId.id,
       price: tour.price,
@@ -83,10 +83,9 @@ const confirmPayment = catchAsync(async (req, res) => {
   }
 
   // Look for an existing booking before attempting another insert.
-  // The controller uses paymentIntentId; the schema currently names it stripePaymentIntentId.
-  const exisitingBooking = await BookingModel.findOne({ paymentIntentId });
+  const existingBooking = await BookingModel.findOne({ paymentIntentId });
 
-  if (exisitingBooking) {
+  if (existingBooking) {
     return res
       .status(400)
       .json(
@@ -94,7 +93,7 @@ const confirmPayment = catchAsync(async (req, res) => {
           'success',
           200,
           'Booking already exists for this payment',
-          exisitingBooking,
+          existingBooking,
         ),
       );
   }
@@ -112,4 +111,33 @@ const confirmPayment = catchAsync(async (req, res) => {
     );
 });
 
-export default { createPaymentIntent, confirmPayment };
+// Use the authenticated account for ownership, even if the client supplies a user ID.
+const getMyBookings = catchAsync(async (req, res) => {
+  const userBookings = await BookingModel.find({
+    userId: req.user.id,
+  }).populate({
+    // Keep the tourId key but return the tour details the booking card needs.
+    path: 'tourId',
+    select: 'name startLocation imageCover createdAt',
+  });
+  if (userBookings.length === 0) {
+    return res
+      .status(404)
+      .json(
+        new ApiResponse('fail', 404, 'No bookings found for this user', null),
+      );
+  }
+
+  res
+    .status(200)
+    .json(
+      new ApiResponse(
+        'success',
+        200,
+        'Bookings fetched successfully',
+        userBookings,
+      ),
+    );
+});
+
+export default { createPaymentIntent, confirmPayment, getMyBookings };

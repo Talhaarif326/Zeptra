@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/apistatus/api_status.dart';
+import 'package:frontend/core/api_status/api_status.dart';
 import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/features/profile/domain/repository/profile_repository.dart';
 import 'package:frontend/features/profile/presentation/bloc/profile_bloc.dart';
@@ -63,7 +63,6 @@ class UpdateProfileScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
                   FilledButton(
-                    // UI placeholder until profile saving is requested.
                     onPressed: () {
                       context.read<ProfileBloc>().add(
                         const ProfileEvent.onUpdateProfile(),

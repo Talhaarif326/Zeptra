@@ -12,7 +12,7 @@ import tourRouter from './routes/tour.routes.js';
 import userRouter from './routes/user.routes.js';
 import reviewRouter from './routes/review.routes.js';
 import bookingRouter from './routes/booking.routes.js';
-import errrorHandler from './controller/error.controller.js';
+import errorHandler from './controller/error.controller.js';
 import AppError from './utils/appError.js';
 import ApiResponse from './utils/apiResponse.js';
 
@@ -68,7 +68,7 @@ app.use('/api', limiter);
 app.use('/api/v1/tours', tourRouter);
 app.use('/api/v1/users', userRouter);
 app.use('/api/v1/reviews', reviewRouter);
-// Mount the authenticated payment-intent and booking-confirmation endpoints.
+// Checkout and booking history share the same authenticated router.
 app.use('/api/v1/booking', bookingRouter);
 
 // Fallback and error middleware run after resource routes.
@@ -79,6 +79,6 @@ app.all('*anything', (req, res, next) => {
 });
 
 // Keep the error handler last so it can process errors from every route above.
-app.use(errrorHandler);
+app.use(errorHandler);
 
 export default app;

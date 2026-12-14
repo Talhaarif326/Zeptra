@@ -46,7 +46,7 @@ class ApiExceptionHandler {
     } else if (error is FormatException) {
       return UnknownApiException(message: 'Format Error', statusCode: 500);
     } else if (error is TypeError) {
-      return UnknownApiException(message: 'Type Error', statusCode: 500);
+      return UnknownApiException(message: error.toString(), statusCode: 500);
     }
 
     return UnknownApiException(message: error.toString(), statusCode: 500);

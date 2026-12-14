@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/theme/appsize.dart';
-import 'package:frontend/features/tours/presentation/bloc/create_new_tour_bloc/create_new_tour_bloc.dart';
+import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/features/tours/presentation/bloc/create_tour_bloc/create_tour_bloc.dart';
 import 'tour_form_field.dart';
 
 // Groups related inputs while the parent sheet owns form submission and bloc lifetime.
@@ -31,8 +31,8 @@ class TourLocationFields extends StatelessWidget {
             }
             return null;
           },
-          onChanged: (value) => sheetContext.read<CreateNewTourBloc>().add(
-            CreateNewTourEvent.locationLatitudeChanged(
+          onChanged: (value) => sheetContext.read<CreateTourBloc>().add(
+            CreateTourEvent.locationLatitudeChanged(
               double.tryParse(value.trim()),
             ),
           ),
@@ -53,8 +53,8 @@ class TourLocationFields extends StatelessWidget {
             }
             return null;
           },
-          onChanged: (value) => sheetContext.read<CreateNewTourBloc>().add(
-            CreateNewTourEvent.locationLongitudeChanged(
+          onChanged: (value) => sheetContext.read<CreateTourBloc>().add(
+            CreateTourEvent.locationLongitudeChanged(
               double.tryParse(value.trim()),
             ),
           ),
@@ -63,8 +63,8 @@ class TourLocationFields extends StatelessWidget {
         TourFormField(
           label: 'Location description',
 
-          onChanged: (value) => sheetContext.read<CreateNewTourBloc>().add(
-            CreateNewTourEvent.locationDescriptionChanged(value.trim()),
+          onChanged: (value) => sheetContext.read<CreateTourBloc>().add(
+            CreateTourEvent.locationDescriptionChanged(value.trim()),
           ),
         ),
         const SizedBox(height: AppSize.sizeDouble12),
@@ -81,8 +81,8 @@ class TourLocationFields extends StatelessWidget {
             if (parsed == null || parsed < 1) return 'Enter a valid day';
             return null;
           },
-          onChanged: (value) => sheetContext.read<CreateNewTourBloc>().add(
-            CreateNewTourEvent.locationDayChanged(int.tryParse(value.trim())),
+          onChanged: (value) => sheetContext.read<CreateTourBloc>().add(
+            CreateTourEvent.locationDayChanged(int.tryParse(value.trim())),
           ),
         ),
         const SizedBox(height: AppSize.sizeDouble24),

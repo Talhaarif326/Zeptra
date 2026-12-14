@@ -13,4 +13,7 @@ router
 router
   .route('/confirm-payment')
   .post(authController.protect, bookingController.confirmPayment);
+
+router.route('/').get(authController.protect, bookingController.getMyBookings);
+
 export default router;

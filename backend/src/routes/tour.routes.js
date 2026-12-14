@@ -40,7 +40,7 @@ router
   .get(tourController.getAllTours)
   .post(
     uploadMiddleware.uploadTourImages,
-    uploadMiddleware.setTourImagesFileName,
+    uploadMiddleware.prepareTourUploadData,
     tourController.createTour,
   );
 

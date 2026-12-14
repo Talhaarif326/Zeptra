@@ -156,7 +156,7 @@ frontend/
 ├── lib/
 │   ├── main.dart                     # Startup, theme, and route configuration
 │   ├── core/
-│   │   ├── apistatus/                # Shared request-state values
+│   │   ├── api_status/                # Shared request-state values
 │   │   ├── constants/                # Environment-backed configuration
 │   │   ├── di/                       # GetIt service locator
 │   │   ├── errors/                   # Typed exceptions and error conversion
@@ -183,7 +183,7 @@ frontend/
 │           ├── domain/               # Tour entities and repository contract
 │           └── presentation/         # Catalog, details, creation, and BLoCs
 ├── test/features/tours/data/repository/
-│   └── tour_repositoryimpl_test.dart
+│   └── tour_repository_impl_test.dart
 ├── android/
 ├── ios/
 ├── web/
@@ -324,7 +324,7 @@ The same repository and service path handles the initial load and subsequent sor
 
 ### Tour details
 
-Selecting a tour opens `TourFacts` with its domain entity. Tour data includes the name, price, difficulty, summary, cover image, and optional descriptive, rating, guide, date, and location information.
+Selecting a tour opens `TourDetailsScreen` with its domain entity. Tour data includes the name, price, difficulty, summary, cover image, and optional descriptive, rating, guide, date, and location information.
 
 ### Creation form
 
@@ -338,7 +338,7 @@ Selecting a tour opens `TourFacts` with its domain entity. Tour data includes th
 | Optional tour fields | Group size and additional image references |
 | Shared tour form field | Reusable input presentation and validation |
 
-Input changes update `CreateNewTourBloc`. On submission, the BLoC creates a `TourEntity`, including its location entities, and passes it to `TourRepository.createTour`.
+Input changes update `CreateTourBloc`. On submission, the BLoC creates a `TourEntity`, including its location entities, and passes it to `TourRepository.createTour`.
 
 The request mapper serializes the entity into the JSON body for `POST /tours`. Geographic points use GeoJSON coordinate order:
 
@@ -372,12 +372,12 @@ All paths below are relative to `BASE_URL`, which includes `/api/v1`.
 
 | Service | Method | Path | Request input |
 | --- | --- | --- | --- |
-| `AuthApiServices` | `POST` | `/users/signup` | Name, email, password, confirmation |
-| `AuthApiServices` | `POST` | `/users/login` | Email and password |
-| `AuthApiServices` | `POST` | `/users/forgot-password` | Email |
-| `AuthApiServices` | `PATCH` | `/users/reset-password/{token}` | OTP path value, password, confirmation |
-| `GetMeApiServices` | `GET` | `/users/me` | Stored bearer token |
-| `ProfileApiServices` | `PATCH` | `/users/update-current-user` | Name and email |
+| `AuthApiService` | `POST` | `/users/signup` | Name, email, password, confirmation |
+| `AuthApiService` | `POST` | `/users/login` | Email and password |
+| `AuthApiService` | `POST` | `/users/forgot-password` | Email |
+| `AuthApiService` | `PATCH` | `/users/reset-password/{token}` | OTP path value, password, confirmation |
+| `GetMeApiService` | `GET` | `/users/me` | Stored bearer token |
+| `ProfileApiService` | `PATCH` | `/users/update-current-user` | Name and email |
 | `TourApiService` | `GET` | `/tours` | Optional `sort` query value |
 | `TourApiService` | `POST` | `/tours` | Serialized tour entity |
 
@@ -439,7 +439,7 @@ This separation lets the API layer handle JSON fields while screens and BLoCs co
 | `ForgotPasswordBloc` | Recovery email and request status |
 | `ResetPasswordBloc` | OTP, new password, confirmation, and reset submission |
 | `ToursBloc` | Tour loading and sorting |
-| `CreateNewTourBloc` | Tour form state and creation |
+| `CreateTourBloc` | Tour form state and creation |
 | `ProfileBloc` | Profile form state and updates |
 
 `ApiResult<T>` represents success with typed data or failure with an application exception. `apiSafeCall` wraps asynchronous operations and converts exceptions through `ApiExceptionHandler`.
@@ -487,7 +487,7 @@ The tour repository tests use a fake `TourApiService` and verify:
 Run that file directly with:
 
 ```bash
-flutter test test/features/tours/data/repository/tour_repositoryimpl_test.dart
+flutter test test/features/tours/data/repository/tour_repository_impl_test.dart
 ```
 
 The fake service supplies response models and captures the creation request body, allowing repository behavior to be checked locally.

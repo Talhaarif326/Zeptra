@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/theme/app_colors.dart';
-import 'package:frontend/core/theme/appsize.dart';
+import 'package:frontend/core/theme/app_size.dart';
 
 // Centralize typography and Material component styles for a consistent interface.
 class AppTheme {

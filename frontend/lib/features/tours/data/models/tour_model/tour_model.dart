@@ -25,7 +25,7 @@ abstract class TourModel with _$TourModel {
     List<DateTime>? startDates,
     // The backend currently populates each guide as a JSON object.
     List<Map<String, dynamic>>? guides,
-    StartLocation? startLocation,
+    StartLocationModel? startLocation,
     List<TourLocation>? locations,
   }) = _TourModel;
 
@@ -35,16 +35,16 @@ abstract class TourModel with _$TourModel {
 
 @freezed
 // Starting point and address; GeoJSON coordinates use longitude, then latitude.
-abstract class StartLocation with _$StartLocation {
-  const factory StartLocation({
+abstract class StartLocationModel with _$StartLocationModel {
+  const factory StartLocationModel({
     String? description,
     String? type,
     List<double>? coordinates,
     String? address,
-  }) = _StartLocation;
+  }) = _StartLocationModel;
 
-  factory StartLocation.fromJson(Map<String, dynamic> json) =>
-      _$StartLocationFromJson(json);
+  factory StartLocationModel.fromJson(Map<String, dynamic> json) =>
+      _$StartLocationModelFromJson(json);
 }
 
 @freezed

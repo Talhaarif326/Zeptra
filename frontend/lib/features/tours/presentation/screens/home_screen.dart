@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/theme/appsize.dart';
+import 'package:frontend/core/constants/app_constants.dart';
+import 'package:frontend/core/theme/app_size.dart';
 import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 
@@ -9,9 +10,9 @@ import 'package:frontend/features/tours/presentation/widgets/create_tour_bottom_
 import 'package:frontend/features/tours/presentation/widgets/search_widget.dart';
 import 'package:frontend/features/tours/presentation/widgets/sort_by.dart';
 
-import 'package:frontend/features/tours/presentation/screens/tour_facts.dart';
+import 'package:frontend/features/tours/presentation/screens/tour_details_screen.dart';
 
-// Display the bundled tour catalog and open details for the selected tour.
+// Display the API catalog and pass the selected tour to its details screen.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({this.isAuthenticated, super.key});
   final bool? isAuthenticated;
@@ -69,16 +70,18 @@ class _HomeScreenState extends State<HomeScreen> {
                               context,
                             ).scale(AppSize.sizeDouble200),
                       ),
-                      // The demo grid currently expects nine tours in the bundled sample data.
                       itemCount: state.tours.length,
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           // Pass the already-loaded tour directly; the detail page makes no extra request.
                           onTap: () {
+                            print(
+                              'Tour ImageCover🔥${state.tours[index].imageCover}',
+                            );
                             Navigator.of(context).push(
                               MaterialPageRoute(
                                 builder: (context) =>
-                                    TourFacts(tour: state.tours[index]),
+                                    TourDetailsScreen(tour: state.tours[index]),
                               ),
                             );
                           },
@@ -86,8 +89,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Image.asset(
-                                  'assets/img/tours/${state.tours[index].imageCover}',
+                                Image.network(
+                                  '${AppConstant.baseUrl.replaceAll('api/v1', 'img/tours/')}${state.tours[index].imageCover}',
                                   height: AppSize.tourGalleryHeight,
                                   fit: BoxFit.cover,
                                   errorBuilder: (context, error, stackTrace) =>

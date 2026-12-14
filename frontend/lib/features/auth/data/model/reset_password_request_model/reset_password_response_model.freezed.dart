@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ResetPasswordResponseModel {
 
- String get token; User get user;
+ String get token; ResetPasswordUserModel get user;
 /// Create a copy of ResetPasswordResponseModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,11 +48,11 @@ abstract mixin class $ResetPasswordResponseModelCopyWith<$Res>  {
   factory $ResetPasswordResponseModelCopyWith(ResetPasswordResponseModel value, $Res Function(ResetPasswordResponseModel) _then) = _$ResetPasswordResponseModelCopyWithImpl;
 @useResult
 $Res call({
- String token, User user
+ String token, ResetPasswordUserModel user
 });
 
 
-$UserCopyWith<$Res> get user;
+$ResetPasswordUserModelCopyWith<$Res> get user;
 
 }
 /// @nodoc
@@ -69,16 +69,16 @@ class _$ResetPasswordResponseModelCopyWithImpl<$Res>
   return _then(_self.copyWith(
 token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User,
+as ResetPasswordUserModel,
   ));
 }
 /// Create a copy of ResetPasswordResponseModel
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$UserCopyWith<$Res> get user {
+$ResetPasswordUserModelCopyWith<$Res> get user {
   
-  return $UserCopyWith<$Res>(_self.user, (value) {
+  return $ResetPasswordUserModelCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
   });
 }
@@ -160,7 +160,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String token,  User user)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String token,  ResetPasswordUserModel user)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ResetPasswordResponseModel() when $default != null:
 return $default(_that.token,_that.user);case _:
@@ -181,7 +181,7 @@ return $default(_that.token,_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String token,  User user)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String token,  ResetPasswordUserModel user)  $default,) {final _that = this;
 switch (_that) {
 case _ResetPasswordResponseModel():
 return $default(_that.token,_that.user);}
@@ -198,7 +198,7 @@ return $default(_that.token,_that.user);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String token,  User user)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String token,  ResetPasswordUserModel user)?  $default,) {final _that = this;
 switch (_that) {
 case _ResetPasswordResponseModel() when $default != null:
 return $default(_that.token,_that.user);case _:
@@ -217,7 +217,7 @@ class _ResetPasswordResponseModel implements ResetPasswordResponseModel {
   factory _ResetPasswordResponseModel.fromJson(Map<String, dynamic> json) => _$ResetPasswordResponseModelFromJson(json);
 
 @override final  String token;
-@override final  User user;
+@override final  ResetPasswordUserModel user;
 
 /// Create a copy of ResetPasswordResponseModel
 /// with the given fields replaced by the non-null parameter values.
@@ -252,11 +252,11 @@ abstract mixin class _$ResetPasswordResponseModelCopyWith<$Res> implements $Rese
   factory _$ResetPasswordResponseModelCopyWith(_ResetPasswordResponseModel value, $Res Function(_ResetPasswordResponseModel) _then) = __$ResetPasswordResponseModelCopyWithImpl;
 @override @useResult
 $Res call({
- String token, User user
+ String token, ResetPasswordUserModel user
 });
 
 
-@override $UserCopyWith<$Res> get user;
+@override $ResetPasswordUserModelCopyWith<$Res> get user;
 
 }
 /// @nodoc
@@ -273,7 +273,7 @@ class __$ResetPasswordResponseModelCopyWithImpl<$Res>
   return _then(_ResetPasswordResponseModel(
 token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User,
+as ResetPasswordUserModel,
   ));
 }
 
@@ -281,9 +281,9 @@ as User,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$UserCopyWith<$Res> get user {
+$ResetPasswordUserModelCopyWith<$Res> get user {
   
-  return $UserCopyWith<$Res>(_self.user, (value) {
+  return $ResetPasswordUserModelCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
   });
 }
@@ -291,22 +291,22 @@ $UserCopyWith<$Res> get user {
 
 
 /// @nodoc
-mixin _$User {
+mixin _$ResetPasswordUserModel {
 
  String get name; String get email;
-/// Create a copy of User
+/// Create a copy of ResetPasswordUserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$UserCopyWith<User> get copyWith => _$UserCopyWithImpl<User>(this as User, _$identity);
+$ResetPasswordUserModelCopyWith<ResetPasswordUserModel> get copyWith => _$ResetPasswordUserModelCopyWithImpl<ResetPasswordUserModel>(this as ResetPasswordUserModel, _$identity);
 
-  /// Serializes this User to a JSON map.
+  /// Serializes this ResetPasswordUserModel to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is User&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ResetPasswordUserModel&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -315,15 +315,15 @@ int get hashCode => Object.hash(runtimeType,name,email);
 
 @override
 String toString() {
-  return 'User(name: $name, email: $email)';
+  return 'ResetPasswordUserModel(name: $name, email: $email)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $UserCopyWith<$Res>  {
-  factory $UserCopyWith(User value, $Res Function(User) _then) = _$UserCopyWithImpl;
+abstract mixin class $ResetPasswordUserModelCopyWith<$Res>  {
+  factory $ResetPasswordUserModelCopyWith(ResetPasswordUserModel value, $Res Function(ResetPasswordUserModel) _then) = _$ResetPasswordUserModelCopyWithImpl;
 @useResult
 $Res call({
  String name, String email
@@ -334,14 +334,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$UserCopyWithImpl<$Res>
-    implements $UserCopyWith<$Res> {
-  _$UserCopyWithImpl(this._self, this._then);
+class _$ResetPasswordUserModelCopyWithImpl<$Res>
+    implements $ResetPasswordUserModelCopyWith<$Res> {
+  _$ResetPasswordUserModelCopyWithImpl(this._self, this._then);
 
-  final User _self;
-  final $Res Function(User) _then;
+  final ResetPasswordUserModel _self;
+  final $Res Function(ResetPasswordUserModel) _then;
 
-/// Create a copy of User
+/// Create a copy of ResetPasswordUserModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? email = null,}) {
   return _then(_self.copyWith(
@@ -354,8 +354,8 @@ as String,
 }
 
 
-/// Adds pattern-matching-related methods to [User].
-extension UserPatterns on User {
+/// Adds pattern-matching-related methods to [ResetPasswordUserModel].
+extension ResetPasswordUserModelPatterns on ResetPasswordUserModel {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -368,10 +368,10 @@ extension UserPatterns on User {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _User value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _ResetPasswordUserModel value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _ResetPasswordUserModel() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -390,10 +390,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _User value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _ResetPasswordUserModel value)  $default,){
 final _that = this;
 switch (_that) {
-case _User():
+case _ResetPasswordUserModel():
 return $default(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -408,10 +408,10 @@ return $default(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _User value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _ResetPasswordUserModel value)?  $default,){
 final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _ResetPasswordUserModel() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -431,7 +431,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String email)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _ResetPasswordUserModel() when $default != null:
 return $default(_that.name,_that.email);case _:
   return orElse();
 
@@ -452,7 +452,7 @@ return $default(_that.name,_that.email);case _:
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String email)  $default,) {final _that = this;
 switch (_that) {
-case _User():
+case _ResetPasswordUserModel():
 return $default(_that.name,_that.email);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -469,7 +469,7 @@ return $default(_that.name,_that.email);}
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String email)?  $default,) {final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _ResetPasswordUserModel() when $default != null:
 return $default(_that.name,_that.email);case _:
   return null;
 
@@ -481,27 +481,27 @@ return $default(_that.name,_that.email);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _User implements User {
-   _User({required this.name, required this.email});
-  factory _User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+class _ResetPasswordUserModel implements ResetPasswordUserModel {
+   _ResetPasswordUserModel({required this.name, required this.email});
+  factory _ResetPasswordUserModel.fromJson(Map<String, dynamic> json) => _$ResetPasswordUserModelFromJson(json);
 
 @override final  String name;
 @override final  String email;
 
-/// Create a copy of User
+/// Create a copy of ResetPasswordUserModel
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$UserCopyWith<_User> get copyWith => __$UserCopyWithImpl<_User>(this, _$identity);
+_$ResetPasswordUserModelCopyWith<_ResetPasswordUserModel> get copyWith => __$ResetPasswordUserModelCopyWithImpl<_ResetPasswordUserModel>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$UserToJson(this, );
+  return _$ResetPasswordUserModelToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _User&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ResetPasswordUserModel&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -510,15 +510,15 @@ int get hashCode => Object.hash(runtimeType,name,email);
 
 @override
 String toString() {
-  return 'User(name: $name, email: $email)';
+  return 'ResetPasswordUserModel(name: $name, email: $email)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$UserCopyWith<$Res> implements $UserCopyWith<$Res> {
-  factory _$UserCopyWith(_User value, $Res Function(_User) _then) = __$UserCopyWithImpl;
+abstract mixin class _$ResetPasswordUserModelCopyWith<$Res> implements $ResetPasswordUserModelCopyWith<$Res> {
+  factory _$ResetPasswordUserModelCopyWith(_ResetPasswordUserModel value, $Res Function(_ResetPasswordUserModel) _then) = __$ResetPasswordUserModelCopyWithImpl;
 @override @useResult
 $Res call({
  String name, String email
@@ -529,17 +529,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$UserCopyWithImpl<$Res>
-    implements _$UserCopyWith<$Res> {
-  __$UserCopyWithImpl(this._self, this._then);
+class __$ResetPasswordUserModelCopyWithImpl<$Res>
+    implements _$ResetPasswordUserModelCopyWith<$Res> {
+  __$ResetPasswordUserModelCopyWithImpl(this._self, this._then);
 
-  final _User _self;
-  final $Res Function(_User) _then;
+  final _ResetPasswordUserModel _self;
+  final $Res Function(_ResetPasswordUserModel) _then;
 
-/// Create a copy of User
+/// Create a copy of ResetPasswordUserModel
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? email = null,}) {
-  return _then(_User(
+  return _then(_ResetPasswordUserModel(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,

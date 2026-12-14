@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/theme/appsize.dart';
-import 'package:frontend/core/utils/image_picker.dart';
+import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/core/utils/image_picker_util.dart';
 
-import 'package:frontend/features/tours/presentation/bloc/create_new_tour_bloc/create_new_tour_bloc.dart';
+import 'package:frontend/features/tours/presentation/bloc/create_tour_bloc/create_tour_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
 import 'tour_form_field.dart';
@@ -21,7 +21,7 @@ class _OptionalTourFieldsState extends State<OptionalTourFields> {
 
   @override
   void initState() {
-    final exsitingImage = context.read<CreateNewTourBloc>().state.images;
+    final exsitingImage = context.read<CreateTourBloc>().state.images;
     imageController.text = exsitingImage.isNotEmpty ? exsitingImage.first : '';
     super.initState();
   }
@@ -49,15 +49,13 @@ class _OptionalTourFieldsState extends State<OptionalTourFields> {
             return null;
           },
           onChanged: (value) {
-            sheetContext.read<CreateNewTourBloc>().add(
-              CreateNewTourEvent.maxGroupSizeChanged(
-                int.tryParse(value.trim()),
-              ),
+            sheetContext.read<CreateTourBloc>().add(
+              CreateTourEvent.maxGroupSizeChanged(int.tryParse(value.trim())),
             );
           },
         ),
         const SizedBox(height: AppSize.sizeDouble16),
-        BlocListener<CreateNewTourBloc, CreateNewTourState>(
+        BlocListener<CreateTourBloc, CreateTourState>(
           listenWhen: (previous, current) => previous.images != current.images,
           listener: (context, state) {
             final newValue = state.images.isNotEmpty ? state.images.first : '';
@@ -80,8 +78,8 @@ class _OptionalTourFieldsState extends State<OptionalTourFields> {
                       final images = image.isEmpty
                           ? <String>[]
                           : <String>[image];
-                      sheetContext.read<CreateNewTourBloc>().add(
-                        CreateNewTourEvent.imagesChanged(images),
+                      sheetContext.read<CreateTourBloc>().add(
+                        CreateTourEvent.imagesChanged(images),
                       );
                     },
                   ),
@@ -91,12 +89,13 @@ class _OptionalTourFieldsState extends State<OptionalTourFields> {
                   icon: const Icon(Icons.camera_alt_rounded),
                   onPressed: () async {
                     final image = await ImagePickerUtil.pickImage(
-                      ImageSource.camera,
+                      ImageSource.gallery,
                     );
 
                     if (sheetContext.mounted && image != null) {
-                      sheetContext.read<CreateNewTourBloc>().add(
-                        CreateNewTourEvent.imagesChanged([image.path]),
+                      sheetContext.read<CreateTourBloc>().add(
+                        // The picker returns one photo, but the upload accepts a list of paths.
+                        CreateTourEvent.imagesChanged([image.path]),
                       );
                     }
                   },

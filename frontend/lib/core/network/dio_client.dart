@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 import 'package:frontend/core/constants/app_constants.dart';
 import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/network/api_result.dart';
-import 'package:frontend/core/storage/token_storage_sevice.dart';
+import 'package:frontend/core/storage/token_storage_service.dart';
 
 // Configure the shared HTTP client used by generated Retrofit services.
 class DioClient {

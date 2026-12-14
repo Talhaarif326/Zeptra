@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LoginResponseModel {
 
- Data get data; String get message;
+ LoginDataModel get data; String get message;
 /// Create a copy of LoginResponseModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,11 +48,11 @@ abstract mixin class $LoginResponseModelCopyWith<$Res>  {
   factory $LoginResponseModelCopyWith(LoginResponseModel value, $Res Function(LoginResponseModel) _then) = _$LoginResponseModelCopyWithImpl;
 @useResult
 $Res call({
- Data data, String message
+ LoginDataModel data, String message
 });
 
 
-$DataCopyWith<$Res> get data;
+$LoginDataModelCopyWith<$Res> get data;
 
 }
 /// @nodoc
@@ -68,7 +68,7 @@ class _$LoginResponseModelCopyWithImpl<$Res>
 @pragma('vm:prefer-inline') @override $Res call({Object? data = null,Object? message = null,}) {
   return _then(_self.copyWith(
 data: null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as Data,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as LoginDataModel,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -76,9 +76,9 @@ as String,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$DataCopyWith<$Res> get data {
+$LoginDataModelCopyWith<$Res> get data {
   
-  return $DataCopyWith<$Res>(_self.data, (value) {
+  return $LoginDataModelCopyWith<$Res>(_self.data, (value) {
     return _then(_self.copyWith(data: value));
   });
 }
@@ -160,7 +160,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Data data,  String message)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LoginDataModel data,  String message)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LoginResponseModel() when $default != null:
 return $default(_that.data,_that.message);case _:
@@ -181,7 +181,7 @@ return $default(_that.data,_that.message);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Data data,  String message)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LoginDataModel data,  String message)  $default,) {final _that = this;
 switch (_that) {
 case _LoginResponseModel():
 return $default(_that.data,_that.message);}
@@ -198,7 +198,7 @@ return $default(_that.data,_that.message);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Data data,  String message)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LoginDataModel data,  String message)?  $default,) {final _that = this;
 switch (_that) {
 case _LoginResponseModel() when $default != null:
 return $default(_that.data,_that.message);case _:
@@ -216,7 +216,7 @@ class _LoginResponseModel implements LoginResponseModel {
    _LoginResponseModel({required this.data, required this.message});
   factory _LoginResponseModel.fromJson(Map<String, dynamic> json) => _$LoginResponseModelFromJson(json);
 
-@override final  Data data;
+@override final  LoginDataModel data;
 @override final  String message;
 
 /// Create a copy of LoginResponseModel
@@ -252,11 +252,11 @@ abstract mixin class _$LoginResponseModelCopyWith<$Res> implements $LoginRespons
   factory _$LoginResponseModelCopyWith(_LoginResponseModel value, $Res Function(_LoginResponseModel) _then) = __$LoginResponseModelCopyWithImpl;
 @override @useResult
 $Res call({
- Data data, String message
+ LoginDataModel data, String message
 });
 
 
-@override $DataCopyWith<$Res> get data;
+@override $LoginDataModelCopyWith<$Res> get data;
 
 }
 /// @nodoc
@@ -272,7 +272,7 @@ class __$LoginResponseModelCopyWithImpl<$Res>
 @override @pragma('vm:prefer-inline') $Res call({Object? data = null,Object? message = null,}) {
   return _then(_LoginResponseModel(
 data: null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as Data,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
+as LoginDataModel,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,
   ));
 }
@@ -281,9 +281,9 @@ as String,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$DataCopyWith<$Res> get data {
+$LoginDataModelCopyWith<$Res> get data {
   
-  return $DataCopyWith<$Res>(_self.data, (value) {
+  return $LoginDataModelCopyWith<$Res>(_self.data, (value) {
     return _then(_self.copyWith(data: value));
   });
 }
@@ -291,22 +291,22 @@ $DataCopyWith<$Res> get data {
 
 
 /// @nodoc
-mixin _$Data {
+mixin _$LoginDataModel {
 
- String get token; User get user;
-/// Create a copy of Data
+ String get token; LoginUserModel get user;
+/// Create a copy of LoginDataModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$DataCopyWith<Data> get copyWith => _$DataCopyWithImpl<Data>(this as Data, _$identity);
+$LoginDataModelCopyWith<LoginDataModel> get copyWith => _$LoginDataModelCopyWithImpl<LoginDataModel>(this as LoginDataModel, _$identity);
 
-  /// Serializes this Data to a JSON map.
+  /// Serializes this LoginDataModel to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Data&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginDataModel&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -315,56 +315,56 @@ int get hashCode => Object.hash(runtimeType,token,user);
 
 @override
 String toString() {
-  return 'Data(token: $token, user: $user)';
+  return 'LoginDataModel(token: $token, user: $user)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $DataCopyWith<$Res>  {
-  factory $DataCopyWith(Data value, $Res Function(Data) _then) = _$DataCopyWithImpl;
+abstract mixin class $LoginDataModelCopyWith<$Res>  {
+  factory $LoginDataModelCopyWith(LoginDataModel value, $Res Function(LoginDataModel) _then) = _$LoginDataModelCopyWithImpl;
 @useResult
 $Res call({
- String token, User user
+ String token, LoginUserModel user
 });
 
 
-$UserCopyWith<$Res> get user;
+$LoginUserModelCopyWith<$Res> get user;
 
 }
 /// @nodoc
-class _$DataCopyWithImpl<$Res>
-    implements $DataCopyWith<$Res> {
-  _$DataCopyWithImpl(this._self, this._then);
+class _$LoginDataModelCopyWithImpl<$Res>
+    implements $LoginDataModelCopyWith<$Res> {
+  _$LoginDataModelCopyWithImpl(this._self, this._then);
 
-  final Data _self;
-  final $Res Function(Data) _then;
+  final LoginDataModel _self;
+  final $Res Function(LoginDataModel) _then;
 
-/// Create a copy of Data
+/// Create a copy of LoginDataModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? token = null,Object? user = null,}) {
   return _then(_self.copyWith(
 token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User,
+as LoginUserModel,
   ));
 }
-/// Create a copy of Data
+/// Create a copy of LoginDataModel
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$UserCopyWith<$Res> get user {
+$LoginUserModelCopyWith<$Res> get user {
   
-  return $UserCopyWith<$Res>(_self.user, (value) {
+  return $LoginUserModelCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
   });
 }
 }
 
 
-/// Adds pattern-matching-related methods to [Data].
-extension DataPatterns on Data {
+/// Adds pattern-matching-related methods to [LoginDataModel].
+extension LoginDataModelPatterns on LoginDataModel {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -377,10 +377,10 @@ extension DataPatterns on Data {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Data value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LoginDataModel value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _Data() when $default != null:
+case _LoginDataModel() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -399,10 +399,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Data value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LoginDataModel value)  $default,){
 final _that = this;
 switch (_that) {
-case _Data():
+case _LoginDataModel():
 return $default(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -417,10 +417,10 @@ return $default(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Data value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LoginDataModel value)?  $default,){
 final _that = this;
 switch (_that) {
-case _Data() when $default != null:
+case _LoginDataModel() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -438,9 +438,9 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String token,  User user)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String token,  LoginUserModel user)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _Data() when $default != null:
+case _LoginDataModel() when $default != null:
 return $default(_that.token,_that.user);case _:
   return orElse();
 
@@ -459,9 +459,9 @@ return $default(_that.token,_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String token,  User user)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String token,  LoginUserModel user)  $default,) {final _that = this;
 switch (_that) {
-case _Data():
+case _LoginDataModel():
 return $default(_that.token,_that.user);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -476,9 +476,9 @@ return $default(_that.token,_that.user);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String token,  User user)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String token,  LoginUserModel user)?  $default,) {final _that = this;
 switch (_that) {
-case _Data() when $default != null:
+case _LoginDataModel() when $default != null:
 return $default(_that.token,_that.user);case _:
   return null;
 
@@ -490,27 +490,27 @@ return $default(_that.token,_that.user);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _Data implements Data {
-   _Data({required this.token, required this.user});
-  factory _Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+class _LoginDataModel implements LoginDataModel {
+   _LoginDataModel({required this.token, required this.user});
+  factory _LoginDataModel.fromJson(Map<String, dynamic> json) => _$LoginDataModelFromJson(json);
 
 @override final  String token;
-@override final  User user;
+@override final  LoginUserModel user;
 
-/// Create a copy of Data
+/// Create a copy of LoginDataModel
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$DataCopyWith<_Data> get copyWith => __$DataCopyWithImpl<_Data>(this, _$identity);
+_$LoginDataModelCopyWith<_LoginDataModel> get copyWith => __$LoginDataModelCopyWithImpl<_LoginDataModel>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$DataToJson(this, );
+  return _$LoginDataModelToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Data&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginDataModel&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -519,49 +519,49 @@ int get hashCode => Object.hash(runtimeType,token,user);
 
 @override
 String toString() {
-  return 'Data(token: $token, user: $user)';
+  return 'LoginDataModel(token: $token, user: $user)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$DataCopyWith<$Res> implements $DataCopyWith<$Res> {
-  factory _$DataCopyWith(_Data value, $Res Function(_Data) _then) = __$DataCopyWithImpl;
+abstract mixin class _$LoginDataModelCopyWith<$Res> implements $LoginDataModelCopyWith<$Res> {
+  factory _$LoginDataModelCopyWith(_LoginDataModel value, $Res Function(_LoginDataModel) _then) = __$LoginDataModelCopyWithImpl;
 @override @useResult
 $Res call({
- String token, User user
+ String token, LoginUserModel user
 });
 
 
-@override $UserCopyWith<$Res> get user;
+@override $LoginUserModelCopyWith<$Res> get user;
 
 }
 /// @nodoc
-class __$DataCopyWithImpl<$Res>
-    implements _$DataCopyWith<$Res> {
-  __$DataCopyWithImpl(this._self, this._then);
+class __$LoginDataModelCopyWithImpl<$Res>
+    implements _$LoginDataModelCopyWith<$Res> {
+  __$LoginDataModelCopyWithImpl(this._self, this._then);
 
-  final _Data _self;
-  final $Res Function(_Data) _then;
+  final _LoginDataModel _self;
+  final $Res Function(_LoginDataModel) _then;
 
-/// Create a copy of Data
+/// Create a copy of LoginDataModel
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? token = null,Object? user = null,}) {
-  return _then(_Data(
+  return _then(_LoginDataModel(
 token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User,
+as LoginUserModel,
   ));
 }
 
-/// Create a copy of Data
+/// Create a copy of LoginDataModel
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$UserCopyWith<$Res> get user {
+$LoginUserModelCopyWith<$Res> get user {
   
-  return $UserCopyWith<$Res>(_self.user, (value) {
+  return $LoginUserModelCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
   });
 }
@@ -569,22 +569,22 @@ $UserCopyWith<$Res> get user {
 
 
 /// @nodoc
-mixin _$User {
+mixin _$LoginUserModel {
 
  String get name; String get email;
-/// Create a copy of User
+/// Create a copy of LoginUserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$UserCopyWith<User> get copyWith => _$UserCopyWithImpl<User>(this as User, _$identity);
+$LoginUserModelCopyWith<LoginUserModel> get copyWith => _$LoginUserModelCopyWithImpl<LoginUserModel>(this as LoginUserModel, _$identity);
 
-  /// Serializes this User to a JSON map.
+  /// Serializes this LoginUserModel to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is User&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LoginUserModel&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -593,15 +593,15 @@ int get hashCode => Object.hash(runtimeType,name,email);
 
 @override
 String toString() {
-  return 'User(name: $name, email: $email)';
+  return 'LoginUserModel(name: $name, email: $email)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $UserCopyWith<$Res>  {
-  factory $UserCopyWith(User value, $Res Function(User) _then) = _$UserCopyWithImpl;
+abstract mixin class $LoginUserModelCopyWith<$Res>  {
+  factory $LoginUserModelCopyWith(LoginUserModel value, $Res Function(LoginUserModel) _then) = _$LoginUserModelCopyWithImpl;
 @useResult
 $Res call({
  String name, String email
@@ -612,14 +612,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$UserCopyWithImpl<$Res>
-    implements $UserCopyWith<$Res> {
-  _$UserCopyWithImpl(this._self, this._then);
+class _$LoginUserModelCopyWithImpl<$Res>
+    implements $LoginUserModelCopyWith<$Res> {
+  _$LoginUserModelCopyWithImpl(this._self, this._then);
 
-  final User _self;
-  final $Res Function(User) _then;
+  final LoginUserModel _self;
+  final $Res Function(LoginUserModel) _then;
 
-/// Create a copy of User
+/// Create a copy of LoginUserModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? email = null,}) {
   return _then(_self.copyWith(
@@ -632,8 +632,8 @@ as String,
 }
 
 
-/// Adds pattern-matching-related methods to [User].
-extension UserPatterns on User {
+/// Adds pattern-matching-related methods to [LoginUserModel].
+extension LoginUserModelPatterns on LoginUserModel {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -646,10 +646,10 @@ extension UserPatterns on User {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _User value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _LoginUserModel value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _LoginUserModel() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -668,10 +668,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _User value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _LoginUserModel value)  $default,){
 final _that = this;
 switch (_that) {
-case _User():
+case _LoginUserModel():
 return $default(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -686,10 +686,10 @@ return $default(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _User value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _LoginUserModel value)?  $default,){
 final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _LoginUserModel() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -709,7 +709,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String email)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _LoginUserModel() when $default != null:
 return $default(_that.name,_that.email);case _:
   return orElse();
 
@@ -730,7 +730,7 @@ return $default(_that.name,_that.email);case _:
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String email)  $default,) {final _that = this;
 switch (_that) {
-case _User():
+case _LoginUserModel():
 return $default(_that.name,_that.email);}
 }
 /// A variant of `when` that fallback to returning `null`
@@ -747,7 +747,7 @@ return $default(_that.name,_that.email);}
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String email)?  $default,) {final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _LoginUserModel() when $default != null:
 return $default(_that.name,_that.email);case _:
   return null;
 
@@ -759,27 +759,27 @@ return $default(_that.name,_that.email);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _User implements User {
-   _User({required this.name, required this.email});
-  factory _User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+class _LoginUserModel implements LoginUserModel {
+   _LoginUserModel({required this.name, required this.email});
+  factory _LoginUserModel.fromJson(Map<String, dynamic> json) => _$LoginUserModelFromJson(json);
 
 @override final  String name;
 @override final  String email;
 
-/// Create a copy of User
+/// Create a copy of LoginUserModel
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$UserCopyWith<_User> get copyWith => __$UserCopyWithImpl<_User>(this, _$identity);
+_$LoginUserModelCopyWith<_LoginUserModel> get copyWith => __$LoginUserModelCopyWithImpl<_LoginUserModel>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$UserToJson(this, );
+  return _$LoginUserModelToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _User&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LoginUserModel&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -788,15 +788,15 @@ int get hashCode => Object.hash(runtimeType,name,email);
 
 @override
 String toString() {
-  return 'User(name: $name, email: $email)';
+  return 'LoginUserModel(name: $name, email: $email)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$UserCopyWith<$Res> implements $UserCopyWith<$Res> {
-  factory _$UserCopyWith(_User value, $Res Function(_User) _then) = __$UserCopyWithImpl;
+abstract mixin class _$LoginUserModelCopyWith<$Res> implements $LoginUserModelCopyWith<$Res> {
+  factory _$LoginUserModelCopyWith(_LoginUserModel value, $Res Function(_LoginUserModel) _then) = __$LoginUserModelCopyWithImpl;
 @override @useResult
 $Res call({
  String name, String email
@@ -807,17 +807,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$UserCopyWithImpl<$Res>
-    implements _$UserCopyWith<$Res> {
-  __$UserCopyWithImpl(this._self, this._then);
+class __$LoginUserModelCopyWithImpl<$Res>
+    implements _$LoginUserModelCopyWith<$Res> {
+  __$LoginUserModelCopyWithImpl(this._self, this._then);
 
-  final _User _self;
-  final $Res Function(_User) _then;
+  final _LoginUserModel _self;
+  final $Res Function(_LoginUserModel) _then;
 
-/// Create a copy of User
+/// Create a copy of LoginUserModel
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? email = null,}) {
-  return _then(_User(
+  return _then(_LoginUserModel(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,

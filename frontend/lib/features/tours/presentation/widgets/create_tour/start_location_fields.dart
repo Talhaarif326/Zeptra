@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/theme/appsize.dart';
-import 'package:frontend/features/tours/presentation/bloc/create_new_tour_bloc/create_new_tour_bloc.dart';
+import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/features/tours/presentation/bloc/create_tour_bloc/create_tour_bloc.dart';
 
 // Groups related inputs while the parent sheet owns form submission and bloc lifetime.
 class StartLocationFields extends StatelessWidget {
@@ -20,8 +20,8 @@ class StartLocationFields extends StatelessWidget {
             Expanded(
               child: TextField(
                 onChanged: (value) {
-                  sheetContext.read<CreateNewTourBloc>().add(
-                    CreateNewTourEvent.latitude(
+                  sheetContext.read<CreateTourBloc>().add(
+                    CreateTourEvent.latitudeChanged(
                       double.tryParse(value.trim()) ?? 0,
                     ),
                   );
@@ -40,8 +40,8 @@ class StartLocationFields extends StatelessWidget {
             Expanded(
               child: TextField(
                 onChanged: (value) {
-                  sheetContext.read<CreateNewTourBloc>().add(
-                    CreateNewTourEvent.longitude(
+                  sheetContext.read<CreateTourBloc>().add(
+                    CreateTourEvent.longitudeChanged(
                       double.tryParse(value.trim()) ?? 0,
                     ),
                   );
@@ -68,8 +68,8 @@ class StartLocationFields extends StatelessWidget {
             hintText: 'Describe the starting location',
           ),
           onChanged: (value) {
-            sheetContext.read<CreateNewTourBloc>().add(
-              CreateNewTourEvent.startLocationDescriptionChanged(value.trim()),
+            sheetContext.read<CreateTourBloc>().add(
+              CreateTourEvent.startLocationDescriptionChanged(value.trim()),
             );
           },
         ),

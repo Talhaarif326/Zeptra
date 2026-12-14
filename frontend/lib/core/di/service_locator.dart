@@ -1,25 +1,25 @@
 import 'package:frontend/core/network/dio_client.dart';
-import 'package:frontend/core/storage/token_storage_sevice.dart';
-import 'package:frontend/features/auth/data/datasource/auth_api_services.dart';
+import 'package:frontend/core/storage/token_storage_service.dart';
+import 'package:frontend/features/auth/data/datasource/auth_api_service.dart';
 import 'package:frontend/features/auth/data/repository/auth_repository_impl.dart';
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 import 'package:frontend/features/auth/presentation/forgot_password/bloc/forgot_password_bloc.dart';
 import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
 import 'package:frontend/features/auth/presentation/reset_password/bloc/reset_password_bloc.dart';
 import 'package:frontend/features/auth/presentation/signup/bloc/signup_bloc.dart';
-import 'package:frontend/features/profile/data/datasource/profile_api_services.dart';
-import 'package:frontend/features/profile/data/repository/profile_repository_ipml.dart';
+import 'package:frontend/features/profile/data/datasource/profile_api_service.dart';
+import 'package:frontend/features/profile/data/repository/profile_repository_impl.dart';
 import 'package:frontend/features/profile/domain/repository/profile_repository.dart';
 import 'package:frontend/features/profile/presentation/bloc/profile_bloc.dart';
-import 'package:frontend/features/splash/data/datasource/get_me_api_services.dart';
+import 'package:frontend/features/splash/data/datasource/get_me_api_service.dart';
 import 'package:frontend/features/splash/data/repository/get_me_repository_impl.dart';
 import 'package:frontend/features/splash/domain/repository/get_me_repository.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
-import 'package:frontend/features/tours/data/datasources/tour_api_services.dart';
-import 'package:frontend/features/tours/data/repository/tour_repositoryimpl.dart';
+import 'package:frontend/features/tours/data/datasources/tour_api_service.dart';
+import 'package:frontend/features/tours/data/repository/tour_repository_impl.dart';
 import 'package:frontend/features/tours/domain/repository/tour_repository.dart';
 import 'package:frontend/features/tours/presentation/bloc/booking_bloc/booking_bloc.dart';
-import 'package:frontend/features/tours/presentation/bloc/create_new_tour_bloc/create_new_tour_bloc.dart';
+import 'package:frontend/features/tours/presentation/bloc/create_tour_bloc/create_tour_bloc.dart';
 import 'package:frontend/features/tours/presentation/bloc/tours_bloc/tours_bloc.dart';
 import 'package:get_it/get_it.dart';
 
@@ -34,21 +34,21 @@ void setUpLocator() {
   getIt.registerLazySingleton<TourApiService>(
     () => TourApiService(getIt<DioClient>().dio),
   );
-  getIt.registerLazySingleton<AuthApiServices>(
-    () => AuthApiServices(getIt<DioClient>().dio),
+  getIt.registerLazySingleton<AuthApiService>(
+    () => AuthApiService(getIt<DioClient>().dio),
   );
-  getIt.registerLazySingleton<ProfileApiServices>(
-    () => ProfileApiServices(getIt<DioClient>().dio),
+  getIt.registerLazySingleton<ProfileApiService>(
+    () => ProfileApiService(getIt<DioClient>().dio),
   );
 
-  getIt.registerLazySingleton<GetMeApiServices>(
-    () => GetMeApiServices(getIt<DioClient>().dio),
+  getIt.registerLazySingleton<GetMeApiService>(
+    () => GetMeApiService(getIt<DioClient>().dio),
   );
 
   getIt.registerLazySingleton<GetMeRepository>(
     () => GetMeRepositoryImpl(
-      apiServices: getIt<GetMeApiServices>(),
-      profileApiServices: getIt<ProfileApiServices>(),
+      apiService: getIt<GetMeApiService>(),
+      profileApiService: getIt<ProfileApiService>(),
     ),
   );
 
@@ -59,13 +59,13 @@ void setUpLocator() {
   );
   getIt.registerLazySingleton<AuthRepository>(
     () => AuthRepositoryImpl(
-      apiServices: getIt<AuthApiServices>(),
+      apiService: getIt<AuthApiService>(),
       tokenStorageService: getIt<TokenStorageService>(),
     ),
   );
   getIt.registerLazySingleton<ProfileRepository>(
     () => ProfileRepositoryImpl(
-      profileApiServices: getIt<ProfileApiServices>(),
+      profileApiService: getIt<ProfileApiService>(),
       tokenStorageService: getIt<TokenStorageService>(),
     ),
   );
@@ -89,8 +89,8 @@ void setUpLocator() {
     ),
   );
 
-  getIt.registerFactory<CreateNewTourBloc>(
-    () => CreateNewTourBloc(tourRepository: getIt<TourRepository>()),
+  getIt.registerFactory<CreateTourBloc>(
+    () => CreateTourBloc(tourRepository: getIt<TourRepository>()),
   );
   getIt.registerFactory<ProfileBloc>(
     () => ProfileBloc(profileRepository: getIt<ProfileRepository>()),

@@ -1,13 +1,14 @@
 part of 'booking_bloc.dart';
 
-// Both requests currently share status/message; intent details survive confirmation.
+// Each screen owns a separate bloc. Checkout retains the intent ID between requests.
 @freezed
-sealed class BookingBlocState with _$BookingBlocState {
-  const factory BookingBlocState({
+sealed class BookingState with _$BookingState {
+  const factory BookingState({
     @Default(ApiStatus.initial) ApiStatus status,
     @Default('') String tourId,
     @Default('') String message,
     @Default('') String paymentIntentId,
     @Default('') String clientSecret,
-  }) = _BookingBlocState;
+    @Default([]) List<BookingEntity> bookings,
+  }) = _BookingState;
 }

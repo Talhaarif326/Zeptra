@@ -6,23 +6,31 @@ part 'login_response_model.g.dart';
 // The API nests the token and user under data; message belongs to the outer envelope.
 @freezed
 sealed class LoginResponseModel with _$LoginResponseModel {
-  factory LoginResponseModel({required Data data, required String message}) =
-      _LoginResponseModel;
+  factory LoginResponseModel({
+    required LoginDataModel data,
+    required String message,
+  }) = _LoginResponseModel;
 
   factory LoginResponseModel.fromJson(Map<String, dynamic> json) =>
       _$LoginResponseModelFromJson(json);
 }
 
 @freezed
-sealed class Data with _$Data {
-  factory Data({required String token, required User user}) = _Data;
+sealed class LoginDataModel with _$LoginDataModel {
+  factory LoginDataModel({
+    required String token,
+    required LoginUserModel user,
+  }) = _LoginDataModel;
 
-  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+  factory LoginDataModel.fromJson(Map<String, dynamic> json) =>
+      _$LoginDataModelFromJson(json);
 }
 
 @freezed
-sealed class User with _$User {
-  factory User({required String name, required String email}) = _User;
+sealed class LoginUserModel with _$LoginUserModel {
+  factory LoginUserModel({required String name, required String email}) =
+      _LoginUserModel;
 
-  factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+  factory LoginUserModel.fromJson(Map<String, dynamic> json) =>
+      _$LoginUserModelFromJson(json);
 }

@@ -10,7 +10,7 @@ abstract class SignupResponseModel with _$SignupResponseModel {
     required String status,
     required int statusCode,
     required String message,
-    required Data data,
+    required SignupDataModel data,
   }) = _SignupResponseModel;
 
   factory SignupResponseModel.fromJson(Map<String, dynamic> json) =>
@@ -18,14 +18,20 @@ abstract class SignupResponseModel with _$SignupResponseModel {
 }
 
 @freezed
-abstract class Data with _$Data {
-  const factory Data({required String token, required User user}) = _Data;
+abstract class SignupDataModel with _$SignupDataModel {
+  const factory SignupDataModel({
+    required String token,
+    required SignupUserModel user,
+  }) = _SignupDataModel;
 
-  factory Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+  factory SignupDataModel.fromJson(Map<String, dynamic> json) =>
+      _$SignupDataModelFromJson(json);
 }
 
 @freezed
-abstract class User with _$User {
-  const factory User({required String name, required String email}) = _User;
-  factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+abstract class SignupUserModel with _$SignupUserModel {
+  const factory SignupUserModel({required String name, required String email}) =
+      _SignupUserModel;
+  factory SignupUserModel.fromJson(Map<String, dynamic> json) =>
+      _$SignupUserModelFromJson(json);
 }

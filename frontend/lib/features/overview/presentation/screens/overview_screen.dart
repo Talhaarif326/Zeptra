@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
+import 'package:frontend/features/tours/presentation/screens/my_bookings_screen.dart';
 import 'package:frontend/features/tours/presentation/screens/home_screen.dart';
 import 'package:frontend/features/overview/presentation/bloc/overview_bloc.dart';
 import 'package:frontend/features/profile/presentation/screens/profile_screen.dart';
 import 'package:frontend/core/di/service_locator.dart';
 
-// Main navigation shell for the Home and Profile screens.
+// Main navigation shell for Home, Bookings, and Profile.
 class OverviewScreen extends StatefulWidget {
   const OverviewScreen({super.key});
 
@@ -21,7 +22,7 @@ class _OverviewScreenState extends State<OverviewScreen> {
     return BlocProvider(
       create: (context) => OverviewBloc(),
       child: BlocBuilder<OverviewBloc, OverviewState>(
-        builder: (context, state) {
+        builder: (context, overview) {
           return BlocBuilder<SplashBloc, SplashState>(
             bloc: getIt<SplashBloc>(),
             buildWhen: (previous, current) =>
@@ -29,20 +30,22 @@ class _OverviewScreenState extends State<OverviewScreen> {
                 previous.isAuthenticated != current.isAuthenticated,
             builder: (context, state) {
               return Scaffold(
-                body: context.read<OverviewBloc>().state.selectedIndex == 0
-                    ? HomeScreen(isAuthenticated: state.isAuthenticated)
-                    : !state.isAuthenticated
-                    ? ProfileScreen(isAuthenticated: state.isAuthenticated)
-                    : ProfileScreen(isAuthenticated: state.isAuthenticated),
+                body: switch (overview.selectedIndex) {
+                  0 => HomeScreen(isAuthenticated: state.isAuthenticated),
+                  1 => MyBookingsScreen(isAuthenticated: state.isAuthenticated),
+                  _ => ProfileScreen(isAuthenticated: state.isAuthenticated),
+                },
                 bottomNavigationBar: BottomNavigationBar(
-                  currentIndex: context
-                      .read<OverviewBloc>()
-                      .state
-                      .selectedIndex,
+                  currentIndex: overview.selectedIndex,
                   items: const [
                     BottomNavigationBarItem(
                       icon: Icon(Icons.home),
                       label: 'Home',
+                    ),
+                    BottomNavigationBarItem(
+                      icon: Icon(Icons.confirmation_number_outlined),
+                      activeIcon: Icon(Icons.confirmation_number),
+                      label: 'Bookings',
                     ),
                     BottomNavigationBarItem(
                       icon: Icon(Icons.person),

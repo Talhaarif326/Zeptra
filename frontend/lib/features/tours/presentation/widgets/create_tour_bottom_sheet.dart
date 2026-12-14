@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/di/service_locator.dart';
-import 'package:frontend/core/theme/appsize.dart';
-import 'package:frontend/features/tours/presentation/bloc/create_new_tour_bloc/create_new_tour_bloc.dart';
+import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/features/tours/presentation/bloc/create_tour_bloc/create_tour_bloc.dart';
 import 'package:frontend/features/tours/presentation/bloc/tours_bloc/tours_bloc.dart';
 
 import 'create_tour/tour_details_fields.dart';
@@ -31,8 +31,8 @@ class CreateTourBottomSheet {
       ),
       // One bloc belongs to each sheet opening and is closed with the sheet.
       builder: (_) => BlocProvider(
-        create: (_) => getIt<CreateNewTourBloc>(),
-        child: BlocConsumer<CreateNewTourBloc, CreateNewTourState>(
+        create: (_) => getIt<CreateTourBloc>(),
+        child: BlocConsumer<CreateTourBloc, CreateTourState>(
           // Handle submission transitions once, rather than on every field edit.
           listenWhen: (previous, current) => previous.status != current.status,
           listener: (sheetContext, state) {
@@ -102,8 +102,8 @@ class CreateTourBottomSheet {
                               ? null
                               : () {
                                   if (!formKey.currentState!.validate()) return;
-                                  sheetContext.read<CreateNewTourBloc>().add(
-                                    CreateNewTourEvent.onAddTour(),
+                                  sheetContext.read<CreateTourBloc>().add(
+                                    CreateTourEvent.submitTour(),
                                   );
                                 },
                           child: Text(

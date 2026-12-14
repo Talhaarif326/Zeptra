@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:frontend/core/apistatus/api_status.dart';
+import 'package:frontend/core/api_status/api_status.dart';
 import 'package:frontend/core/network/api_result.dart';
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 

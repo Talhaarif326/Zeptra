@@ -23,8 +23,7 @@ const deleteOne = (model) =>
 // Route middleware prepares req.body so creation needs no resource-specific logic.
 const createOne = (model) =>
   catchAsync(async (req, res, next) => {
-    console.log('body: 🔥', req.body);
-    const doc = await model.create(req.body).select('-__v');
+    const doc = await model.create(req.body);
     res
       .status(201)
       .json(new ApiResponse('success', 201, 'Created successfully.', doc));

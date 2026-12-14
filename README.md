@@ -274,7 +274,7 @@ The user submits an email address through the forgot-password screen. The backen
 
 The catalog fetches tours through `ToursBloc`. Selecting a sort option requests the same collection with `sort=name`, `sort=price`, or `sort=difficulty`. Selecting a tour opens its detail screen with the loaded entity.
 
-The creation bottom sheet separates tour details, starting location, itinerary location, and optional values into reusable form sections. On submission, `CreateNewTourBloc` builds a domain entity and the repository serializes it into the creation request. Geographic points use `[longitude, latitude]` coordinate order.
+The creation bottom sheet separates tour details, starting location, itinerary location, and optional values into reusable form sections. On submission, `CreateTourBloc` builds a domain entity and the repository serializes it into the creation request. Geographic points use `[longitude, latitude]` coordinate order.
 
 ### Profile updates
 
@@ -492,7 +492,7 @@ flutter test
 To run the repository test file directly:
 
 ```bash
-flutter test test/features/tours/data/repository/tour_repositoryimpl_test.dart
+flutter test test/features/tours/data/repository/tour_repository_impl_test.dart
 ```
 
 ### Generated code

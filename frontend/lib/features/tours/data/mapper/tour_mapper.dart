@@ -90,16 +90,16 @@ extension TourCreateRequestMapper on TourEntity {
   }
 }
 
-extension ToFormData on TourEntity {
+extension TourFormDataMapper on TourEntity {
   Future<FormData> toFormData() async {
     final Map<String, dynamic> formData = {};
     final json = toCreateRequestJson();
 
-    // 1. Add all standard fields from toJson(), excluding the image path fields
+    // Device paths stay local. Attach the file contents separately below.
     json.forEach((key, value) {
       if (value == null || key == 'imageCover' || key == 'images') return;
 
-      // 2. Express multipart/form-data parses nested maps/lists as strings unless encoded or bracketed
+      // The upload middleware decodes nested fields from JSON after Multer reads them.
       if (value is List || value is Map) {
         formData[key] = jsonEncode(value);
       } else {
@@ -108,10 +108,17 @@ extension ToFormData on TourEntity {
     });
     final formDataInstance = FormData.fromMap(formData);
 
+    // Send one imageCover part and repeat the images key for gallery files.
     if (imageCover.isNotEmpty) {
       if (File(imageCover).existsSync()) {
         formDataInstance.files.add(
-          MapEntry('imageCover', await MultipartFile.fromFile(imageCover)),
+          MapEntry(
+            'imageCover',
+            await MultipartFile.fromFile(
+              imageCover,
+              contentType: DioMediaType('image', 'jpeg'),
+            ),
+          ),
         );
       }
     }
@@ -120,7 +127,13 @@ extension ToFormData on TourEntity {
       for (final path in images!) {
         if (File(path).existsSync()) {
           formDataInstance.files.add(
-            MapEntry('images', await MultipartFile.fromFile(path)),
+            MapEntry(
+              'images',
+              await MultipartFile.fromFile(
+                path,
+                contentType: DioMediaType('image', 'jpeg'),
+              ),
+            ),
           );
         }
       }

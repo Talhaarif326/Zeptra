@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/apistatus/api_status.dart';
+import 'package:frontend/core/api_status/api_status.dart';
 import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/features/profile/domain/repository/profile_repository.dart';
 import 'package:frontend/features/profile/presentation/bloc/profile_bloc.dart';
@@ -10,6 +10,7 @@ class UpdatePasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Scope the password fields and submission result to this screen.
     return BlocProvider(
       create: (context) =>
           ProfileBloc(profileRepository: getIt<ProfileRepository>()),

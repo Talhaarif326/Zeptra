@@ -12,7 +12,7 @@ part of 'booking_bloc.dart';
 // dart format off
 T _$identity<T>(T value) => value;
 /// @nodoc
-mixin _$BookingBlocEvent {
+mixin _$BookingEvent {
 
 
 
@@ -20,7 +20,7 @@ mixin _$BookingBlocEvent {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingBlocEvent);
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingEvent);
 }
 
 
@@ -29,20 +29,20 @@ int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'BookingBlocEvent()';
+  return 'BookingEvent()';
 }
 
 
 }
 
 /// @nodoc
-class $BookingBlocEventCopyWith<$Res>  {
-$BookingBlocEventCopyWith(BookingBlocEvent _, $Res Function(BookingBlocEvent) __);
+class $BookingEventCopyWith<$Res>  {
+$BookingEventCopyWith(BookingEvent _, $Res Function(BookingEvent) __);
 }
 
 
-/// Adds pattern-matching-related methods to [BookingBlocEvent].
-extension BookingBlocEventPatterns on BookingBlocEvent {
+/// Adds pattern-matching-related methods to [BookingEvent].
+extension BookingEventPatterns on BookingEvent {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -55,12 +55,13 @@ extension BookingBlocEventPatterns on BookingBlocEvent {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _OnSubmitBooking value)?  onSubmitBooking,TResult Function( _OnConfirmBooking value)?  onConfirmBooking,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _CreatePaymentIntent value)?  createPaymentIntent,TResult Function( _ConfirmBooking value)?  confirmBooking,TResult Function( _GetMyBookings value)?  getMyBookings,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _OnSubmitBooking() when onSubmitBooking != null:
-return onSubmitBooking(_that);case _OnConfirmBooking() when onConfirmBooking != null:
-return onConfirmBooking(_that);case _:
+case _CreatePaymentIntent() when createPaymentIntent != null:
+return createPaymentIntent(_that);case _ConfirmBooking() when confirmBooking != null:
+return confirmBooking(_that);case _GetMyBookings() when getMyBookings != null:
+return getMyBookings(_that);case _:
   return orElse();
 
 }
@@ -78,12 +79,13 @@ return onConfirmBooking(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _OnSubmitBooking value)  onSubmitBooking,required TResult Function( _OnConfirmBooking value)  onConfirmBooking,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _CreatePaymentIntent value)  createPaymentIntent,required TResult Function( _ConfirmBooking value)  confirmBooking,required TResult Function( _GetMyBookings value)  getMyBookings,}){
 final _that = this;
 switch (_that) {
-case _OnSubmitBooking():
-return onSubmitBooking(_that);case _OnConfirmBooking():
-return onConfirmBooking(_that);}
+case _CreatePaymentIntent():
+return createPaymentIntent(_that);case _ConfirmBooking():
+return confirmBooking(_that);case _GetMyBookings():
+return getMyBookings(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
 ///
@@ -97,12 +99,13 @@ return onConfirmBooking(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _OnSubmitBooking value)?  onSubmitBooking,TResult? Function( _OnConfirmBooking value)?  onConfirmBooking,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _CreatePaymentIntent value)?  createPaymentIntent,TResult? Function( _ConfirmBooking value)?  confirmBooking,TResult? Function( _GetMyBookings value)?  getMyBookings,}){
 final _that = this;
 switch (_that) {
-case _OnSubmitBooking() when onSubmitBooking != null:
-return onSubmitBooking(_that);case _OnConfirmBooking() when onConfirmBooking != null:
-return onConfirmBooking(_that);case _:
+case _CreatePaymentIntent() when createPaymentIntent != null:
+return createPaymentIntent(_that);case _ConfirmBooking() when confirmBooking != null:
+return confirmBooking(_that);case _GetMyBookings() when getMyBookings != null:
+return getMyBookings(_that);case _:
   return null;
 
 }
@@ -119,11 +122,12 @@ return onConfirmBooking(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String tourId)?  onSubmitBooking,TResult Function( String paymentIntentId)?  onConfirmBooking,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String tourId)?  createPaymentIntent,TResult Function( String paymentIntentId)?  confirmBooking,TResult Function()?  getMyBookings,required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _OnSubmitBooking() when onSubmitBooking != null:
-return onSubmitBooking(_that.tourId);case _OnConfirmBooking() when onConfirmBooking != null:
-return onConfirmBooking(_that.paymentIntentId);case _:
+case _CreatePaymentIntent() when createPaymentIntent != null:
+return createPaymentIntent(_that.tourId);case _ConfirmBooking() when confirmBooking != null:
+return confirmBooking(_that.paymentIntentId);case _GetMyBookings() when getMyBookings != null:
+return getMyBookings();case _:
   return orElse();
 
 }
@@ -141,11 +145,12 @@ return onConfirmBooking(_that.paymentIntentId);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String tourId)  onSubmitBooking,required TResult Function( String paymentIntentId)  onConfirmBooking,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String tourId)  createPaymentIntent,required TResult Function( String paymentIntentId)  confirmBooking,required TResult Function()  getMyBookings,}) {final _that = this;
 switch (_that) {
-case _OnSubmitBooking():
-return onSubmitBooking(_that.tourId);case _OnConfirmBooking():
-return onConfirmBooking(_that.paymentIntentId);}
+case _CreatePaymentIntent():
+return createPaymentIntent(_that.tourId);case _ConfirmBooking():
+return confirmBooking(_that.paymentIntentId);case _GetMyBookings():
+return getMyBookings();}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -159,11 +164,12 @@ return onConfirmBooking(_that.paymentIntentId);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String tourId)?  onSubmitBooking,TResult? Function( String paymentIntentId)?  onConfirmBooking,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String tourId)?  createPaymentIntent,TResult? Function( String paymentIntentId)?  confirmBooking,TResult? Function()?  getMyBookings,}) {final _that = this;
 switch (_that) {
-case _OnSubmitBooking() when onSubmitBooking != null:
-return onSubmitBooking(_that.tourId);case _OnConfirmBooking() when onConfirmBooking != null:
-return onConfirmBooking(_that.paymentIntentId);case _:
+case _CreatePaymentIntent() when createPaymentIntent != null:
+return createPaymentIntent(_that.tourId);case _ConfirmBooking() when confirmBooking != null:
+return confirmBooking(_that.paymentIntentId);case _GetMyBookings() when getMyBookings != null:
+return getMyBookings();case _:
   return null;
 
 }
@@ -174,23 +180,23 @@ return onConfirmBooking(_that.paymentIntentId);case _:
 /// @nodoc
 
 
-class _OnSubmitBooking implements BookingBlocEvent {
-  const _OnSubmitBooking({required this.tourId});
+class _CreatePaymentIntent implements BookingEvent {
+  const _CreatePaymentIntent({required this.tourId});
   
 
  final  String tourId;
 
-/// Create a copy of BookingBlocEvent
+/// Create a copy of BookingEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$OnSubmitBookingCopyWith<_OnSubmitBooking> get copyWith => __$OnSubmitBookingCopyWithImpl<_OnSubmitBooking>(this, _$identity);
+_$CreatePaymentIntentCopyWith<_CreatePaymentIntent> get copyWith => __$CreatePaymentIntentCopyWithImpl<_CreatePaymentIntent>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnSubmitBooking&&(identical(other.tourId, tourId) || other.tourId == tourId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _CreatePaymentIntent&&(identical(other.tourId, tourId) || other.tourId == tourId));
 }
 
 
@@ -199,15 +205,15 @@ int get hashCode => Object.hash(runtimeType,tourId);
 
 @override
 String toString() {
-  return 'BookingBlocEvent.onSubmitBooking(tourId: $tourId)';
+  return 'BookingEvent.createPaymentIntent(tourId: $tourId)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$OnSubmitBookingCopyWith<$Res> implements $BookingBlocEventCopyWith<$Res> {
-  factory _$OnSubmitBookingCopyWith(_OnSubmitBooking value, $Res Function(_OnSubmitBooking) _then) = __$OnSubmitBookingCopyWithImpl;
+abstract mixin class _$CreatePaymentIntentCopyWith<$Res> implements $BookingEventCopyWith<$Res> {
+  factory _$CreatePaymentIntentCopyWith(_CreatePaymentIntent value, $Res Function(_CreatePaymentIntent) _then) = __$CreatePaymentIntentCopyWithImpl;
 @useResult
 $Res call({
  String tourId
@@ -218,17 +224,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$OnSubmitBookingCopyWithImpl<$Res>
-    implements _$OnSubmitBookingCopyWith<$Res> {
-  __$OnSubmitBookingCopyWithImpl(this._self, this._then);
+class __$CreatePaymentIntentCopyWithImpl<$Res>
+    implements _$CreatePaymentIntentCopyWith<$Res> {
+  __$CreatePaymentIntentCopyWithImpl(this._self, this._then);
 
-  final _OnSubmitBooking _self;
-  final $Res Function(_OnSubmitBooking) _then;
+  final _CreatePaymentIntent _self;
+  final $Res Function(_CreatePaymentIntent) _then;
 
-/// Create a copy of BookingBlocEvent
+/// Create a copy of BookingEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? tourId = null,}) {
-  return _then(_OnSubmitBooking(
+  return _then(_CreatePaymentIntent(
 tourId: null == tourId ? _self.tourId : tourId // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -240,23 +246,23 @@ as String,
 /// @nodoc
 
 
-class _OnConfirmBooking implements BookingBlocEvent {
-  const _OnConfirmBooking({required this.paymentIntentId});
+class _ConfirmBooking implements BookingEvent {
+  const _ConfirmBooking({required this.paymentIntentId});
   
 
  final  String paymentIntentId;
 
-/// Create a copy of BookingBlocEvent
+/// Create a copy of BookingEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$OnConfirmBookingCopyWith<_OnConfirmBooking> get copyWith => __$OnConfirmBookingCopyWithImpl<_OnConfirmBooking>(this, _$identity);
+_$ConfirmBookingCopyWith<_ConfirmBooking> get copyWith => __$ConfirmBookingCopyWithImpl<_ConfirmBooking>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _OnConfirmBooking&&(identical(other.paymentIntentId, paymentIntentId) || other.paymentIntentId == paymentIntentId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _ConfirmBooking&&(identical(other.paymentIntentId, paymentIntentId) || other.paymentIntentId == paymentIntentId));
 }
 
 
@@ -265,15 +271,15 @@ int get hashCode => Object.hash(runtimeType,paymentIntentId);
 
 @override
 String toString() {
-  return 'BookingBlocEvent.onConfirmBooking(paymentIntentId: $paymentIntentId)';
+  return 'BookingEvent.confirmBooking(paymentIntentId: $paymentIntentId)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$OnConfirmBookingCopyWith<$Res> implements $BookingBlocEventCopyWith<$Res> {
-  factory _$OnConfirmBookingCopyWith(_OnConfirmBooking value, $Res Function(_OnConfirmBooking) _then) = __$OnConfirmBookingCopyWithImpl;
+abstract mixin class _$ConfirmBookingCopyWith<$Res> implements $BookingEventCopyWith<$Res> {
+  factory _$ConfirmBookingCopyWith(_ConfirmBooking value, $Res Function(_ConfirmBooking) _then) = __$ConfirmBookingCopyWithImpl;
 @useResult
 $Res call({
  String paymentIntentId
@@ -284,17 +290,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$OnConfirmBookingCopyWithImpl<$Res>
-    implements _$OnConfirmBookingCopyWith<$Res> {
-  __$OnConfirmBookingCopyWithImpl(this._self, this._then);
+class __$ConfirmBookingCopyWithImpl<$Res>
+    implements _$ConfirmBookingCopyWith<$Res> {
+  __$ConfirmBookingCopyWithImpl(this._self, this._then);
 
-  final _OnConfirmBooking _self;
-  final $Res Function(_OnConfirmBooking) _then;
+  final _ConfirmBooking _self;
+  final $Res Function(_ConfirmBooking) _then;
 
-/// Create a copy of BookingBlocEvent
+/// Create a copy of BookingEvent
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') $Res call({Object? paymentIntentId = null,}) {
-  return _then(_OnConfirmBooking(
+  return _then(_ConfirmBooking(
 paymentIntentId: null == paymentIntentId ? _self.paymentIntentId : paymentIntentId // ignore: cast_nullable_to_non_nullable
 as String,
   ));
@@ -304,40 +310,72 @@ as String,
 }
 
 /// @nodoc
-mixin _$BookingBlocState {
 
- ApiStatus get status; String get tourId; String get message; String get paymentIntentId; String get clientSecret;
-/// Create a copy of BookingBlocState
-/// with the given fields replaced by the non-null parameter values.
-@JsonKey(includeFromJson: false, includeToJson: false)
-@pragma('vm:prefer-inline')
-$BookingBlocStateCopyWith<BookingBlocState> get copyWith => _$BookingBlocStateCopyWithImpl<BookingBlocState>(this as BookingBlocState, _$identity);
+
+class _GetMyBookings implements BookingEvent {
+  const _GetMyBookings();
+  
+
+
+
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingBlocState&&(identical(other.status, status) || other.status == status)&&(identical(other.tourId, tourId) || other.tourId == tourId)&&(identical(other.message, message) || other.message == message)&&(identical(other.paymentIntentId, paymentIntentId) || other.paymentIntentId == paymentIntentId)&&(identical(other.clientSecret, clientSecret) || other.clientSecret == clientSecret));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _GetMyBookings);
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,tourId,message,paymentIntentId,clientSecret);
+int get hashCode => runtimeType.hashCode;
 
 @override
 String toString() {
-  return 'BookingBlocState(status: $status, tourId: $tourId, message: $message, paymentIntentId: $paymentIntentId, clientSecret: $clientSecret)';
+  return 'BookingEvent.getMyBookings()';
+}
+
+
+}
+
+
+
+
+/// @nodoc
+mixin _$BookingState {
+
+ ApiStatus get status; String get tourId; String get message; String get paymentIntentId; String get clientSecret; List<BookingEntity> get bookings;
+/// Create a copy of BookingState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$BookingStateCopyWith<BookingState> get copyWith => _$BookingStateCopyWithImpl<BookingState>(this as BookingState, _$identity);
+
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is BookingState&&(identical(other.status, status) || other.status == status)&&(identical(other.tourId, tourId) || other.tourId == tourId)&&(identical(other.message, message) || other.message == message)&&(identical(other.paymentIntentId, paymentIntentId) || other.paymentIntentId == paymentIntentId)&&(identical(other.clientSecret, clientSecret) || other.clientSecret == clientSecret)&&const DeepCollectionEquality().equals(other.bookings, bookings));
+}
+
+
+@override
+int get hashCode => Object.hash(runtimeType,status,tourId,message,paymentIntentId,clientSecret,const DeepCollectionEquality().hash(bookings));
+
+@override
+String toString() {
+  return 'BookingState(status: $status, tourId: $tourId, message: $message, paymentIntentId: $paymentIntentId, clientSecret: $clientSecret, bookings: $bookings)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $BookingBlocStateCopyWith<$Res>  {
-  factory $BookingBlocStateCopyWith(BookingBlocState value, $Res Function(BookingBlocState) _then) = _$BookingBlocStateCopyWithImpl;
+abstract mixin class $BookingStateCopyWith<$Res>  {
+  factory $BookingStateCopyWith(BookingState value, $Res Function(BookingState) _then) = _$BookingStateCopyWithImpl;
 @useResult
 $Res call({
- ApiStatus status, String tourId, String message, String paymentIntentId, String clientSecret
+ ApiStatus status, String tourId, String message, String paymentIntentId, String clientSecret, List<BookingEntity> bookings
 });
 
 
@@ -345,31 +383,32 @@ $Res call({
 
 }
 /// @nodoc
-class _$BookingBlocStateCopyWithImpl<$Res>
-    implements $BookingBlocStateCopyWith<$Res> {
-  _$BookingBlocStateCopyWithImpl(this._self, this._then);
+class _$BookingStateCopyWithImpl<$Res>
+    implements $BookingStateCopyWith<$Res> {
+  _$BookingStateCopyWithImpl(this._self, this._then);
 
-  final BookingBlocState _self;
-  final $Res Function(BookingBlocState) _then;
+  final BookingState _self;
+  final $Res Function(BookingState) _then;
 
-/// Create a copy of BookingBlocState
+/// Create a copy of BookingState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? tourId = null,Object? message = null,Object? paymentIntentId = null,Object? clientSecret = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? status = null,Object? tourId = null,Object? message = null,Object? paymentIntentId = null,Object? clientSecret = null,Object? bookings = null,}) {
   return _then(_self.copyWith(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ApiStatus,tourId: null == tourId ? _self.tourId : tourId // ignore: cast_nullable_to_non_nullable
 as String,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,paymentIntentId: null == paymentIntentId ? _self.paymentIntentId : paymentIntentId // ignore: cast_nullable_to_non_nullable
 as String,clientSecret: null == clientSecret ? _self.clientSecret : clientSecret // ignore: cast_nullable_to_non_nullable
-as String,
+as String,bookings: null == bookings ? _self.bookings : bookings // ignore: cast_nullable_to_non_nullable
+as List<BookingEntity>,
   ));
 }
 
 }
 
 
-/// Adds pattern-matching-related methods to [BookingBlocState].
-extension BookingBlocStatePatterns on BookingBlocState {
+/// Adds pattern-matching-related methods to [BookingState].
+extension BookingStatePatterns on BookingState {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -382,10 +421,10 @@ extension BookingBlocStatePatterns on BookingBlocState {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BookingBlocState value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _BookingState value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _BookingBlocState() when $default != null:
+case _BookingState() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -404,10 +443,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BookingBlocState value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _BookingState value)  $default,){
 final _that = this;
 switch (_that) {
-case _BookingBlocState():
+case _BookingState():
 return $default(_that);}
 }
 /// A variant of `map` that fallback to returning `null`.
@@ -422,10 +461,10 @@ return $default(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BookingBlocState value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _BookingState value)?  $default,){
 final _that = this;
 switch (_that) {
-case _BookingBlocState() when $default != null:
+case _BookingState() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -443,10 +482,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ApiStatus status,  String tourId,  String message,  String paymentIntentId,  String clientSecret)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( ApiStatus status,  String tourId,  String message,  String paymentIntentId,  String clientSecret,  List<BookingEntity> bookings)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _BookingBlocState() when $default != null:
-return $default(_that.status,_that.tourId,_that.message,_that.paymentIntentId,_that.clientSecret);case _:
+case _BookingState() when $default != null:
+return $default(_that.status,_that.tourId,_that.message,_that.paymentIntentId,_that.clientSecret,_that.bookings);case _:
   return orElse();
 
 }
@@ -464,10 +503,10 @@ return $default(_that.status,_that.tourId,_that.message,_that.paymentIntentId,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ApiStatus status,  String tourId,  String message,  String paymentIntentId,  String clientSecret)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( ApiStatus status,  String tourId,  String message,  String paymentIntentId,  String clientSecret,  List<BookingEntity> bookings)  $default,) {final _that = this;
 switch (_that) {
-case _BookingBlocState():
-return $default(_that.status,_that.tourId,_that.message,_that.paymentIntentId,_that.clientSecret);}
+case _BookingState():
+return $default(_that.status,_that.tourId,_that.message,_that.paymentIntentId,_that.clientSecret,_that.bookings);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -481,10 +520,10 @@ return $default(_that.status,_that.tourId,_that.message,_that.paymentIntentId,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ApiStatus status,  String tourId,  String message,  String paymentIntentId,  String clientSecret)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( ApiStatus status,  String tourId,  String message,  String paymentIntentId,  String clientSecret,  List<BookingEntity> bookings)?  $default,) {final _that = this;
 switch (_that) {
-case _BookingBlocState() when $default != null:
-return $default(_that.status,_that.tourId,_that.message,_that.paymentIntentId,_that.clientSecret);case _:
+case _BookingState() when $default != null:
+return $default(_that.status,_that.tourId,_that.message,_that.paymentIntentId,_that.clientSecret,_that.bookings);case _:
   return null;
 
 }
@@ -495,8 +534,8 @@ return $default(_that.status,_that.tourId,_that.message,_that.paymentIntentId,_t
 /// @nodoc
 
 
-class _BookingBlocState implements BookingBlocState {
-  const _BookingBlocState({this.status = ApiStatus.initial, this.tourId = '', this.message = '', this.paymentIntentId = '', this.clientSecret = ''});
+class _BookingState implements BookingState {
+  const _BookingState({this.status = ApiStatus.initial, this.tourId = '', this.message = '', this.paymentIntentId = '', this.clientSecret = '', final  List<BookingEntity> bookings = const []}): _bookings = bookings;
   
 
 @override@JsonKey() final  ApiStatus status;
@@ -504,38 +543,45 @@ class _BookingBlocState implements BookingBlocState {
 @override@JsonKey() final  String message;
 @override@JsonKey() final  String paymentIntentId;
 @override@JsonKey() final  String clientSecret;
+ final  List<BookingEntity> _bookings;
+@override@JsonKey() List<BookingEntity> get bookings {
+  if (_bookings is EqualUnmodifiableListView) return _bookings;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_bookings);
+}
 
-/// Create a copy of BookingBlocState
+
+/// Create a copy of BookingState
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$BookingBlocStateCopyWith<_BookingBlocState> get copyWith => __$BookingBlocStateCopyWithImpl<_BookingBlocState>(this, _$identity);
+_$BookingStateCopyWith<_BookingState> get copyWith => __$BookingStateCopyWithImpl<_BookingState>(this, _$identity);
 
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingBlocState&&(identical(other.status, status) || other.status == status)&&(identical(other.tourId, tourId) || other.tourId == tourId)&&(identical(other.message, message) || other.message == message)&&(identical(other.paymentIntentId, paymentIntentId) || other.paymentIntentId == paymentIntentId)&&(identical(other.clientSecret, clientSecret) || other.clientSecret == clientSecret));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _BookingState&&(identical(other.status, status) || other.status == status)&&(identical(other.tourId, tourId) || other.tourId == tourId)&&(identical(other.message, message) || other.message == message)&&(identical(other.paymentIntentId, paymentIntentId) || other.paymentIntentId == paymentIntentId)&&(identical(other.clientSecret, clientSecret) || other.clientSecret == clientSecret)&&const DeepCollectionEquality().equals(other._bookings, _bookings));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,status,tourId,message,paymentIntentId,clientSecret);
+int get hashCode => Object.hash(runtimeType,status,tourId,message,paymentIntentId,clientSecret,const DeepCollectionEquality().hash(_bookings));
 
 @override
 String toString() {
-  return 'BookingBlocState(status: $status, tourId: $tourId, message: $message, paymentIntentId: $paymentIntentId, clientSecret: $clientSecret)';
+  return 'BookingState(status: $status, tourId: $tourId, message: $message, paymentIntentId: $paymentIntentId, clientSecret: $clientSecret, bookings: $bookings)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$BookingBlocStateCopyWith<$Res> implements $BookingBlocStateCopyWith<$Res> {
-  factory _$BookingBlocStateCopyWith(_BookingBlocState value, $Res Function(_BookingBlocState) _then) = __$BookingBlocStateCopyWithImpl;
+abstract mixin class _$BookingStateCopyWith<$Res> implements $BookingStateCopyWith<$Res> {
+  factory _$BookingStateCopyWith(_BookingState value, $Res Function(_BookingState) _then) = __$BookingStateCopyWithImpl;
 @override @useResult
 $Res call({
- ApiStatus status, String tourId, String message, String paymentIntentId, String clientSecret
+ ApiStatus status, String tourId, String message, String paymentIntentId, String clientSecret, List<BookingEntity> bookings
 });
 
 
@@ -543,23 +589,24 @@ $Res call({
 
 }
 /// @nodoc
-class __$BookingBlocStateCopyWithImpl<$Res>
-    implements _$BookingBlocStateCopyWith<$Res> {
-  __$BookingBlocStateCopyWithImpl(this._self, this._then);
+class __$BookingStateCopyWithImpl<$Res>
+    implements _$BookingStateCopyWith<$Res> {
+  __$BookingStateCopyWithImpl(this._self, this._then);
 
-  final _BookingBlocState _self;
-  final $Res Function(_BookingBlocState) _then;
+  final _BookingState _self;
+  final $Res Function(_BookingState) _then;
 
-/// Create a copy of BookingBlocState
+/// Create a copy of BookingState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? tourId = null,Object? message = null,Object? paymentIntentId = null,Object? clientSecret = null,}) {
-  return _then(_BookingBlocState(
+@override @pragma('vm:prefer-inline') $Res call({Object? status = null,Object? tourId = null,Object? message = null,Object? paymentIntentId = null,Object? clientSecret = null,Object? bookings = null,}) {
+  return _then(_BookingState(
 status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ApiStatus,tourId: null == tourId ? _self.tourId : tourId // ignore: cast_nullable_to_non_nullable
 as String,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,paymentIntentId: null == paymentIntentId ? _self.paymentIntentId : paymentIntentId // ignore: cast_nullable_to_non_nullable
 as String,clientSecret: null == clientSecret ? _self.clientSecret : clientSecret // ignore: cast_nullable_to_non_nullable
-as String,
+as String,bookings: null == bookings ? _self._bookings : bookings // ignore: cast_nullable_to_non_nullable
+as List<BookingEntity>,
   ));
 }
 

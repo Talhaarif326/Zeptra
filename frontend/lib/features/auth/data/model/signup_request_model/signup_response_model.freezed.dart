@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$SignupResponseModel {
 
- String get status; int get statusCode; String get message; Data get data;
+ String get status; int get statusCode; String get message; SignupDataModel get data;
 /// Create a copy of SignupResponseModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -48,11 +48,11 @@ abstract mixin class $SignupResponseModelCopyWith<$Res>  {
   factory $SignupResponseModelCopyWith(SignupResponseModel value, $Res Function(SignupResponseModel) _then) = _$SignupResponseModelCopyWithImpl;
 @useResult
 $Res call({
- String status, int statusCode, String message, Data data
+ String status, int statusCode, String message, SignupDataModel data
 });
 
 
-$DataCopyWith<$Res> get data;
+$SignupDataModelCopyWith<$Res> get data;
 
 }
 /// @nodoc
@@ -71,16 +71,16 @@ status: null == status ? _self.status : status // ignore: cast_nullable_to_non_n
 as String,statusCode: null == statusCode ? _self.statusCode : statusCode // ignore: cast_nullable_to_non_nullable
 as int,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,data: null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as Data,
+as SignupDataModel,
   ));
 }
 /// Create a copy of SignupResponseModel
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$DataCopyWith<$Res> get data {
+$SignupDataModelCopyWith<$Res> get data {
   
-  return $DataCopyWith<$Res>(_self.data, (value) {
+  return $SignupDataModelCopyWith<$Res>(_self.data, (value) {
     return _then(_self.copyWith(data: value));
   });
 }
@@ -165,7 +165,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String status,  int statusCode,  String message,  Data data)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String status,  int statusCode,  String message,  SignupDataModel data)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SignupResponseModel() when $default != null:
 return $default(_that.status,_that.statusCode,_that.message,_that.data);case _:
@@ -186,7 +186,7 @@ return $default(_that.status,_that.statusCode,_that.message,_that.data);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String status,  int statusCode,  String message,  Data data)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String status,  int statusCode,  String message,  SignupDataModel data)  $default,) {final _that = this;
 switch (_that) {
 case _SignupResponseModel():
 return $default(_that.status,_that.statusCode,_that.message,_that.data);case _:
@@ -206,7 +206,7 @@ return $default(_that.status,_that.statusCode,_that.message,_that.data);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String status,  int statusCode,  String message,  Data data)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String status,  int statusCode,  String message,  SignupDataModel data)?  $default,) {final _that = this;
 switch (_that) {
 case _SignupResponseModel() when $default != null:
 return $default(_that.status,_that.statusCode,_that.message,_that.data);case _:
@@ -227,7 +227,7 @@ class _SignupResponseModel implements SignupResponseModel {
 @override final  String status;
 @override final  int statusCode;
 @override final  String message;
-@override final  Data data;
+@override final  SignupDataModel data;
 
 /// Create a copy of SignupResponseModel
 /// with the given fields replaced by the non-null parameter values.
@@ -262,11 +262,11 @@ abstract mixin class _$SignupResponseModelCopyWith<$Res> implements $SignupRespo
   factory _$SignupResponseModelCopyWith(_SignupResponseModel value, $Res Function(_SignupResponseModel) _then) = __$SignupResponseModelCopyWithImpl;
 @override @useResult
 $Res call({
- String status, int statusCode, String message, Data data
+ String status, int statusCode, String message, SignupDataModel data
 });
 
 
-@override $DataCopyWith<$Res> get data;
+@override $SignupDataModelCopyWith<$Res> get data;
 
 }
 /// @nodoc
@@ -285,7 +285,7 @@ status: null == status ? _self.status : status // ignore: cast_nullable_to_non_n
 as String,statusCode: null == statusCode ? _self.statusCode : statusCode // ignore: cast_nullable_to_non_nullable
 as int,message: null == message ? _self.message : message // ignore: cast_nullable_to_non_nullable
 as String,data: null == data ? _self.data : data // ignore: cast_nullable_to_non_nullable
-as Data,
+as SignupDataModel,
   ));
 }
 
@@ -293,9 +293,9 @@ as Data,
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$DataCopyWith<$Res> get data {
+$SignupDataModelCopyWith<$Res> get data {
   
-  return $DataCopyWith<$Res>(_self.data, (value) {
+  return $SignupDataModelCopyWith<$Res>(_self.data, (value) {
     return _then(_self.copyWith(data: value));
   });
 }
@@ -303,22 +303,22 @@ $DataCopyWith<$Res> get data {
 
 
 /// @nodoc
-mixin _$Data {
+mixin _$SignupDataModel {
 
- String get token; User get user;
-/// Create a copy of Data
+ String get token; SignupUserModel get user;
+/// Create a copy of SignupDataModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$DataCopyWith<Data> get copyWith => _$DataCopyWithImpl<Data>(this as Data, _$identity);
+$SignupDataModelCopyWith<SignupDataModel> get copyWith => _$SignupDataModelCopyWithImpl<SignupDataModel>(this as SignupDataModel, _$identity);
 
-  /// Serializes this Data to a JSON map.
+  /// Serializes this SignupDataModel to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Data&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignupDataModel&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -327,56 +327,56 @@ int get hashCode => Object.hash(runtimeType,token,user);
 
 @override
 String toString() {
-  return 'Data(token: $token, user: $user)';
+  return 'SignupDataModel(token: $token, user: $user)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $DataCopyWith<$Res>  {
-  factory $DataCopyWith(Data value, $Res Function(Data) _then) = _$DataCopyWithImpl;
+abstract mixin class $SignupDataModelCopyWith<$Res>  {
+  factory $SignupDataModelCopyWith(SignupDataModel value, $Res Function(SignupDataModel) _then) = _$SignupDataModelCopyWithImpl;
 @useResult
 $Res call({
- String token, User user
+ String token, SignupUserModel user
 });
 
 
-$UserCopyWith<$Res> get user;
+$SignupUserModelCopyWith<$Res> get user;
 
 }
 /// @nodoc
-class _$DataCopyWithImpl<$Res>
-    implements $DataCopyWith<$Res> {
-  _$DataCopyWithImpl(this._self, this._then);
+class _$SignupDataModelCopyWithImpl<$Res>
+    implements $SignupDataModelCopyWith<$Res> {
+  _$SignupDataModelCopyWithImpl(this._self, this._then);
 
-  final Data _self;
-  final $Res Function(Data) _then;
+  final SignupDataModel _self;
+  final $Res Function(SignupDataModel) _then;
 
-/// Create a copy of Data
+/// Create a copy of SignupDataModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? token = null,Object? user = null,}) {
   return _then(_self.copyWith(
 token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User,
+as SignupUserModel,
   ));
 }
-/// Create a copy of Data
+/// Create a copy of SignupDataModel
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$UserCopyWith<$Res> get user {
+$SignupUserModelCopyWith<$Res> get user {
   
-  return $UserCopyWith<$Res>(_self.user, (value) {
+  return $SignupUserModelCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
   });
 }
 }
 
 
-/// Adds pattern-matching-related methods to [Data].
-extension DataPatterns on Data {
+/// Adds pattern-matching-related methods to [SignupDataModel].
+extension SignupDataModelPatterns on SignupDataModel {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -389,10 +389,10 @@ extension DataPatterns on Data {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Data value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SignupDataModel value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _Data() when $default != null:
+case _SignupDataModel() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -411,10 +411,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Data value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SignupDataModel value)  $default,){
 final _that = this;
 switch (_that) {
-case _Data():
+case _SignupDataModel():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -432,10 +432,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Data value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SignupDataModel value)?  $default,){
 final _that = this;
 switch (_that) {
-case _Data() when $default != null:
+case _SignupDataModel() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -453,9 +453,9 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String token,  User user)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String token,  SignupUserModel user)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _Data() when $default != null:
+case _SignupDataModel() when $default != null:
 return $default(_that.token,_that.user);case _:
   return orElse();
 
@@ -474,9 +474,9 @@ return $default(_that.token,_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String token,  User user)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String token,  SignupUserModel user)  $default,) {final _that = this;
 switch (_that) {
-case _Data():
+case _SignupDataModel():
 return $default(_that.token,_that.user);case _:
   throw StateError('Unexpected subclass');
 
@@ -494,9 +494,9 @@ return $default(_that.token,_that.user);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String token,  User user)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String token,  SignupUserModel user)?  $default,) {final _that = this;
 switch (_that) {
-case _Data() when $default != null:
+case _SignupDataModel() when $default != null:
 return $default(_that.token,_that.user);case _:
   return null;
 
@@ -508,27 +508,27 @@ return $default(_that.token,_that.user);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _Data implements Data {
-  const _Data({required this.token, required this.user});
-  factory _Data.fromJson(Map<String, dynamic> json) => _$DataFromJson(json);
+class _SignupDataModel implements SignupDataModel {
+  const _SignupDataModel({required this.token, required this.user});
+  factory _SignupDataModel.fromJson(Map<String, dynamic> json) => _$SignupDataModelFromJson(json);
 
 @override final  String token;
-@override final  User user;
+@override final  SignupUserModel user;
 
-/// Create a copy of Data
+/// Create a copy of SignupDataModel
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$DataCopyWith<_Data> get copyWith => __$DataCopyWithImpl<_Data>(this, _$identity);
+_$SignupDataModelCopyWith<_SignupDataModel> get copyWith => __$SignupDataModelCopyWithImpl<_SignupDataModel>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$DataToJson(this, );
+  return _$SignupDataModelToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Data&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignupDataModel&&(identical(other.token, token) || other.token == token)&&(identical(other.user, user) || other.user == user));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -537,49 +537,49 @@ int get hashCode => Object.hash(runtimeType,token,user);
 
 @override
 String toString() {
-  return 'Data(token: $token, user: $user)';
+  return 'SignupDataModel(token: $token, user: $user)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$DataCopyWith<$Res> implements $DataCopyWith<$Res> {
-  factory _$DataCopyWith(_Data value, $Res Function(_Data) _then) = __$DataCopyWithImpl;
+abstract mixin class _$SignupDataModelCopyWith<$Res> implements $SignupDataModelCopyWith<$Res> {
+  factory _$SignupDataModelCopyWith(_SignupDataModel value, $Res Function(_SignupDataModel) _then) = __$SignupDataModelCopyWithImpl;
 @override @useResult
 $Res call({
- String token, User user
+ String token, SignupUserModel user
 });
 
 
-@override $UserCopyWith<$Res> get user;
+@override $SignupUserModelCopyWith<$Res> get user;
 
 }
 /// @nodoc
-class __$DataCopyWithImpl<$Res>
-    implements _$DataCopyWith<$Res> {
-  __$DataCopyWithImpl(this._self, this._then);
+class __$SignupDataModelCopyWithImpl<$Res>
+    implements _$SignupDataModelCopyWith<$Res> {
+  __$SignupDataModelCopyWithImpl(this._self, this._then);
 
-  final _Data _self;
-  final $Res Function(_Data) _then;
+  final _SignupDataModel _self;
+  final $Res Function(_SignupDataModel) _then;
 
-/// Create a copy of Data
+/// Create a copy of SignupDataModel
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? token = null,Object? user = null,}) {
-  return _then(_Data(
+  return _then(_SignupDataModel(
 token: null == token ? _self.token : token // ignore: cast_nullable_to_non_nullable
 as String,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
-as User,
+as SignupUserModel,
   ));
 }
 
-/// Create a copy of Data
+/// Create a copy of SignupDataModel
 /// with the given fields replaced by the non-null parameter values.
 @override
 @pragma('vm:prefer-inline')
-$UserCopyWith<$Res> get user {
+$SignupUserModelCopyWith<$Res> get user {
   
-  return $UserCopyWith<$Res>(_self.user, (value) {
+  return $SignupUserModelCopyWith<$Res>(_self.user, (value) {
     return _then(_self.copyWith(user: value));
   });
 }
@@ -587,22 +587,22 @@ $UserCopyWith<$Res> get user {
 
 
 /// @nodoc
-mixin _$User {
+mixin _$SignupUserModel {
 
  String get name; String get email;
-/// Create a copy of User
+/// Create a copy of SignupUserModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-$UserCopyWith<User> get copyWith => _$UserCopyWithImpl<User>(this as User, _$identity);
+$SignupUserModelCopyWith<SignupUserModel> get copyWith => _$SignupUserModelCopyWithImpl<SignupUserModel>(this as SignupUserModel, _$identity);
 
-  /// Serializes this User to a JSON map.
+  /// Serializes this SignupUserModel to a JSON map.
   Map<String, dynamic> toJson();
 
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is User&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignupUserModel&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -611,15 +611,15 @@ int get hashCode => Object.hash(runtimeType,name,email);
 
 @override
 String toString() {
-  return 'User(name: $name, email: $email)';
+  return 'SignupUserModel(name: $name, email: $email)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class $UserCopyWith<$Res>  {
-  factory $UserCopyWith(User value, $Res Function(User) _then) = _$UserCopyWithImpl;
+abstract mixin class $SignupUserModelCopyWith<$Res>  {
+  factory $SignupUserModelCopyWith(SignupUserModel value, $Res Function(SignupUserModel) _then) = _$SignupUserModelCopyWithImpl;
 @useResult
 $Res call({
  String name, String email
@@ -630,14 +630,14 @@ $Res call({
 
 }
 /// @nodoc
-class _$UserCopyWithImpl<$Res>
-    implements $UserCopyWith<$Res> {
-  _$UserCopyWithImpl(this._self, this._then);
+class _$SignupUserModelCopyWithImpl<$Res>
+    implements $SignupUserModelCopyWith<$Res> {
+  _$SignupUserModelCopyWithImpl(this._self, this._then);
 
-  final User _self;
-  final $Res Function(User) _then;
+  final SignupUserModel _self;
+  final $Res Function(SignupUserModel) _then;
 
-/// Create a copy of User
+/// Create a copy of SignupUserModel
 /// with the given fields replaced by the non-null parameter values.
 @pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? email = null,}) {
   return _then(_self.copyWith(
@@ -650,8 +650,8 @@ as String,
 }
 
 
-/// Adds pattern-matching-related methods to [User].
-extension UserPatterns on User {
+/// Adds pattern-matching-related methods to [SignupUserModel].
+extension SignupUserModelPatterns on SignupUserModel {
 /// A variant of `map` that fallback to returning `orElse`.
 ///
 /// It is equivalent to doing:
@@ -664,10 +664,10 @@ extension UserPatterns on User {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _User value)?  $default,{required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SignupUserModel value)?  $default,{required TResult orElse(),}){
 final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _SignupUserModel() when $default != null:
 return $default(_that);case _:
   return orElse();
 
@@ -686,10 +686,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _User value)  $default,){
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SignupUserModel value)  $default,){
 final _that = this;
 switch (_that) {
-case _User():
+case _SignupUserModel():
 return $default(_that);case _:
   throw StateError('Unexpected subclass');
 
@@ -707,10 +707,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _User value)?  $default,){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SignupUserModel value)?  $default,){
 final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _SignupUserModel() when $default != null:
 return $default(_that);case _:
   return null;
 
@@ -730,7 +730,7 @@ return $default(_that);case _:
 
 @optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String email)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _SignupUserModel() when $default != null:
 return $default(_that.name,_that.email);case _:
   return orElse();
 
@@ -751,7 +751,7 @@ return $default(_that.name,_that.email);case _:
 
 @optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String email)  $default,) {final _that = this;
 switch (_that) {
-case _User():
+case _SignupUserModel():
 return $default(_that.name,_that.email);case _:
   throw StateError('Unexpected subclass');
 
@@ -771,7 +771,7 @@ return $default(_that.name,_that.email);case _:
 
 @optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String email)?  $default,) {final _that = this;
 switch (_that) {
-case _User() when $default != null:
+case _SignupUserModel() when $default != null:
 return $default(_that.name,_that.email);case _:
   return null;
 
@@ -783,27 +783,27 @@ return $default(_that.name,_that.email);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _User implements User {
-  const _User({required this.name, required this.email});
-  factory _User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
+class _SignupUserModel implements SignupUserModel {
+  const _SignupUserModel({required this.name, required this.email});
+  factory _SignupUserModel.fromJson(Map<String, dynamic> json) => _$SignupUserModelFromJson(json);
 
 @override final  String name;
 @override final  String email;
 
-/// Create a copy of User
+/// Create a copy of SignupUserModel
 /// with the given fields replaced by the non-null parameter values.
 @override @JsonKey(includeFromJson: false, includeToJson: false)
 @pragma('vm:prefer-inline')
-_$UserCopyWith<_User> get copyWith => __$UserCopyWithImpl<_User>(this, _$identity);
+_$SignupUserModelCopyWith<_SignupUserModel> get copyWith => __$SignupUserModelCopyWithImpl<_SignupUserModel>(this, _$identity);
 
 @override
 Map<String, dynamic> toJson() {
-  return _$UserToJson(this, );
+  return _$SignupUserModelToJson(this, );
 }
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _User&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignupUserModel&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -812,15 +812,15 @@ int get hashCode => Object.hash(runtimeType,name,email);
 
 @override
 String toString() {
-  return 'User(name: $name, email: $email)';
+  return 'SignupUserModel(name: $name, email: $email)';
 }
 
 
 }
 
 /// @nodoc
-abstract mixin class _$UserCopyWith<$Res> implements $UserCopyWith<$Res> {
-  factory _$UserCopyWith(_User value, $Res Function(_User) _then) = __$UserCopyWithImpl;
+abstract mixin class _$SignupUserModelCopyWith<$Res> implements $SignupUserModelCopyWith<$Res> {
+  factory _$SignupUserModelCopyWith(_SignupUserModel value, $Res Function(_SignupUserModel) _then) = __$SignupUserModelCopyWithImpl;
 @override @useResult
 $Res call({
  String name, String email
@@ -831,17 +831,17 @@ $Res call({
 
 }
 /// @nodoc
-class __$UserCopyWithImpl<$Res>
-    implements _$UserCopyWith<$Res> {
-  __$UserCopyWithImpl(this._self, this._then);
+class __$SignupUserModelCopyWithImpl<$Res>
+    implements _$SignupUserModelCopyWith<$Res> {
+  __$SignupUserModelCopyWithImpl(this._self, this._then);
 
-  final _User _self;
-  final $Res Function(_User) _then;
+  final _SignupUserModel _self;
+  final $Res Function(_SignupUserModel) _then;
 
-/// Create a copy of User
+/// Create a copy of SignupUserModel
 /// with the given fields replaced by the non-null parameter values.
 @override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? email = null,}) {
-  return _then(_User(
+  return _then(_SignupUserModel(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
 as String,

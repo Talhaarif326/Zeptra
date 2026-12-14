@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/routing/route_manager.dart';
 import 'package:frontend/core/theme/app_theme.dart';
-import 'package:frontend/core/theme/appsize.dart';
+import 'package:frontend/core/theme/app_size.dart';
 
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 import 'package:frontend/features/auth/presentation/reset_password/bloc/reset_password_bloc.dart';
