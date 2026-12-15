@@ -527,7 +527,7 @@ String toString() {
 mixin _$SignupState {
 
  String get name; String get email; String get password; String get confirmPassword; bool get isPasswordVisible; ApiStatus get status;// Demo submission status only; this does not establish a login session.
- bool get isSuccessful; String? get errorMessage;
+ bool get isSuccessful; String? get successMessage; String? get errorMessage;
 /// Create a copy of SignupState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -538,16 +538,16 @@ $SignupStateCopyWith<SignupState> get copyWith => _$SignupStateCopyWithImpl<Sign
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignupState&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.confirmPassword, confirmPassword) || other.confirmPassword == confirmPassword)&&(identical(other.isPasswordVisible, isPasswordVisible) || other.isPasswordVisible == isPasswordVisible)&&(identical(other.status, status) || other.status == status)&&(identical(other.isSuccessful, isSuccessful) || other.isSuccessful == isSuccessful)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SignupState&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.confirmPassword, confirmPassword) || other.confirmPassword == confirmPassword)&&(identical(other.isPasswordVisible, isPasswordVisible) || other.isPasswordVisible == isPasswordVisible)&&(identical(other.status, status) || other.status == status)&&(identical(other.isSuccessful, isSuccessful) || other.isSuccessful == isSuccessful)&&(identical(other.successMessage, successMessage) || other.successMessage == successMessage)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,email,password,confirmPassword,isPasswordVisible,status,isSuccessful,errorMessage);
+int get hashCode => Object.hash(runtimeType,name,email,password,confirmPassword,isPasswordVisible,status,isSuccessful,successMessage,errorMessage);
 
 @override
 String toString() {
-  return 'SignupState(name: $name, email: $email, password: $password, confirmPassword: $confirmPassword, isPasswordVisible: $isPasswordVisible, status: $status, isSuccessful: $isSuccessful, errorMessage: $errorMessage)';
+  return 'SignupState(name: $name, email: $email, password: $password, confirmPassword: $confirmPassword, isPasswordVisible: $isPasswordVisible, status: $status, isSuccessful: $isSuccessful, successMessage: $successMessage, errorMessage: $errorMessage)';
 }
 
 
@@ -558,7 +558,7 @@ abstract mixin class $SignupStateCopyWith<$Res>  {
   factory $SignupStateCopyWith(SignupState value, $Res Function(SignupState) _then) = _$SignupStateCopyWithImpl;
 @useResult
 $Res call({
- String name, String email, String password, String confirmPassword, bool isPasswordVisible, ApiStatus status, bool isSuccessful, String? errorMessage
+ String name, String email, String password, String confirmPassword, bool isPasswordVisible, ApiStatus status, bool isSuccessful, String? successMessage, String? errorMessage
 });
 
 
@@ -575,7 +575,7 @@ class _$SignupStateCopyWithImpl<$Res>
 
 /// Create a copy of SignupState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? email = null,Object? password = null,Object? confirmPassword = null,Object? isPasswordVisible = null,Object? status = null,Object? isSuccessful = null,Object? errorMessage = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,Object? email = null,Object? password = null,Object? confirmPassword = null,Object? isPasswordVisible = null,Object? status = null,Object? isSuccessful = null,Object? successMessage = freezed,Object? errorMessage = freezed,}) {
   return _then(_self.copyWith(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -584,7 +584,8 @@ as String,confirmPassword: null == confirmPassword ? _self.confirmPassword : con
 as String,isPasswordVisible: null == isPasswordVisible ? _self.isPasswordVisible : isPasswordVisible // ignore: cast_nullable_to_non_nullable
 as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ApiStatus,isSuccessful: null == isSuccessful ? _self.isSuccessful : isSuccessful // ignore: cast_nullable_to_non_nullable
-as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as bool,successMessage: freezed == successMessage ? _self.successMessage : successMessage // ignore: cast_nullable_to_non_nullable
+as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -667,10 +668,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String email,  String password,  String confirmPassword,  bool isPasswordVisible,  ApiStatus status,  bool isSuccessful,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String name,  String email,  String password,  String confirmPassword,  bool isPasswordVisible,  ApiStatus status,  bool isSuccessful,  String? successMessage,  String? errorMessage)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SignupState() when $default != null:
-return $default(_that.name,_that.email,_that.password,_that.confirmPassword,_that.isPasswordVisible,_that.status,_that.isSuccessful,_that.errorMessage);case _:
+return $default(_that.name,_that.email,_that.password,_that.confirmPassword,_that.isPasswordVisible,_that.status,_that.isSuccessful,_that.successMessage,_that.errorMessage);case _:
   return orElse();
 
 }
@@ -688,10 +689,10 @@ return $default(_that.name,_that.email,_that.password,_that.confirmPassword,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String email,  String password,  String confirmPassword,  bool isPasswordVisible,  ApiStatus status,  bool isSuccessful,  String? errorMessage)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String name,  String email,  String password,  String confirmPassword,  bool isPasswordVisible,  ApiStatus status,  bool isSuccessful,  String? successMessage,  String? errorMessage)  $default,) {final _that = this;
 switch (_that) {
 case _SignupState():
-return $default(_that.name,_that.email,_that.password,_that.confirmPassword,_that.isPasswordVisible,_that.status,_that.isSuccessful,_that.errorMessage);}
+return $default(_that.name,_that.email,_that.password,_that.confirmPassword,_that.isPasswordVisible,_that.status,_that.isSuccessful,_that.successMessage,_that.errorMessage);}
 }
 /// A variant of `when` that fallback to returning `null`
 ///
@@ -705,10 +706,10 @@ return $default(_that.name,_that.email,_that.password,_that.confirmPassword,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String email,  String password,  String confirmPassword,  bool isPasswordVisible,  ApiStatus status,  bool isSuccessful,  String? errorMessage)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String name,  String email,  String password,  String confirmPassword,  bool isPasswordVisible,  ApiStatus status,  bool isSuccessful,  String? successMessage,  String? errorMessage)?  $default,) {final _that = this;
 switch (_that) {
 case _SignupState() when $default != null:
-return $default(_that.name,_that.email,_that.password,_that.confirmPassword,_that.isPasswordVisible,_that.status,_that.isSuccessful,_that.errorMessage);case _:
+return $default(_that.name,_that.email,_that.password,_that.confirmPassword,_that.isPasswordVisible,_that.status,_that.isSuccessful,_that.successMessage,_that.errorMessage);case _:
   return null;
 
 }
@@ -720,7 +721,7 @@ return $default(_that.name,_that.email,_that.password,_that.confirmPassword,_tha
 
 
 class _SignupState implements SignupState {
-  const _SignupState({this.name = '', this.email = '', this.password = '', this.confirmPassword = '', this.isPasswordVisible = false, this.status = ApiStatus.loading, this.isSuccessful = false, this.errorMessage});
+  const _SignupState({this.name = '', this.email = '', this.password = '', this.confirmPassword = '', this.isPasswordVisible = false, this.status = ApiStatus.loading, this.isSuccessful = false, this.successMessage = null, this.errorMessage});
   
 
 @override@JsonKey() final  String name;
@@ -731,6 +732,7 @@ class _SignupState implements SignupState {
 @override@JsonKey() final  ApiStatus status;
 // Demo submission status only; this does not establish a login session.
 @override@JsonKey() final  bool isSuccessful;
+@override@JsonKey() final  String? successMessage;
 @override final  String? errorMessage;
 
 /// Create a copy of SignupState
@@ -743,16 +745,16 @@ _$SignupStateCopyWith<_SignupState> get copyWith => __$SignupStateCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignupState&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.confirmPassword, confirmPassword) || other.confirmPassword == confirmPassword)&&(identical(other.isPasswordVisible, isPasswordVisible) || other.isPasswordVisible == isPasswordVisible)&&(identical(other.status, status) || other.status == status)&&(identical(other.isSuccessful, isSuccessful) || other.isSuccessful == isSuccessful)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SignupState&&(identical(other.name, name) || other.name == name)&&(identical(other.email, email) || other.email == email)&&(identical(other.password, password) || other.password == password)&&(identical(other.confirmPassword, confirmPassword) || other.confirmPassword == confirmPassword)&&(identical(other.isPasswordVisible, isPasswordVisible) || other.isPasswordVisible == isPasswordVisible)&&(identical(other.status, status) || other.status == status)&&(identical(other.isSuccessful, isSuccessful) || other.isSuccessful == isSuccessful)&&(identical(other.successMessage, successMessage) || other.successMessage == successMessage)&&(identical(other.errorMessage, errorMessage) || other.errorMessage == errorMessage));
 }
 
 
 @override
-int get hashCode => Object.hash(runtimeType,name,email,password,confirmPassword,isPasswordVisible,status,isSuccessful,errorMessage);
+int get hashCode => Object.hash(runtimeType,name,email,password,confirmPassword,isPasswordVisible,status,isSuccessful,successMessage,errorMessage);
 
 @override
 String toString() {
-  return 'SignupState(name: $name, email: $email, password: $password, confirmPassword: $confirmPassword, isPasswordVisible: $isPasswordVisible, status: $status, isSuccessful: $isSuccessful, errorMessage: $errorMessage)';
+  return 'SignupState(name: $name, email: $email, password: $password, confirmPassword: $confirmPassword, isPasswordVisible: $isPasswordVisible, status: $status, isSuccessful: $isSuccessful, successMessage: $successMessage, errorMessage: $errorMessage)';
 }
 
 
@@ -763,7 +765,7 @@ abstract mixin class _$SignupStateCopyWith<$Res> implements $SignupStateCopyWith
   factory _$SignupStateCopyWith(_SignupState value, $Res Function(_SignupState) _then) = __$SignupStateCopyWithImpl;
 @override @useResult
 $Res call({
- String name, String email, String password, String confirmPassword, bool isPasswordVisible, ApiStatus status, bool isSuccessful, String? errorMessage
+ String name, String email, String password, String confirmPassword, bool isPasswordVisible, ApiStatus status, bool isSuccessful, String? successMessage, String? errorMessage
 });
 
 
@@ -780,7 +782,7 @@ class __$SignupStateCopyWithImpl<$Res>
 
 /// Create a copy of SignupState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? email = null,Object? password = null,Object? confirmPassword = null,Object? isPasswordVisible = null,Object? status = null,Object? isSuccessful = null,Object? errorMessage = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,Object? email = null,Object? password = null,Object? confirmPassword = null,Object? isPasswordVisible = null,Object? status = null,Object? isSuccessful = null,Object? successMessage = freezed,Object? errorMessage = freezed,}) {
   return _then(_SignupState(
 name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,email: null == email ? _self.email : email // ignore: cast_nullable_to_non_nullable
@@ -789,7 +791,8 @@ as String,confirmPassword: null == confirmPassword ? _self.confirmPassword : con
 as String,isPasswordVisible: null == isPasswordVisible ? _self.isPasswordVisible : isPasswordVisible // ignore: cast_nullable_to_non_nullable
 as bool,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
 as ApiStatus,isSuccessful: null == isSuccessful ? _self.isSuccessful : isSuccessful // ignore: cast_nullable_to_non_nullable
-as bool,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
+as bool,successMessage: freezed == successMessage ? _self.successMessage : successMessage // ignore: cast_nullable_to_non_nullable
+as String?,errorMessage: freezed == errorMessage ? _self.errorMessage : errorMessage // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

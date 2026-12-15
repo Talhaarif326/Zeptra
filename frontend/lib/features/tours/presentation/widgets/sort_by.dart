@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/features/tours/presentation/bloc/tours_bloc/tours_bloc.dart';
 
 // Menu values are backend field names; selecting one reloads tours in that order.

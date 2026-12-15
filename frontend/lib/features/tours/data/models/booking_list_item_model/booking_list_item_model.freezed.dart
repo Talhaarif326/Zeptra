@@ -15,6 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$BookingListItemModel {
 
+// The list endpoint populates tourId with a tour object. Confirmation returns an ID.
 @JsonKey(name: 'tourId') BookedTourModel get tour; String get userId; DateTime get createdAt;
 /// Create a copy of BookingListItemModel
 /// with the given fields replaced by the non-null parameter values.
@@ -217,6 +218,7 @@ class _BookingListItemModel implements BookingListItemModel {
   const _BookingListItemModel({@JsonKey(name: 'tourId') required this.tour, required this.userId, required this.createdAt});
   factory _BookingListItemModel.fromJson(Map<String, dynamic> json) => _$BookingListItemModelFromJson(json);
 
+// The list endpoint populates tourId with a tour object. Confirmation returns an ID.
 @override@JsonKey(name: 'tourId') final  BookedTourModel tour;
 @override final  String userId;
 @override final  DateTime createdAt;

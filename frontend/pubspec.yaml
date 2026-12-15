@@ -48,6 +48,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   flutter_stripe: ^14.2.0
   image_picker: ^1.2.4
+  bloc_test: ^10.0.1
 
 dev_dependencies:
   flutter_test:

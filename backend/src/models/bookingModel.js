@@ -17,6 +17,7 @@ const bookingSchema = new mongoose.Schema(
     // Stripe reference used when saving and looking up confirmed bookings.
     paymentIntentId: {
       type: String,
+      unique: true,
     },
   },
   {

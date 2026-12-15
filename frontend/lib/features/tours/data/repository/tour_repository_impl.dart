@@ -1,16 +1,8 @@
-import 'package:frontend/core/errors/api_exceptions.dart';
-import 'package:frontend/core/network/api_result.dart';
-import 'package:frontend/core/network/api_safe_call.dart';
+import 'package:frontend/core/network/repository_support.dart';
 import 'package:frontend/features/tours/data/datasources/tour_api_service.dart';
-import 'package:frontend/features/tours/data/mapper/booking_mapper.dart';
-import 'package:frontend/features/tours/data/mapper/payment_intent_mapper.dart';
-import 'package:frontend/features/tours/data/mapper/tour_mapper.dart';
-import 'package:frontend/features/tours/domain/entities/booking_entity.dart';
-import 'package:frontend/features/tours/domain/entities/payment_intent_entity.dart';
-
-import 'package:frontend/features/tours/domain/entities/tour_entity.dart';
-
+import 'package:frontend/features/tours/data/tours_mappers.dart';
 import 'package:frontend/features/tours/domain/repository/tour_repository.dart';
+import 'package:frontend/features/tours/domain/tours_entities.dart';
 
 // Coordinate the remote source, error boundary, and model-to-entity conversion.
 class TourRepositoryImpl implements TourRepository {

@@ -12,6 +12,7 @@ sealed class SignupState with _$SignupState {
     @Default(ApiStatus.loading) ApiStatus status,
     // Demo submission status only; this does not establish a login session.
     @Default(false) bool isSuccessful,
+    @Default(null) String? successMessage,
     String? errorMessage,
   }) = _SignupState;
 }

@@ -1,11 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
-import 'package:frontend/features/tours/presentation/screens/my_bookings_screen.dart';
-import 'package:frontend/features/tours/presentation/screens/home_screen.dart';
+import 'package:frontend/core/di/service_locator.dart';
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/features/overview/presentation/bloc/overview_bloc.dart';
 import 'package:frontend/features/profile/presentation/screens/profile_screen.dart';
-import 'package:frontend/core/di/service_locator.dart';
+import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
+import 'package:frontend/features/tours/presentation/screens/home_screen.dart';
+import 'package:frontend/features/tours/presentation/screens/my_bookings_screen.dart';
 
 // Main navigation shell for Home, Bookings, and Profile.
 class OverviewScreen extends StatefulWidget {

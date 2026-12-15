@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/di/service_locator.dart';
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/core/routing/route_manager.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 

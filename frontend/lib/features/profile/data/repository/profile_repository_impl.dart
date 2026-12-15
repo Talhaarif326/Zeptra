@@ -1,12 +1,8 @@
-import 'package:frontend/core/errors/api_exceptions.dart';
-import 'package:frontend/core/network/api_result.dart';
-import 'package:frontend/core/network/api_safe_call.dart';
+import 'package:frontend/core/network/repository_support.dart';
 import 'package:frontend/core/storage/token_storage_service.dart';
 import 'package:frontend/features/profile/data/datasource/profile_api_service.dart';
-import 'package:frontend/features/profile/data/mapper/profile_mapper.dart';
-import 'package:frontend/features/profile/data/mapper/update_password_mapper.dart';
-import 'package:frontend/features/profile/domain/entity/profile_entity.dart';
-import 'package:frontend/features/profile/domain/entity/update_password_entity.dart';
+import 'package:frontend/features/profile/data/profile_mappers.dart';
+import 'package:frontend/features/profile/domain/profile_entities.dart';
 import 'package:frontend/features/profile/domain/repository/profile_repository.dart';
 
 class ProfileRepositoryImpl implements ProfileRepository {

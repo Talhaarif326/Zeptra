@@ -1,5 +1,4 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:frontend/core/presentation/bloc_support.dart';
 
 part 'overview_event.dart';
 part 'overview_state.dart';

@@ -1,7 +1,4 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:frontend/core/api_status/api_status.dart';
-import 'package:frontend/core/network/api_result.dart';
+import 'package:frontend/core/presentation/bloc_support.dart';
 import 'package:frontend/features/tours/domain/entities/booking_entity.dart';
 import 'package:frontend/features/tours/domain/repository/tour_repository.dart';
 

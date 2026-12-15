@@ -1,12 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:frontend/features/profile/presentation/screens/update_profile_screen.dart';
-import 'package:frontend/features/profile/presentation/screens/update_password_screen.dart';
 import 'package:frontend/core/di/service_locator.dart';
-import 'package:frontend/core/storage/token_storage_service.dart';
-import 'package:frontend/core/theme/app_colors.dart';
-import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/core/routing/route_manager.dart';
+import 'package:frontend/core/storage/token_storage_service.dart';
 import 'package:frontend/features/auth/presentation/login/login_screen.dart';
+import 'package:frontend/features/profile/presentation/screens/update_password_screen.dart';
+import 'package:frontend/features/profile/presentation/screens/update_profile_screen.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 
 // Choose the guest or logged-in layout from the demo login status.

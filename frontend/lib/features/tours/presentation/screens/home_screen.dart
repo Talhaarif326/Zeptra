@@ -1,16 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/constants/app_constants.dart';
-import 'package:frontend/core/theme/app_size.dart';
 import 'package:frontend/core/di/service_locator.dart';
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
-
 import 'package:frontend/features/tours/presentation/bloc/tours_bloc/tours_bloc.dart';
-import 'package:frontend/features/tours/presentation/widgets/create_tour_bottom_sheet.dart';
-import 'package:frontend/features/tours/presentation/widgets/search_widget.dart';
-import 'package:frontend/features/tours/presentation/widgets/sort_by.dart';
-
 import 'package:frontend/features/tours/presentation/screens/tour_details_screen.dart';
+import 'package:frontend/features/tours/presentation/widgets/catalog_widgets.dart';
 
 // Display the API catalog and pass the selected tour to its details screen.
 class HomeScreen extends StatefulWidget {

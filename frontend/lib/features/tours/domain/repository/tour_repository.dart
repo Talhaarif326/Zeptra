@@ -1,8 +1,5 @@
 import 'package:frontend/core/network/api_result.dart';
-import 'package:frontend/features/tours/domain/entities/booking_entity.dart';
-import 'package:frontend/features/tours/domain/entities/payment_intent_entity.dart';
-
-import 'package:frontend/features/tours/domain/entities/tour_entity.dart';
+import 'package:frontend/features/tours/domain/tours_entities.dart';
 
 // Define what the tours feature needs without depending on Dio or Retrofit.
 abstract class TourRepository {

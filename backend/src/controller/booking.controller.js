@@ -90,8 +90,8 @@ const confirmPayment = catchAsync(async (req, res) => {
       .status(400)
       .json(
         new ApiResponse(
-          'success',
-          200,
+          'fail',
+          400,
           'Booking already exists for this payment',
           existingBooking,
         ),

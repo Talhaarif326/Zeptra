@@ -1,12 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:frontend/core/network/api_response.dart';
-import 'package:frontend/features/auth/data/model/forgot_password_request_model/forgot_password_request_model.dart';
-import 'package:frontend/features/auth/data/model/login_request_model/login_request_model.dart';
-import 'package:frontend/features/auth/data/model/login_request_model/login_response_model.dart';
-import 'package:frontend/features/auth/data/model/reset_password_request_model/reset_password_request_model.dart';
-import 'package:frontend/features/auth/data/model/reset_password_request_model/reset_password_response_model.dart';
-import 'package:frontend/features/auth/data/model/signup_request_model/signup_request_model.dart';
-import 'package:frontend/features/auth/data/model/signup_request_model/signup_response_model.dart';
+import 'package:frontend/features/auth/data/auth_models.dart';
 import 'package:retrofit/retrofit.dart';
 
 part 'auth_api_service.g.dart';

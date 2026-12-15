@@ -7,12 +7,13 @@ sealed class LoginState with _$LoginState {
     @Default('') String password,
     @Default('') String email,
     @Default(false) bool isPasswordVisible,
-    @Default(ApiStatus.loading) ApiStatus status,
+    @Default(ApiStatus.initial) ApiStatus status,
     @Default(false) bool isSuccessful,
     @Default('') String username,
     @Default('') String useremail,
 
-    // Transient submission feedback; the bloc clears it after emitting a result.
+    // The login screen selects the message that matches the submission status.
+    @Default(null) String? successMessage,
     @Default(null) String? errorMessage,
   }) = _LoginState;
 }

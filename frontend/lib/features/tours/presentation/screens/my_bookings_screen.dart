@@ -1,8 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/api_status/api_status.dart';
 import 'package:frontend/core/di/service_locator.dart';
-import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/features/tours/presentation/bloc/booking_bloc/booking_bloc.dart';
 import 'package:frontend/features/tours/presentation/widgets/booking_card.dart';
 

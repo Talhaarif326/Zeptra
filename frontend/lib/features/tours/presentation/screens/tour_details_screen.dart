@@ -1,13 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:frontend/core/constants/app_constants.dart';
 import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/core/errors/api_exceptions.dart';
-
-import 'package:frontend/core/theme/app_colors.dart';
-import 'package:frontend/core/theme/app_size.dart';
-
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/features/tours/domain/entities/tour_entity.dart';
 import 'package:frontend/features/tours/presentation/bloc/booking_bloc/booking_bloc.dart';
 

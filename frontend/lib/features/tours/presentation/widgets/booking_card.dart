@@ -1,7 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:frontend/core/constants/app_constants.dart';
-import 'package:frontend/core/theme/app_colors.dart';
-import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/features/tours/domain/entities/booking_entity.dart';
 
 class BookingCard extends StatelessWidget {

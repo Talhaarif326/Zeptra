@@ -1,8 +1,5 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:frontend/core/api_status/api_status.dart';
 import 'package:frontend/core/di/service_locator.dart';
-import 'package:frontend/core/network/api_result.dart';
+import 'package:frontend/core/presentation/bloc_support.dart';
 import 'package:frontend/features/profile/domain/repository/profile_repository.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 

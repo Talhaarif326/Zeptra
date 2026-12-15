@@ -1,6 +1,4 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:frontend/core/network/api_result.dart';
+import 'package:frontend/core/presentation/bloc_support.dart';
 import 'package:frontend/core/storage/token_storage_service.dart';
 import 'package:frontend/features/splash/domain/repository/get_me_repository.dart';
 
@@ -8,7 +6,7 @@ part 'splash_event.dart';
 part 'splash_state.dart';
 part 'splash_bloc.freezed.dart';
 
-// Route from the locally stored token; its presence does not verify server-side validity.
+// Restore the session only after getMe confirms the stored token.
 class SplashBloc extends Bloc<SplashEvent, SplashState> {
   final TokenStorageService tokenStorageService;
   final GetMeRepository getMeRepository;

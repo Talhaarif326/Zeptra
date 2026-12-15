@@ -33,6 +33,7 @@ class FakeApiService extends Fake implements TourApiService {
 void main() {
   late TourEntity tourEntity;
   setUp(() async {
+    // Multipart uploads need a readable file, so each test owns a temporary image.
     final tempDir = await Directory.systemTemp.createTemp('tour_test_');
     addTearDown(() => tempDir.delete(recursive: true));
     final tempImageFile = File('${tempDir.path}/image1.jpg');

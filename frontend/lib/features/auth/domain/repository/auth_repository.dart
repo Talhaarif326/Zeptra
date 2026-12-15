@@ -1,9 +1,5 @@
 import 'package:frontend/core/network/api_result.dart';
-import 'package:frontend/features/auth/domain/entity/login_entity.dart';
-import 'package:frontend/features/auth/domain/entity/reset_password_entity.dart';
-
-import 'package:frontend/features/auth/domain/entity/signup_entity.dart';
-import 'package:frontend/features/auth/domain/params/auth_params.dart';
+import 'package:frontend/features/auth/domain/auth_types.dart';
 
 // Authentication callers receive domain results or typed failures through ApiResult.
 abstract class AuthRepository {

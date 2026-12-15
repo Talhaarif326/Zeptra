@@ -1,14 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/core/di/service_locator.dart';
-import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/features/tours/presentation/bloc/create_tour_bloc/create_tour_bloc.dart';
 import 'package:frontend/features/tours/presentation/bloc/tours_bloc/tours_bloc.dart';
-
-import 'create_tour/tour_details_fields.dart';
-import 'create_tour/start_location_fields.dart';
-import 'create_tour/tour_location_fields.dart';
-import 'create_tour/optional_tour_fields.dart';
+import 'package:frontend/features/tours/presentation/widgets/create_tour/fields.dart';
 
 // Collect the fields required to create a tour.
 class CreateTourBottomSheet {

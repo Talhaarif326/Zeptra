@@ -1,19 +1,10 @@
-import 'package:frontend/core/network/api_result.dart';
-import 'package:frontend/core/network/api_safe_call.dart';
+import 'package:frontend/core/network/repository_support.dart';
 import 'package:frontend/core/storage/token_storage_service.dart';
+import 'package:frontend/features/auth/data/auth_mappers.dart';
+import 'package:frontend/features/auth/data/auth_models.dart';
 import 'package:frontend/features/auth/data/datasource/auth_api_service.dart';
-import 'package:frontend/features/auth/data/mapper/login_mapper.dart';
-import 'package:frontend/features/auth/data/mapper/reset_password_mapper.dart';
-import 'package:frontend/features/auth/data/mapper/signup_mapper.dart';
-import 'package:frontend/features/auth/data/model/forgot_password_request_model/forgot_password_request_model.dart';
-import 'package:frontend/features/auth/data/model/login_request_model/login_request_model.dart';
-import 'package:frontend/features/auth/data/model/reset_password_request_model/reset_password_request_model.dart';
-import 'package:frontend/features/auth/data/model/signup_request_model/signup_request_model.dart';
-import 'package:frontend/features/auth/domain/entity/login_entity.dart';
-import 'package:frontend/features/auth/domain/entity/reset_password_entity.dart';
-import 'package:frontend/features/auth/domain/entity/signup_entity.dart';
+import 'package:frontend/features/auth/domain/auth_types.dart';
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
-import 'package:frontend/features/auth/domain/params/auth_params.dart';
 
 // Translate domain inputs into API requests and persist tokens before reporting success.
 class AuthRepositoryImpl extends AuthRepository {

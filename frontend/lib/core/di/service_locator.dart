@@ -1,26 +1,4 @@
-import 'package:frontend/core/network/dio_client.dart';
-import 'package:frontend/core/storage/token_storage_service.dart';
-import 'package:frontend/features/auth/data/datasource/auth_api_service.dart';
-import 'package:frontend/features/auth/data/repository/auth_repository_impl.dart';
-import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
-import 'package:frontend/features/auth/presentation/forgot_password/bloc/forgot_password_bloc.dart';
-import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
-import 'package:frontend/features/auth/presentation/reset_password/bloc/reset_password_bloc.dart';
-import 'package:frontend/features/auth/presentation/signup/bloc/signup_bloc.dart';
-import 'package:frontend/features/profile/data/datasource/profile_api_service.dart';
-import 'package:frontend/features/profile/data/repository/profile_repository_impl.dart';
-import 'package:frontend/features/profile/domain/repository/profile_repository.dart';
-import 'package:frontend/features/profile/presentation/bloc/profile_bloc.dart';
-import 'package:frontend/features/splash/data/datasource/get_me_api_service.dart';
-import 'package:frontend/features/splash/data/repository/get_me_repository_impl.dart';
-import 'package:frontend/features/splash/domain/repository/get_me_repository.dart';
-import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
-import 'package:frontend/features/tours/data/datasources/tour_api_service.dart';
-import 'package:frontend/features/tours/data/repository/tour_repository_impl.dart';
-import 'package:frontend/features/tours/domain/repository/tour_repository.dart';
-import 'package:frontend/features/tours/presentation/bloc/booking_bloc/booking_bloc.dart';
-import 'package:frontend/features/tours/presentation/bloc/create_tour_bloc/create_tour_bloc.dart';
-import 'package:frontend/features/tours/presentation/bloc/tours_bloc/tours_bloc.dart';
+import 'package:frontend/core/di/service_dependencies.dart';
 import 'package:get_it/get_it.dart';
 
 // Share dependencies between screens through one application-wide locator.

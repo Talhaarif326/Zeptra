@@ -1,16 +1,13 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:frontend/core/api_status/api_status.dart';
-import 'package:frontend/core/network/api_result.dart';
-import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
+import 'package:frontend/core/presentation/bloc_support.dart';
 import 'package:frontend/features/auth/domain/params/auth_params.dart';
+import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 
 // Event and state definitions share this library; Freezed generates their helpers.
 part 'login_event.dart';
 part 'login_state.dart';
 part 'login_bloc.freezed.dart';
 
-// Submit current credentials through the repository and update shared session state on success.
+// Submit the form through the repository and expose the result to the login screen.
 class LoginBloc extends Bloc<LoginEvent, LoginState> {
   final AuthRepository authRepository;
   LoginBloc({required this.authRepository}) : super(const LoginState()) {
@@ -46,7 +43,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
               emit(
                 state.copyWith(
                   status: ApiStatus.success,
-                  errorMessage: result.message,
+                  successMessage: result.message,
                   username: result.name,
                   useremail: result.email,
                 ),

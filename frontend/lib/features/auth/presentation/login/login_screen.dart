@@ -1,13 +1,8 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/api_status/api_status.dart';
-import 'package:frontend/core/theme/app_colors.dart';
-import 'package:frontend/core/theme/app_theme.dart';
-import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/core/di/service_locator.dart';
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/core/routing/route_manager.dart';
 import 'package:frontend/features/auth/domain/repository/auth_repository.dart';
 import 'package:frontend/features/auth/presentation/login/bloc/login_bloc.dart';
-import 'package:frontend/core/di/service_locator.dart';
 import 'package:frontend/features/splash/presentation/bloc/splash_bloc.dart';
 
 // Connect the login form to the shared bloc and react to submission results.
@@ -32,7 +27,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
                 content: Text(
-                  state.errorMessage!,
+                  state.successMessage!,
                   selectionColor: AppColors.success,
                 ),
               ),

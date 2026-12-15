@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:frontend/core/theme/app_size.dart';
+import 'package:frontend/core/presentation/widget_support.dart';
 import 'package:frontend/features/tours/presentation/bloc/create_tour_bloc/create_tour_bloc.dart';
 
 // Groups related inputs while the parent sheet owns form submission and bloc lifetime.
