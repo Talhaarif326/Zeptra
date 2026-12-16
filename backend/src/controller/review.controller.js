@@ -1,17 +1,32 @@
 import Review from '../models/reviewModel.js';
+import AppError from '../utils/appError.js';
 
 import factory from './handlerFactory.js';
 
 // Route middleware: prepare review-specific fields before the shared create handler runs.
 const setTourUserIDs = (req, res, next) => {
   // Fill missing references from the request context; supplied IDs take precedence.
-  if (!req.body.tour) {
+  if (req.params.tourId) {
     req.body.tour = req.params.tourId;
   }
 
-  if (!req.body.user) {
-    req.body.user = req.user.id;
+  req.body.user = req.user.id;
+
+  next();
+};
+
+const checkReviewOwnership = async (req, res, next) => {
+  const review = await Review.findById(req.params.id);
+
+  if (!review) {
+    return next(new AppError('No review found with that ID', 404));
   }
+  const ownerId = String(review.user._id ?? review.user);
+
+  if (req.user.role !== 'admin' && ownerId !== req.user.id) {
+    return next(new AppError('you can only update your own reviews', 403));
+  }
+
   next();
 };
 
@@ -31,6 +46,7 @@ export default {
   getAllReviews,
   updateReview,
   deleteReview,
+  checkReviewOwnership,
 
   setTourUserIDs,
 };

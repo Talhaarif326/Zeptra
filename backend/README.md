@@ -135,6 +135,12 @@ backend/
 │   ├── validation/                 # Zod schemas for auth and review requests
 │   ├── middleware/validator.js     # Validates and replaces the request body
 │   └── utils/                      # Query features, errors, async wrapper, and email
+├── tests/
+│   ├── integration/controllers/
+│   │   ├── auth/                    # Login, signup, and password recovery tests
+│   │   └── reviews/                 # Review creation, listing, updates, and deletion
+│   ├── support/                     # Shared database setup and test fixtures
+│   └── unit/                        # Unit tests for isolated logic
 ├── dev-data/data/                  # JSON fixtures and import/delete utility
 ├── public/                         # Bundled assets; not served by app.js
 ├── .eslintrc.json
@@ -413,9 +419,16 @@ Development responses also include the error object and stack. Production handli
 
 ## Development and verification
 
-There is no configured `npm test`, lint, build, or format script, and no automated test suite is included. The application runs directly from JavaScript source.
+Run the Vitest integration suite from `backend/`. It uses an in-memory MongoDB instance, so no external database is needed:
 
-With dependencies installed, invoke the tooling directly:
+```bash
+npm test
+npx --no-install vitest run tests/integration/controllers/reviews/create-review.test.js
+```
+
+Tests that exercise HTTP routes belong in `tests/integration/`, grouped by feature and behavior; isolated logic tests belong in `tests/unit/`. Shared test setup and fixtures belong in `tests/support/`.
+
+The application runs directly from JavaScript source. With dependencies installed, invoke the lint and syntax checks directly:
 
 ```bash
 # Check formatting of the README and the recent-work source files.

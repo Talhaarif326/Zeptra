@@ -14,7 +14,7 @@ router.route('/').get(reviewController.getAllReviews);
 router.use(authController.protect);
 
 // Creation is limited to the user role on both mounts of this router.
-router.route('/create-review').post(
+router.route('/create-review/:tourId').post(
   authController.restrictTo('user'),
   // Validate supplied fields before filling missing IDs from the URL and login.
   validateBody(validator.ReviewPostRequestSchema),
@@ -27,11 +27,13 @@ router
   .patch(
     authController.restrictTo('user'),
     validateBody(validator.ReviewPatchRequestSchema),
+    reviewController.checkReviewOwnership,
     reviewController.updateReview,
   )
   // Admins and users may delete by ID; this route does not check authorship.
   .delete(
     authController.restrictTo('admin', 'user'),
+    reviewController.checkReviewOwnership,
     reviewController.deleteReview,
   );
 

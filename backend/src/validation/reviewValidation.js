@@ -4,14 +4,14 @@ import z from 'zod';
 // Review request schemas: POST accepts references, while PATCH only accepts editable fields.
 // On POST, omitted references can be filled from the login and the nested tour URL.
 const ReviewPostRequestSchema = z.object({
-  review: z.string(),
-  rating: z.number().min(1).max(5),
+  review: z.string('Review text is required'),
+  rating: z.number('Rating is required').min(1).max(5),
   user: z
-    .string()
+    .string('User ID is required')
     .refine((value) => isValidObjectId(value))
     .optional(),
   tour: z
-    .string()
+    .string('A user can write only one Review per tour')
     .refine((value) => isValidObjectId(value))
     .optional(),
 });

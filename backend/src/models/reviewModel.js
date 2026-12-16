@@ -74,10 +74,10 @@ reviewSchema.statics.calcAverageRating = async function (tourId) {
 };
 
 // Document middleware: after a save, the review itself supplies the tour ID.
-reviewSchema.post('save', function () {
+reviewSchema.post('save', async function () {
   // The document's constructor is the Review model that owns the static method.
   // This hook starts the async recalculation without waiting for its completion.
-  this.constructor.calcAverageRating(this.tour);
+  await this.constructor.calcAverageRating(this.tour);
 });
 
 // Paired query hooks: findByIdAndUpdate and findByIdAndDelete do not run save hooks.
@@ -87,10 +87,10 @@ reviewSchema.pre(/^findOneAnd/, async function () {
 });
 
 // After the write, the saved reference identifies the tour even if the review was deleted.
-reviewSchema.post(/^findOneAnd/, function () {
+reviewSchema.post(/^findOneAnd/, async function () {
   // This assumes the pre-hook found a review; a missing match needs a separate guard.
   // As in the save hook, the recalculation promise is not awaited or returned.
-  this.reviewDoc.constructor.calcAverageRating(this.reviewDoc.tour);
+  await this.reviewDoc.constructor.calcAverageRating(this.reviewDoc.tour);
 });
 
 const Review = mongoose.model('Review', reviewSchema);
