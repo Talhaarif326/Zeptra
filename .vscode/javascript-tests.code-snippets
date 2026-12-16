@@ -1,0 +1,21 @@
+{
+  "Vitest Supertest Arrange Act Assert test": {
+    "scope": "javascript",
+    "prefix": "aaa",
+    "body": [
+      "it('${1:description}', async () => {",
+      "  // Arrange",
+      "  ${2:// Set up inputs and any required test data.}",
+      "",
+      "  // Act",
+      "  const response = await request(app).${3:get('/api/v1/resource')};",
+      "",
+      "  // Assert",
+      "  expect(response.status).toBe(${4:200});",
+      "  ${5:expect(response.body).toMatchObject({\\});}",
+      "});",
+      "$0"
+    ],
+    "description": "Create an asynchronous Vitest and Supertest test using Arrange, Act, Assert. Add shared imports once at the top of the file."
+  }
+}

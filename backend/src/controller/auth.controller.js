@@ -31,6 +31,14 @@ const jwtTokenCreationAndSendingResponse = (user, statusCode, res, message) => {
 // Copy registration fields explicitly so the model assigns the role and change timestamp.
 const signUp = catchAsync(async (req, res, next) => {
   const { name, email, password, confirmPassword } = req.body;
+  const existingUser = await userModel.findOne({ email });
+
+  if (existingUser) {
+    return next(
+      new AppError('An account with this email already exists.', 409),
+    );
+  }
+
   const user = await userModel.create({
     name,
     email,
@@ -56,7 +64,7 @@ const login = catchAsync(async (req, res, next) => {
     return next(new AppError('Incorrect email or password', 401));
   }
   // Issue new JWT token and send response
-  jwtTokenCreationAndSendingResponse(user, 201, res, 'Logged in successfully.');
+  jwtTokenCreationAndSendingResponse(user, 200, res, 'Logged in successfully.');
 });
 
 // Access middleware: protect establishes identity; restrictTo checks that identity's role.

@@ -32,6 +32,7 @@ const userSchema = new mongoose.Schema({
       validator: function (val) {
         return val === this.password;
       },
+      message: 'Passwords must match',
     },
   },
   photo: {
