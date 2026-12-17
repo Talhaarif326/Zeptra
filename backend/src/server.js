@@ -16,15 +16,13 @@ import app from './app.js';
 // Use the configured port, falling back to 8000 for local development.
 const Port = process.env.PORT ?? 8000;
 
-// Connect to MongoDB independently from starting the HTTP server.
-mongoose
-  .connect(process.env.MONGO_DB_URL)
-  .then(() => {
-    console.log('Connected to MongoDB');
-  })
-  .catch((err) => {
-    console.error(`Error connecting to MongoDB: ${err.message}`);
-  });
+try {
+  await mongoose.connect(process.env.MONGO_DB_URL);
+  console.log('Connected to MongoDB');
+} catch (err) {
+  console.error(`Error connecting to MongoDB: ${err.message}`);
+  process.exit(1);
+}
 
 const server = app.listen(Port, () => {
   console.log(`Server is running on port ${Port}`);

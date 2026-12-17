@@ -69,7 +69,7 @@ userSchema.pre('save', async function () {
 
 // Backdate the password-change timestamp slightly for comparison with JWT issue times.
 userSchema.pre('save', function () {
-  if (!this.isModified('password' || this.isNew)) return;
+  if (!this.isModified('password') || this.isNew) return;
   this.passwordChangedAt = Date.now() - 2000;
 });
 

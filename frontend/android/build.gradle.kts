@@ -17,6 +17,9 @@ subprojects {
 }
 subprojects {
     project.evaluationDependsOn(":app")
+     configurations.all {
+        exclude(group = "com.google.android.gms", module = "play-services-tapandpay")
+    }
 }
 
 tasks.register<Delete>("clean") {

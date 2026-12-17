@@ -87,7 +87,9 @@ const protect = catchAsync(async (req, res, next) => {
   // Verify the token signature and expiry, then use its user ID to load the account.
   const decoded = await promisify(jwt.verify)(token, process.env.JWT_SECRET);
 
-  const existingUser = await userModel.findById(decoded.id);
+  const existingUser = await userModel
+    .findById(decoded.id)
+    .select('+passwordChangedAt');
 
   if (!existingUser) {
     return next(
@@ -155,7 +157,7 @@ const forgotPassword = catchAsync(async (req, res, next) => {
       .json(new ApiResponse('success', 200, 'Token sent to email!', null));
   } catch (err) {
     user.forgotPasswordhashedOtp = undefined;
-    user.passwordResetExpires = undefined;
+    user.forgotPasswordExpires = undefined;
     await user.save({ validateBeforeSave: false });
 
     return next(
@@ -193,7 +195,7 @@ const resetPassword = catchAsync(async (req, res, next) => {
   user.password = req.body.password;
   user.confirmPassword = req.body.confirmPassword;
   // Clear the token before saving so it cannot be used a second time.
-  user.forgotPasswordToken = undefined;
+  user.forgotPasswordhashedOtp = undefined;
   user.forgotPasswordExpires = undefined;
   await user.save();
 
