@@ -22,7 +22,7 @@ export const createReviewTestContext = async () => {
     price: 497,
     summary: 'Test summary',
     imageCover: 'test.jpg',
-    tartLocation: {
+    startLocation: {
       type: 'Point',
       coordinates: [-80.128473, 25.781842],
     },
