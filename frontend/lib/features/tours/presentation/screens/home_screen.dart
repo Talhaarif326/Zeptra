@@ -69,9 +69,6 @@ class _HomeScreenState extends State<HomeScreen> {
                         return GestureDetector(
                           // Pass the already-loaded tour directly; the detail page makes no extra request.
                           onTap: () {
-                            print(
-                              'Tour ImageCover🔥${state.tours[index].imageCover}',
-                            );
                             Navigator.of(context).push(
                               MaterialPageRoute(
                                 builder: (context) =>

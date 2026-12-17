@@ -21,7 +21,6 @@ class ApiExceptionHandler {
             error.response?.data['message'] ?? 'Receive timeout',
           );
         case DioExceptionType.connectionError:
-          print('error: ${error.toString()}');
           return NetworkException(
             error.response?.data['message'] ?? 'Connection error',
           );

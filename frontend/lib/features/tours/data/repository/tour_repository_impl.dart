@@ -82,7 +82,7 @@ class TourRepositoryImpl implements TourRepository {
   Future<ApiResult<List<BookingEntity>>> getMyBookings() {
     return apiSafeCall(() async {
       final response = await apiService.getMyBookings();
-      print('response.data: ${response.data}');
+
       if (response.data != null && response.data!.isNotEmpty) {
         return response.data!
             .map((booking) => booking.toEntity(message: response.message))
