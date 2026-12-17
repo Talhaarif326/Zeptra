@@ -22,6 +22,18 @@ export const createReviewTestContext = async () => {
     price: 497,
     summary: 'Test summary',
     imageCover: 'test.jpg',
+    tartLocation: {
+      type: 'Point',
+      coordinates: [-80.128473, 25.781842],
+    },
+    locations: [
+      {
+        _id: '5c88fa8cf4afda39709c2959',
+        description: 'Lummus Park Beach',
+        type: 'Point',
+        coordinates: [-80.128473, 25.781842],
+      },
+    ],
   });
 
   return { user, token, tour };
