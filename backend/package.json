@@ -10,7 +10,8 @@
     "start": "node --watch src/server.js",
     "start:debug": "node --inspect=9229 src/server.js",
     "start:prod": "NODE_ENV=production node src/server.js",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lint": "eslint ."
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
