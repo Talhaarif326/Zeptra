@@ -39,6 +39,7 @@ jobs:
           cache: true
           pub-cache: true
           pub-cache-key: "flutter-pub-:os:-:channel:-:version:-:arch:-${{hashFiles('frontend/pubspec.lock')}}"
+          pub-cache-path: /home/runner/.pub-cache
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
@@ -57,7 +58,7 @@ jobs:
           cache: true
           pub-cache: true
           pub-cache-key: "flutter-pub-:os:-:channel:-:version:-:arch:-${{hashFiles('frontend/pubspec.lock')}}"
-
+          pub-cache-path: /home/runner/.pub-cache
       - name: BUILD ZEPTRA APK
         working-directory: ./frontend
         run: flutter build apk --release
