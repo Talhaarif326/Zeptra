@@ -59,6 +59,16 @@ jobs:
           pub-cache: true
           pub-cache-key: "flutter-pub-:os:-:channel:-:version:-:arch:-${{hashFiles('frontend/pubspec.lock')}}"
           pub-cache-path: /home/runner/.pub-cache
+      - name: Cache Graddle
+        uses: actions/checkout@v6
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{hashFiles('frontend/andriod/**/*.gradle* , frontend/andriod/gradle/wrapper/gradle-wrapper.properties')}}
+          restore-keys: |
+            ${{runner.os}}-gradle-
+
       - name: BUILD ZEPTRA APK
         working-directory: ./frontend
         run: flutter build apk --release
