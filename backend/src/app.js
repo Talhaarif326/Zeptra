@@ -18,6 +18,7 @@ import ApiResponse from './utils/apiResponse.js';
 
 // Configure the Express application; server.js is responsible for listening on a port.
 const app = express();
+app.set('trust proxy', 1);
 
 // Application middleware runs in registration order, before the resource routers.
 // Set security-related HTTP response headers.
