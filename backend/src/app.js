@@ -12,6 +12,7 @@ import tourRouter from './routes/tour.routes.js';
 import userRouter from './routes/user.routes.js';
 import reviewRouter from './routes/review.routes.js';
 import bookingRouter from './routes/booking.routes.js';
+import healthRouter from './routes/health.route.js';
 import errorHandler from './controller/error.controller.js';
 import AppError from './utils/appError.js';
 import ApiResponse from './utils/apiResponse.js';
@@ -71,6 +72,7 @@ app.use('/api/v1/users', userRouter);
 app.use('/api/v1/reviews', reviewRouter);
 // Checkout and booking history share the same authenticated router.
 app.use('/api/v1/booking', bookingRouter);
+app.use('/api/v1/health', healthRouter);
 
 // Fallback and error middleware run after resource routes.
 // Forward unmatched paths to the same error handler used by controllers.
