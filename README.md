@@ -1,6 +1,13 @@
 # Zeptra
 
-Zeptra is a full-stack tour application built with Flutter, Node.js, Express, and MongoDB. It brings together tour browsing and creation, account registration and login, profile management, and email-based password recovery. Its REST API also provides tour reviews, location-based discovery, tour statistics, and departure planning.
+<p>
+  <a href="https://flutter.dev"><img alt="Flutter" src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white"></a>
+  <a href="https://nodejs.org"><img alt="Node.js" src="https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white"></a>
+  <a href="https://expressjs.com"><img alt="Express" src="https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white"></a>
+  <a href="https://www.mongodb.com"><img alt="MongoDB" src="https://img.shields.io/badge/MongoDB-47A248?style=flat-square&logo=mongodb&logoColor=white"></a>
+</p>
+
+Zeptra is a full-stack tour discovery and planning app built with Flutter, Node.js, Express, and MongoDB. It brings together tour browsing and creation, account registration and login, profile management, and email-based password recovery. Its REST API also provides tour reviews, location-based discovery, tour statistics, and departure planning.
 
 The project is organized as a monorepo: `frontend/` contains the Flutter application and `backend/` contains the API. Each application has its own dependencies, configuration, and development commands, while sharing one repository and a common API contract.
 
@@ -448,7 +455,7 @@ Run from `backend/`:
 | `npm ci` | Install locked dependencies |
 | `npm start` | Start the server with Node's file watcher |
 | `npm run start:debug` | Start with the inspector on port `9229` |
-| `npm run start:prod` | Start in production mode with the file watcher |
+| `npm run start:prod` | Start in production mode |
 | `NODE_ENV=production node src/server.js` | Start in production mode on a POSIX shell |
 
 ### Frontend
