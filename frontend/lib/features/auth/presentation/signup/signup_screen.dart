@@ -61,14 +61,34 @@ class SignupView extends StatelessWidget {
     final theme = Theme.of(context);
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppPadding.padding24,
-            vertical: AppPadding.padding32,
+        child: Container(
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [AppColors.primaryLight, AppColors.background],
+              stops: [0, 0.34],
+            ),
           ),
-          child: Form(
-            key: formKey,
-            child: Column(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppPadding.padding24,
+              vertical: AppPadding.padding32,
+            ),
+            child: Form(
+              key: formKey,
+              child: TweenAnimationBuilder<double>(
+                duration: const Duration(milliseconds: 520),
+                tween: Tween(begin: 0.0, end: 1.0),
+                curve: Curves.easeOutCubic,
+                builder: (context, value, child) => Opacity(
+                  opacity: value,
+                  child: Transform.translate(
+                    offset: Offset(0, 18 * (1 - value)),
+                    child: child,
+                  ),
+                ),
+                child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 const Text('ZEPTRA', style: AppTheme.brandLabel),
@@ -256,6 +276,8 @@ class SignupView extends StatelessWidget {
           ),
         ),
       ),
+          ),
+        ),
     );
   }
 }

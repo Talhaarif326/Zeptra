@@ -100,11 +100,15 @@ class AuthenticatedProfileView extends StatelessWidget {
         const Center(
           child: CircleAvatar(
             radius: AppSize.sizeDouble40,
-            backgroundColor: AppColors.primaryLight,
-            child: Icon(
-              Icons.person_outline_rounded,
-              size: AppSize.sizeDouble40,
-              color: AppColors.primary,
+            backgroundColor: AppColors.primary,
+            child: CircleAvatar(
+              radius: AppSize.sizeDouble36,
+              backgroundColor: AppColors.primaryLight,
+              child: Icon(
+                Icons.person_outline_rounded,
+                size: AppSize.sizeDouble40,
+                color: AppColors.primary,
+              ),
             ),
           ),
         ),

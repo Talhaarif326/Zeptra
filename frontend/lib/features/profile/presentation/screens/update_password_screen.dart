@@ -33,6 +33,38 @@ class UpdatePasswordScreen extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
+                  Container(
+                    padding: const EdgeInsets.all(AppPadding.padding20),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryLight,
+                      borderRadius: BorderRadius.circular(
+                        AppSize.sizeDouble20,
+                      ),
+                    ),
+                    child: const Row(
+                      children: [
+                        CircleAvatar(
+                          radius: AppSize.sizeDouble24,
+                          backgroundColor: AppColors.primary,
+                          child: Icon(
+                            Icons.lock_outline_rounded,
+                            color: Colors.white,
+                          ),
+                        ),
+                        SizedBox(width: AppSize.sizeDouble12),
+                        Expanded(
+                          child: Text(
+                            'Use at least 8 characters for a strong password',
+                            style: TextStyle(
+                              color: AppColors.textPrimary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: AppSize.sizeDouble24),
                   TextFormField(
                     obscureText: true,
                     decoration: const InputDecoration(

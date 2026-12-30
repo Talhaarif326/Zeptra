@@ -26,14 +26,22 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Scaffold(
         appBar: AppBar(
           centerTitle: true,
-          title: const Text('Home'),
+          title: const Text(
+            'Explore Zeptra',
+            style: TextStyle(fontWeight: FontWeight.w700),
+          ),
           actions: [SearchWidget.searchWidget(context)],
         ),
         // Rebuild the tour content from state emitted by ToursBloc.
         body: BlocBuilder<ToursBloc, ToursState>(
           builder: (context, state) {
             if (state.status.isLoading) {
-              return Center(child: CircularProgressIndicator());
+              return const Center(
+                child: CircularProgressIndicator(
+                  strokeWidth: 3,
+                  color: AppColors.primary,
+                ),
+              );
             } else if (state.tours.isNotEmpty ||
                 widget.isAuthenticated == true) {
               return Column(
@@ -80,17 +88,30 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.stretch,
                               children: [
-                                Image.network(
-                                  '${AppConstant.baseUrl.replaceAll('api/v1', 'img/tours/')}${state.tours[index].imageCover}',
-                                  height: AppSize.tourGalleryHeight,
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) =>
-                                      const SizedBox(
-                                        height: AppSize.tourGalleryHeight,
-                                        child: Center(
-                                          child: Text('Image unavailable'),
-                                        ),
+                                Hero(
+                                  tag: 'tour-cover-${state.tours[index].id}',
+                                  child: ClipRRect(
+                                    borderRadius: const BorderRadius.vertical(
+                                      top: Radius.circular(
+                                        AppSize.sizeDouble20,
                                       ),
+                                    ),
+                                    child: Image.network(
+                                      '${AppConstant.baseUrl.replaceAll('api/v1', 'img/tours/')}${state.tours[index].imageCover}',
+                                      height: AppSize.tourGalleryHeight,
+                                      fit: BoxFit.cover,
+                                      errorBuilder:
+                                          (context, error, stackTrace) =>
+                                              const SizedBox(
+                                                height:
+                                                    AppSize.tourGalleryHeight,
+                                                child: Center(
+                                                  child:
+                                                      Text('Image unavailable'),
+                                                ),
+                                              ),
+                                    ),
+                                  ),
                                 ),
                                 Padding(
                                   padding: const EdgeInsets.all(

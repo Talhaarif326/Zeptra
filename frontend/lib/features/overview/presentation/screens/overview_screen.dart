@@ -34,29 +34,45 @@ class _OverviewScreenState extends State<OverviewScreen> {
                   1 => MyBookingsScreen(isAuthenticated: state.isAuthenticated),
                   _ => ProfileScreen(isAuthenticated: state.isAuthenticated),
                 },
-                bottomNavigationBar: BottomNavigationBar(
-                  currentIndex: overview.selectedIndex,
-                  items: const [
-                    BottomNavigationBarItem(
-                      icon: Icon(Icons.home),
-                      label: 'Home',
+                bottomNavigationBar: DecoratedBox(
+                  decoration: const BoxDecoration(
+                    border: Border(
+                      top: BorderSide(color: AppColors.border),
                     ),
-                    BottomNavigationBarItem(
-                      icon: Icon(Icons.confirmation_number_outlined),
-                      activeIcon: Icon(Icons.confirmation_number),
-                      label: 'Bookings',
-                    ),
-                    BottomNavigationBarItem(
-                      icon: Icon(Icons.person),
-                      label: 'Profile',
-                    ),
-                  ],
-                  // Dispatch tab changes through the overview bloc.
-                  onTap: (value) {
-                    context.read<OverviewBloc>().add(
-                      OverviewEvent.onBottomNavigationBarTap(value),
-                    );
-                  },
+                  ),
+                  child: BottomNavigationBar(
+                    backgroundColor: AppColors.surface,
+                    selectedItemColor: AppColors.primary,
+                    unselectedItemColor: AppColors.textSecondary,
+                    selectedFontSize: 12,
+                    unselectedFontSize: 12,
+                    type: BottomNavigationBarType.fixed,
+                    elevation: 0,
+                    currentIndex: overview.selectedIndex,
+                    items: const [
+                      BottomNavigationBarItem(
+                        icon: Icon(Icons.home_outlined),
+                        activeIcon: Icon(Icons.home_rounded),
+                        label: 'Home',
+                      ),
+                      BottomNavigationBarItem(
+                        icon: Icon(Icons.confirmation_number_outlined),
+                        activeIcon: Icon(Icons.confirmation_number),
+                        label: 'Bookings',
+                      ),
+                      BottomNavigationBarItem(
+                        icon: Icon(Icons.person_outline_rounded),
+                        activeIcon: Icon(Icons.person_rounded),
+                        label: 'Profile',
+                      ),
+                    ],
+                    // Dispatch tab changes through the overview bloc.
+                    onTap: (value) {
+                      context.read<OverviewBloc>().add(
+                        OverviewEvent.onBottomNavigationBarTap(value),
+                      );
+                    },
+                  ),
                 ),
               );
             },

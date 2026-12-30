@@ -44,7 +44,36 @@ class MyBookingsScreen extends StatelessWidget {
                         return BookingCard(booking: state.bookings[index]);
                       },
                     )
-                  : Center(child: Text('Please log in to view your bookings.')),
+                  : Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(
+                          AppPadding.padding32,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 72,
+                              height: 72,
+                              decoration: const BoxDecoration(
+                                color: AppColors.primaryLight,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.confirmation_number_outlined,
+                                size: AppSize.sizeDouble32,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                            const SizedBox(height: AppSize.sizeDouble16),
+                            const Text(
+                              'Please log in to view your bookings.',
+                              textAlign: TextAlign.center,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
             );
           },
         ),

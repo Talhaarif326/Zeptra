@@ -67,13 +67,24 @@ class TourDetailsScreen extends StatelessWidget {
               child: Center(
                 child: ListView(
                   children: [
-                    Image.network(
-                      '${AppConstant.baseUrl.replaceAll('api/v1', 'img/tours/')}${tour.imageCover}',
-                      height: AppSize.tourCoverHeight,
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return const Text('Image not found');
-                      },
+                    Hero(
+                      tag: 'tour-cover-${tour.id}',
+                      child: ClipRRect(
+                        borderRadius: const BorderRadius.vertical(
+                          bottom: Radius.circular(AppSize.sizeDouble24),
+                        ),
+                        child: Image.network(
+                          '${AppConstant.baseUrl.replaceAll('api/v1', 'img/tours/')}${tour.imageCover}',
+                          height: AppSize.tourCoverHeight,
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return const SizedBox(
+                              height: AppSize.tourCoverHeight,
+                              child: Center(child: Text('Image not found')),
+                            );
+                          },
+                        ),
+                      ),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(AppPadding.padding20),

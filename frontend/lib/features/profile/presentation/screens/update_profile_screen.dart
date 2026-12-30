@@ -10,6 +10,7 @@ class UpdateProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final user = getIt<SplashBloc>().state;
+    final theme = Theme.of(context);
 
     return BlocProvider(
       create: (context) =>
@@ -35,6 +36,33 @@ class UpdateProfileScreen extends StatelessWidget {
               child: ListView(
                 padding: const EdgeInsets.all(20),
                 children: [
+                  Container(
+                    padding: const EdgeInsets.all(AppPadding.padding20),
+                    decoration: BoxDecoration(
+                      color: AppColors.primaryLight,
+                      borderRadius: BorderRadius.circular(AppSize.sizeDouble20),
+                    ),
+                    child: Row(
+                      children: [
+                        const CircleAvatar(
+                          radius: AppSize.sizeDouble24,
+                          backgroundColor: AppColors.primary,
+                          child: Icon(
+                            Icons.person_outline_rounded,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(width: AppSize.sizeDouble12),
+                        Expanded(
+                          child: Text(
+                            'Keep your account details up to date',
+                            style: theme.textTheme.titleMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: AppSize.sizeDouble24),
                   TextFormField(
                     initialValue: user.username,
                     decoration: const InputDecoration(labelText: 'Name'),

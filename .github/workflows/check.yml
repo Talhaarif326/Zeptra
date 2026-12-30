@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - main
+    tags: 
+      - 'v*'
     paths-ignore:
       - ".github/workflows/**"
   workflow_dispatch:
@@ -43,9 +45,12 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-  build:
+  build-apk:
     needs: [backend, frontend]
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
     steps:
       - name: Get Code From Repo
         uses: actions/checkout@v7
@@ -82,3 +87,66 @@ jobs:
           name: Zeptra-release-apk
           path: frontend/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 7
+  release-apk:
+    permissions: 
+      contents: write
+    needs: build-apk
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./frontend
+    steps:
+      - name: Download the Apk from artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: app-releas-apk
+          path: dist
+
+      - name: Upload to Github Releases
+        uses: softprops/action-gh-release@v3
+        with:
+          fails_on_unmatch_files: true
+          generate_release_notes: true
+          files: dist/*.apk
+          
+  
+  build-docker-image:
+    needs: backend
+    environment: zeptra-build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./backend
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build Docker Image
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          plateforms: linux/amd64,linux/arm64
+          push: false
+          load: true
+          tags: ${{vars.DOCKER_USERNAME}}/zeptra:latest
+
+      - name: Login to Docker
+        uses: docker/login-action@v4
+        with:
+          username: ${{vars.DOCKER_USERNAME}}
+          password: ${{secrets.DOCKER_TOKEN}}
+      
+      - name: Push Image to Docker Hub
+        run: docker push ${{ vars.DOCKER_USERNAME }}/zeptra:latest
+
+  deploy-image:
+    needs: build-docker-image
+    environment: zeptra-build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Docker image to Render
+        run: curl -fsS '${{secrets.RENDER_DEPLOY_HOOK}}'
