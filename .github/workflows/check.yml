@@ -46,6 +46,7 @@ jobs:
       - run: flutter analyze
       - run: flutter test
   build-apk:
+    environment: zeptra-build
     needs: [backend, frontend]
     runs-on: ubuntu-latest
     defaults:
@@ -54,6 +55,16 @@ jobs:
     steps:
       - name: Get Code From Repo
         uses: actions/checkout@v7
+
+      - name: Create env file
+        env:
+          BASE_URL: ${{secrets.BASE_URL}}
+          STRIPE_PUBLISHABLE_KEY: ${{secrets.STRIPE_PUBLISHABLE_KEY}}
+        run: |
+          printf "%s" "$BASE_URL" > .env
+          printf "%s" "$STRIPE_PUBLISHABLE_KEY" > .env
+
+        
 
       - name: Install Flutter
         uses: subosito/flutter-action@v2
