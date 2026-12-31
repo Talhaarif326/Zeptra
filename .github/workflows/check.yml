@@ -33,6 +33,14 @@ jobs:
     steps:
       - name: Get Code From Repo
         uses: actions/checkout@v7
+
+      - name: Create env file
+        env:
+          BASE_URL: ${{secrets.BASE_URL}}
+          STRIPE_PUBLISHABLE_KEY: ${{secrets.STRIPE_PUBLISHABLE_KEY}}
+        run: |
+          printf "BASE_URL=%s\n" "$BASE_URL" > .env
+          printf "STRIPE_PUBLISHABLE_KEY=%s\n" "$STRIPE_PUBLISHABLE_KEY" >> .env
       - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -61,8 +69,8 @@ jobs:
           BASE_URL: ${{secrets.BASE_URL}}
           STRIPE_PUBLISHABLE_KEY: ${{secrets.STRIPE_PUBLISHABLE_KEY}}
         run: |
-          printf "%s" "$BASE_URL" > .env
-          printf "%s" "$STRIPE_PUBLISHABLE_KEY" > .env
+          printf "BASE_URL=%s\n" "$BASE_URL" > .env
+          printf "STRIPE_PUBLISHABLE_KEY=%s\n" "$STRIPE_PUBLISHABLE_KEY" >> .env
 
         
 
