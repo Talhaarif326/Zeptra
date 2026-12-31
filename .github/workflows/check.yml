@@ -100,7 +100,7 @@ jobs:
       - name: Download the Apk from artifacts
         uses: actions/download-artifact@v8
         with:
-          name: app-release-apk
+          name: Zeptra-release-apk
           path: dist
 
       - name: Upload to Github Releases
